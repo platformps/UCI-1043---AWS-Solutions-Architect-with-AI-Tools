@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 275.2 - AWS Cost Management: Cost Explorer, Budgets, and Cost and Usage Reports</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+    --page-bg: #ffffff;
+    --text: #1c2733;
+    --muted: #4f5b67;
+    --rule: #d5dce3;
+    --card: #f4f7fa;
+    --card-border: #ccd3da;
+    --hover: #ccd3da;
+    --h1: #611940;
+    --h3: #7a2455;
+    --link: #611940;
+    --code-bg: #f5f7f9;
+    --table-alt: #f6f8fa;
+    --problem-bg: #ffeef7;
+    --problem-bar: #611940;
+    --warn-bg: #fdf3e7;
+    --warn-bar: #c26a00;
+    --exam-bg: #eaf6ee;
+    --exam-bar: #2e7d4f;
+    --tip-bg: #e5fe77;
+    --tip-bar: #7a8f00;
+    --q-bg: #f7eef3;
+    --q-border: #611940;
+    --svg-box: #f7eef3;
+    --svg-stroke: #611940;
+    --svg-hot: #d9f6fd;
+    --svg-hot-stroke: #611940;
+    --focus: #611940;
+    --h2: #000000;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --page-bg: #12171c; --text: #e6ebf0; --muted: #aeb9c4; --rule: #34414d;
+      --card: #1a222a; --card-border: #3a4855; --hover: #2a3541;
+      --h1: #f0b8d6; --h3: #f5c8df; --link: #f0b8d6; --code-bg: #1d262f; --table-alt: #171e25;
+      --problem-bg: #35182b; --problem-bar: #b5568a; --warn-bg: #35280f; --warn-bar: #e08a00;
+      --exam-bg: #12301e; --exam-bar: #4caf78; --q-bg: #2a1824; --q-border: #b5568a;
+      --svg-box: #2e1a28; --svg-stroke: #f0b8d6; --svg-hot: #123845; --svg-hot-stroke: #71e2fd;
+      --focus: #71e2fd;
+      --h2: #ffffff;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #12171c; --text: #e6ebf0; --muted: #aeb9c4; --rule: #34414d;
+    --card: #1a222a; --card-border: #3a4855; --hover: #2a3541;
+    --h1: #f0b8d6; --h3: #f5c8df; --link: #f0b8d6; --code-bg: #1d262f; --table-alt: #171e25;
+    --problem-bg: #35182b; --problem-bar: #b5568a; --warn-bg: #35280f; --warn-bar: #e08a00;
+    --exam-bg: #12301e; --exam-bar: #4caf78; --q-bg: #2a1824; --q-border: #b5568a;
+    --svg-box: #2e1a28; --svg-stroke: #f0b8d6; --svg-hot: #123845; --svg-hot-stroke: #71e2fd;
+    --focus: #71e2fd;
+    --h2: #ffffff;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: inherit; line-height: 1.5; }
+  body {
+    margin: 0; background: var(--page-bg); color: var(--text);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 17px;
+  }
+  .layout { display: flex; align-items: flex-start; max-width: 1280px; margin: 0 auto; padding: 28px 20px 60px; }
+  .side-wrap { width: 270px; flex: none; margin-right: 28px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); max-height: calc(100vh - 32px); overflow-y: auto; }
+  .sidebar { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px; }
+  .tab-btn {
+    display: block; width: 100%; text-align: left; background: none; border: none;
+    border-left: 5px solid transparent; border-radius: 6px; padding: 10px 12px; margin: 0 0 2px;
+    font: inherit; font-size: 15px; color: var(--text); cursor: pointer;
+  }
+  .tab-btn:hover { background: var(--hover); }
+  .tab-btn[aria-selected="true"] { background: #611940; color: #ffffff; font-weight: 700; border-left-color: #71E2FD; }
+  .tab-btn:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible, .panel:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .content { flex: 1; min-width: 0; max-width: 900px; }
+  .brand { display: inline-block; background: #ffffff; padding: 10px 16px; border-radius: 8px; margin: 0 0 14px; }
+  .brand img { display: block; width: 230px; max-width: 100%; height: auto; }
+  .page-title { color: var(--h2); font-size: 2.8rem; font-weight: 700; margin: 0 0 8px; }
+  .page-sub { color: var(--muted); font-size: 1.05rem; margin: 0 0 26px; max-width: 70ch; }
+  .js .panel { display: none; }
+  .js .panel.active { display: block; }
+  .panel { margin-bottom: 40px; }
+  .js .panel { margin-bottom: 0; }
+  .panel h1 { color: var(--h1); font-size: 2.35rem; font-weight: 700; margin: 6px 0 12px; }
+  h2 { color: var(--h2); font-size: 35px; font-weight: 700; margin: 34px 0 10px; }
+  h3 { color: var(--h3); font-size: 1.45rem; font-weight: 700; margin: 24px 0 8px; }
+  h4 { color: var(--h3); font-size: 1.15rem; font-weight: 700; margin: 18px 0 6px; }
+  p { margin: 0 0 14px; max-width: 76ch; }
+  ul, ol { margin: 0 0 16px; padding-left: 26px; max-width: 76ch; }
+  li { margin-bottom: 6px; }
+  a { color: var(--link); }
+  code { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 0.88em; }
+  pre.flowcode { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 14.5px; overflow-x: auto; margin: 6px 0 18px; white-space: pre; }
+  .table-scroll { overflow-x: auto; margin: 6px 0 22px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  th, td { border: 1px solid var(--rule); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #611940; color: #ffffff; font-weight: 600; border-color: #611940; }
+  tbody tr:nth-child(even) { background: var(--table-alt); }
+  .wide table { min-width: 860px; }
+  .callout { border-left: 5px solid; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 22px 0; max-width: 880px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout .label { font-weight: 700; display: block; margin-bottom: 6px; }
+  .tip { background: var(--tip-bg); border-color: var(--tip-bar); color: #1c2733; }
+  .tip a { color: #611940; }
+  .warn { background: var(--warn-bg); border-color: var(--warn-bar); }
+  .exam { background: var(--exam-bg); border-color: var(--exam-bar); }
+  .problem { border-left: 6px solid var(--problem-bar); background: var(--problem-bg); border-radius: 0 12px 12px 0; padding: 22px 25px; margin: 28px 0; }
+  .problem h2.ps-heading { font-size: 1.35rem; margin: 0 0 8px; }
+  .problem p:last-child { margin-bottom: 0; }
+  .overview-box { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 24px 14px; margin: 0 0 24px; }
+  .overview-box h2 { margin-top: 20px; }
+  figure.diagram { margin: 14px 0 26px; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 14px 8px; overflow-x: auto; background: var(--card); }
+  figure.diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  figure.diagram figcaption { color: var(--muted); font-size: 14.5px; padding: 8px 4px 6px; }
+  .s-box { fill: var(--svg-box); stroke: var(--svg-stroke); stroke-width: 1.5; }
+  .s-hot { fill: var(--svg-hot); stroke: var(--svg-hot-stroke); stroke-width: 1.5; }
+  .s-line { stroke: var(--svg-stroke); stroke-width: 2; fill: none; }
+  .s-mark { fill: var(--svg-stroke); }
+  .s-t { fill: var(--text); font-size: 14.5px; }
+  .s-b { fill: var(--text); font-size: 15px; font-weight: 700; }
+  .s-m { fill: var(--muted); font-size: 13.5px; }
+  .exam-question { background: var(--q-bg); border: 2px solid var(--q-border); border-radius: 8px; padding: 16px 22px; margin: 22px 0; max-width: 880px; }
+  .exam-question .label { font-weight: 700; margin-bottom: 2px; }
+  .exam-question .note { color: var(--muted); font-size: 14.5px; }
+  .exam-question details { border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 10px; }
+  .exam-question summary, .kc-list summary { cursor: pointer; font-weight: 700; color: var(--link); }
+  .lab-box { border: 2px dashed #333333; background: #fdf3d7; color: #1c2733; border-radius: 4px; padding: 20px 24px 18px; margin: 30px 0 0; max-width: 880px; }
+  .lab-box .lab-title { text-align: center; color: #611940; font-size: 1.9rem; font-weight: 700; margin: 0 0 16px; }
+  .lab-box .lab-sub { color: #611940; font-weight: 700; font-size: 1.2rem; margin: 0 0 6px; }
+  .lab-box a.lab-link { color: #611940; font-weight: 700; text-decoration: underline; }
+  .lab-expect { border: 1.5px solid #333333; background: #ffffff; color: #1c2733; border-radius: 4px; padding: 14px 24px; margin: 0 0 26px; max-width: 880px; }
+  .lab-expect p:last-child { margin-bottom: 0; }
+  .lab-expect a { color: #611940; font-weight: 700; }
+  .resources ul { list-style: none; padding-left: 0; }
+  .rtype { display: inline-block; font-size: 13px; font-weight: 700; color: #ffffff; background: #611940; border-radius: 4px; padding: 1px 8px; margin-right: 8px; }
+  .kc-list { list-style: none; padding-left: 0; max-width: none; counter-reset: kc; }
+  .kc-list > li { counter-increment: kc; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; }
+  .kc-list .q { font-weight: 600; margin-bottom: 8px; }
+  .kc-list .q::before { content: "Question " counter(kc) ". "; color: var(--h1); }
+  .kc-list details { background: var(--exam-bg); border-left: 4px solid var(--exam-bar); border-radius: 0 6px 6px 0; padding: 10px 14px; }
+  .kc-list details p:first-of-type { margin-top: 10px; }
+  .panel-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .panel-nav button { background: var(--card); border: 1px solid var(--card-border); border-radius: 6px; padding: 10px 16px; font: inherit; font-size: 15px; font-weight: 600; color: var(--link); cursor: pointer; max-width: 48%; text-align: left; }
+  .panel-nav button:hover { background: var(--hover); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--rule); color: var(--muted); font-size: 14.5px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 900px) {
+    .layout { display: block; padding: 16px 14px 50px; }
+    .side-wrap { width: 100%; margin: 0 0 24px; position: static; max-height: none; overflow: visible; }
+    .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .tab-btn { margin: 0; }
+    h2 { font-size: 1.4rem; }
+    .page-title { font-size: 2.15rem; }
+    .panel h1 { font-size: 1.85rem; }
+    h3 { font-size: 1.28rem; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .sidebar { grid-template-columns: 1fr; }
+    .lab-box { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <nav class="side-wrap" aria-label="Lesson navigation">
+    <div class="sidebar" role="tablist" aria-orientation="vertical" aria-label="Lesson tabs">
+      <button class="tab-btn" role="tab" id="tab-0" aria-controls="overview" aria-selected="true" tabindex="0">Overview and Objectives</button>
+      <button class="tab-btn" role="tab" id="tab-1" aria-controls="cost-explorer" aria-selected="false" tabindex="-1">1. Cost Visibility and Cost Explorer</button>
+      <button class="tab-btn" role="tab" id="tab-2" aria-controls="cost-tags" aria-selected="false" tabindex="-1">2. Organizing Costs With Tags</button>
+      <button class="tab-btn" role="tab" id="tab-3" aria-controls="budgets" aria-selected="false" tabindex="-1">3. AWS Budgets</button>
+      <button class="tab-btn" role="tab" id="tab-4" aria-controls="cur" aria-selected="false" tabindex="-1">4. Cost and Usage Reports</button>
+      <button class="tab-btn" role="tab" id="tab-5" aria-controls="comparison" aria-selected="false" tabindex="-1">5. Comparison and Scenarios</button>
+      <button class="tab-btn" role="tab" id="tab-6" aria-controls="knowledge-check" aria-selected="false" tabindex="-1">6. Knowledge Check</button>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="brand"><img src="data:image/webp;base64,UklGRgwxAABXRUJQVlA4WAoAAAAQAAAAywEAQAAAQUxQSEIbAAABsIb/v2or0e+/1roXLo1ImqhgK4wx2F2A3YkNg52ITRjo2N3drTN2d+dYowh2ACohcM9a6/97sdeOcw88jy8jYgLQBsU5g4W+OAsArveqG2+36y677rrVugO7I2utoMEF/XfbedfczhAskAVdd83debcBECyw+wwfVtcN1+jfCQDEyUJNLIDew8Y/+r/prcz965f37j1ps+4ArDSWw0gWXB5mwWSwKgseB7fg2o31bv3lzesOWh6ANQsvC3TZ66HfmVSNMUZl+td7d2oBbIMdFFtj7sAF1yoxtzUeuSDbMdRCPaMyW3vzuMUBu5ASg+5jp5CMPkRV5qrG4CPJ/x/XAbaxDqZn7oKMuZ5HLch2YmR9VYMPJP+4ZGmIWRgZYP9vyRCUlWoI5KfDYeTvkaTGQP5xgsAufAy63EX6yDpGT54Hkb9PSKonn10MdmFjsMR79JF1joH3OiN/p5DqOWUV2IWLkUU/Y41FNYbgvfchahGyxttg/26I5VULkZ4/rQizMBFrn2WN+RoCi0YfC7DGE2D/ZqhUfdAC9Pyqh5GFiMVJrDE/kIzfvvnIbddff/fTn84iGTRPQ+uKYv5WiD98V/rneSQZNI+e98MuPIwsMSdqjir/um+/FVqQ22+ri6aSMYeeD8H+jaCcsVhLxw7FW7ostf7Rj/9Fxjx67gy70HC4gJ5pVd44AADEOOesAYAuR05jyGEMq8H8nTC9G6pd9kLPmBf1q/YiCwlBp580pjT4EYC1RpAr1gH932TM8ZwE97dCDzFS1lhngPW+Ycxh4J5wCwmLLRmZDjwaTQZlpQmdP2BMRX5iRP5OWASCKk0T+n+vMU+fg6lKsgsSh/HqU4EfiRNU6LD8nKgJZW0ATB1ERNqeiLQhkQWBZNuKZBsCaMImMU85b0mYcmKdNcga66xUIwXzxLisqcziAYaU50lwqNThQvoEA7eHrcY4Z5AV65xpK2KdQdY4K3UTh7RY2zBinTNIGuusqY9YZw2yYpwz0ubgcA99ioF7wZWxFllpaelgkbWmigot6i14Iy9wKGw1RlbyqgnPY+EqECfItm/p0ISsOGkDxiLb0tIeWSt1EEG6fTukrZO2Zy2S7VtaWgRZ46Qya5GVlpaWZiSdaWtWNmHM8by4jBWgZd1jbnr506lTp37+2q0nbtABMKZcc/t27bPtWlxGBBi8/+kTTx25GqQi4F3GVOTGVQHmE9/qs/P8uRWIBTBw30ue/GjK1G+/eveRSbsvA8BKncQCvXa+8KmPp06d8uGjZ27QBJjqAMHSBzcJHrgHWPrOXWBQaZ2sAB3XP+a6Fz76ZurUqZ++dve47ZcAYKuxALpuOubWVz+dOnXq1+89efkhg5sAK21L0OEHxlTgEzBFxAAbXjOVxade9U/AFhOYZ6Z8/U32/1OOhYMBRrzD5JttIXBncRVZPMH8W8pZoPeRr7ay8NyXRi8KmLoY4B83TGPR/x3RDraydk0WO3IJ4NV3gB04Cdj3oM5ibRsSC2x603csOfuZA7tApJwYYKs7fmbJLyatBNg2BYNnGFKRH6GoBbZ+kaR6H2I2eK8k718FRkpMZv45cAZ9nyAZvJ/vX65M8Gae53moymDjI0aNzo46YjNIMTHoefZvJIMPMRuCDyR/OrkjbB0sul/lyeBDzAav5Af/hK3CGoNHxgG9/PbAcx8A4/w26PQrBwlK18MAm75IUr0PMRmCDySnjAJMGQNs9TrJ6H2IyeADyfk3LAnbpixuos+b3AzJsVjyHlJ9ZPHolX8dA5Fin0Yfs61xPJqx+Bf0kSQDX6nM4lGGVOT3HY2ppp4GGPED6YOysAZPfrIeXGXNWPNLMiiLRs/5u8FWADgcNaMd8P15wPMfAo9xIHbhc8Cme4m0EYOWy8kYIktqCOR/e8MUM+hwPRmDsmT05G+7wrUlhyuL/Ng5z2HbnxkDqwzkzU6k0OeMzHpOQFOH91hjsh4OF9OnGHgljK3IuHxTzKLjraRXVqietQPhKhJsMouepQN1a9gyBqduCNNu1j7Aw68Bz3+Eph9+bY+nuad0ncwR0mzagsEirzAGVho9P1scpohBnzcYAqtUTx4F26auLTK1JcfhCNIzN/psTFFrfMhYqQqXsca2MIIhh4FnA9ZKFVVbLP42vbLioBwNW8lKWH0mAysMOn1xYwqJtRjzU7smXPgxcNysdnj+YyzFZ7Bq/LErruDX/QSFKxPT9W3WmK+qWoCs8cNORvLEdH2PNeZqDCEETZExcE/YtmPxKEPep5JyOJYxMqmB+SFB1ngNXDVnyRD12gYMlqtRcxj47NoAnDVtw2DxL1hjvnofQvBBU9TAbWGrWK7lSwZq8N77oEXoeR9sIcBYPHMTzJK6nmzAlfD8R9g8nI+LeB62DLo1cOFKMHWzeIQ1poNn0oc81ngNbJ7F3awxHSLTMaQY4+z+YtqKwH7BmAp8EQYALPZhUCYjyQ9vOGPMade+T0ZNsMb9YavBE/RsAzB4WUMeA/W+bVoAwDor9RLT5UN65sbA/JBi1BlLiKmg51n0GpgbtAAD14bNE3QfCWt7zhkKPP4IuusovPQ9JnJH+S0MaPma18PczKldrdTJ4hDWmNRIcvavv8wkqZqjgWvBpiy2p2c6kn988MzjT70zjVRN0PMO2LZiZOWgTHteBwfAYND8GJmMDFf9A+m17yI1EeMf/cRUMbZfVJLUGGOsxZeqc9iLRRhIfn3lzksgaZ2VOlg8yBpzA/njHcfvPHz/iS8FxhQ974Mt99dOf0VPTn/yolNPu/T5mWQs4Hl7IdPxqRvRhF3+7GY2iH3x/kRsuR12f6rfgXwcl3NKd3sneU571ElkkV9jTCj5wqg1e3ft2nPQoU+TmqLng3li3tOQinx6h97I9tjmflITGmsDYdqIw9n0BUZlxLT7kIHJwMnrAbDOOQtg71bVDAOvha3i6GPpqV6Zfrc6mOYPGApQQyQ5+51rDlmnN7LGWanG4jB65gZ++6/uSA+6h1ETDFwHttTMN+k5ZXRvJJc4+Q+GPOXvPSB5DnjyfjTh7sdgvr4MfRzSB8/cdLByGO4lJwL9UB+H4+iZVZ29Dwpu9ws1pTp3CUjGYh1GJiNPAgBjjADYZVbUDD1PhWsbFv1+V02phpVgAIuT6JmM/HxxOIO0cdghBs1onD8ApoJxLzIGkjM+e+/9995574Y6WAyJQQuQjD4w+8eHtx270aIA4KyUM7LU7Kg5gQ/0BKyz1jkDHMWgCc8HKiADH1sUMM45Z4CB7zPmMHAH2BzAWtz7AEynafth6FAAsBbGCJbpO5nX4jZyAtypv64HUw+xn2jMaIxDYZ0RETHOYvU/Y0zQ8xC4jMMZ9InAR2CdICvWYXvGROBzMG3CQZ5hYDroe0YAI33/jJrQOHMgmlC0GWczZOj5b7hSkQ/+zsAfJq63qKDuFofRayGSGr1XZmc8f8Z67QFYKWNxKz3TgTcATpA2DmMYEsq5i8OUCnzawgmS0oSeX2vM8XoBXMJi9EFAE25/BNisNhCAINeiy7M/mxvIM7DGq+STYutgMEiVWc/r0YyCzRjNkHcbbMbi4QI7GIeCTXgw1mKMMcRv26FuYpxBx7sZmMcj4QCH8QxMBo5CEwqL7fitxkzk9x0gZcifY+QVPQBAkvWAwxgylEhq9D6S5FeXbiiAk0IGK9WipgKfF2NQUJrwLEOGnofAldH4Wy9YFGzChjEv8BmYhMgyN92+JJpw83MOxw8yDkUtug+5njwdp84hn1gFUgeHI+kTGlYztoiY9t8zJiI/EqTfYkgo14It4mR75sbFS/RyTa6kFQDY+kMG5kb9tbsIBJ1+0JiI/NhaKQaHk+gzjNwcthwDTwOcEUEbdNh/NkMsl9TgleR7ozsBtojFVfRMapy5FCwKW6wRYkrvhS0TeCIcCjs8xJCK/L+FJCyw23OjAVz3YneUNuhHHr30y+TMI4Ae9bk5FfmJERS2uI4+ofytOyQjHzEmIjc2hQyW/mrKN1OmTPlmypclphlU2G7l0S+Tgfmeh8MCDjsxMBl4CBxKGlm2VTXj+W+4coEPwRm0VYuVnyJj0Cqy0Ss5+YgmuDxB9+nUVOCZcChp8LzWYowxxC8tpJhyZi+RErINY0o5bZEUgGZ0u/z+lYErzjdNZeAw8d/7zib/2wfr3vTjCjCVCV6OPsYYa/EmuGJORhaoLQ2TwdsMCc/z0SwFADS3y5Ui5Py7bi5994tTIqmR+Z5vWAPA4g71CeWfPY01Za15nyET+DqklOq85cSi7Vpg93dIhqCVkIyBfHcD2ByHXRiYVP7ZS0wZJyOZ65eEKRb4OAyKCzr/Ss35a0kYwGD1EYsCwNbPjAEWRXkx5h7yl/077vGakufCVSWwU5h7WhmLrRgTJFdLGDydo/rX+hBnihQuVLUPLBg4YxkYQND+W8ZE4MOo9FL6jHJ6N0iZwPth0ZaNwAy7fxbJ6INWQUbPeCys5NyoPuV5GyzKGgz47sfkDz+tXsbzNHElYPAcQ868pTMiPfa98KQhADqe//gaMOVgcUe4b+gJU0m2Pr6FmOo6vffjDz/++OOP3/60T7kNqHn/SDhcqj5B5axRzYA4KynJL+MrDFFZNLC2KSwAg0HKtOekZQb0Lz2g/ziGDKmDYMrtJa5NARbAkqP+M53Z4EPUMmSIvARWAAjsp4ypwF3ElQLQsVOuA4oF7opSDlfTl0gOOfWCvfsCm+4q1Wz20q3TSH539lJIVwJIx07pzg75Ita5ZqxbZHDCYheGFJX85PjlAcA4KyherO6es4bCAYDDvvQp0odqmQ7cDraEsrYcTBuDWAOg55bjn/mJyeiDFqN6ToQFYLDUPGpCOW8pmCpKForcGLbchEoE6LP3xSevj2oFXX8lZz++x6LdNzn9sbVhKist1jmD9PBygq6/aUxRAzn/lTM37Q4A1kpDhMjP1oBF6qwidfYcCVci8tv2kLYGwDgDAJ1W3/vsR7+cR5IhaBGq5w6wgMWmjExGfmEhVUh+KeVaVZxQruvAzkgOOWNcB5EKIHhjztMTTrz2o/kkj4GrTopaJ8iavuuOmPTwJzNZMAWHM+lzyOhJ8tenTlmvBYCTtqZeySu7wiJpcVshrbTI2FKBb0LQmGKdQdb23+6sF2eSDLEAo/7UXQQO+9OnAp+EQd3rd3QZQc+dR+y3x+ar9HZAs0WlDjfO+c4zOfvEeuSKtQDQa4ODL/jv57NZOkdMx8/p80gNPpLklKu3bAastBnV4CPJ/6wPGKQNnmIoUF/Psyp4ArZBsmKcs8j23eXWaWQoQM8z4OAwJs/zZrjGO6ZMstPS6+yw76EH7LIcpKIJJGs/vn7toWt1QrYuYgH02eXyd/5kUr0PUSuAwap/0BfIavBK8vNTFwdsBb7KEJn98dp1ASvIFbxaJNa3NV5QwaMNlRRjnQDoc/RkquZF/aEjxOGsIhcuqNJ2ySVRrcPR/PWpc/fbeNCQDbZYG1IfC7Ts+uAMklTvQ1SWzoPBkO8ZYqFs9JH8/dwesOWqnvbaRcO7AcagoOCVInW/pILHGi8p1gKdzyY1h5FDYR0uLXLOAshgs1NPHDv25FNOPumYYzaEqehwzv2rlcnXYOti0eHoL0kGH5VZ1eB90EpgseRjZAglSEZPTtkBpphy7qWTzit+/viTjz9gq1W7AYA1KCx4tcD8T+r7waejYRtG8isCIA7YYV7UHK8XwjmcV2TSAsjhQha8Da6yQFJjaA2P10UMtvofGYKSpEbvI9NaCSyw1yckfdRipHryDFgpNs2gYnFWUFLwYk7kF0aM1NMg2yBtUpqxH2NO4IswDqcVuWaBdLKf55Pz/O2wFZ1Ez2TgPfUQi3Gkj8yqZ9b//Obd4/YYOpNaBYxBu71eUJI+xEJkDDwHttj0Xq7JlbdGUKHFAwV+6QRB/RtDTK6tB9CEpxlSkd+0QxMOL/IA7AJoFD2Tgc9BKrokz/OKelhcxRCZDCQ/vemoLZfvBACd/6wIsAAGnfleJKk+aAFqjXvAFlsEgjbqcDl9QlkbIEbq2jAGN3z28f+yH312MGwdnOyap/yjO5qwA0Mq8i3IAsdiGEMq8isHqcLiMYa8sXCVWYxhTZlV5fcTBllkxTa5ftVBrABYefR9U0jSxzxG/a2HNMzROYzcChb1b4wXmX8jXB0MBnpqztzF4TCIucoZ3SFVWJdrGsFgxUBNKOcvDVOBoPlrxlTgztVZWT0EZVaV5y8CwDprBBD0qQMA4wCgZe0TnplDxphDzzFoEIvNGVOeZ8BVYvKlUSxuj60xW4tvQ+ogWHRmgXlLwaLLr9QElevDVlGyzQk6fJ/DwF3FVWCwclAmlWEFmKoMHqZnVqPuBzgjSAv6/FEXQIyzALD04W+TMSfoe7ZBDHrPpiYCX4FUUrYRHCbRM6vaOkBMPRabW+CPRSAGzzCkPMfDVTFq4vgJEyZMGDdxQ5i2B4tH6VOeN8NW4HAMfSryqyZIRQbL1ZTJwPPRLChosMRfpcTkZ7JinQFkt6nUlHLewAaBwUsMCdXWgWLKWRzxwjPPP//8808/fwhso+zHkKDnJLjqrGzAyGTk180Qh7H0qcjPnUgZQc/I3IPgGsDhiDzljB5iyhl5nyHl9TpYVORwGH1C+WdPY1BsMJUlqjZO0O9TxgSV2zeKwxj6BD3Phytn5HPmjoRrDIOVI9OqM/vDVuZwAX0q8BkYGKwWNcXI4bBlnOyl83221roqTAMY9J9PTTBwLFwpi60ZmQ4cWo+bcwKfgUFhJ/syFBP0HDxo8ODBgwcNXrYYgGasG3MCRzeKwYBW1YTqn4uJKWOxSayFEIL3rcvDNIaI+1RjgpEvOdiKHJb8UzXleRYcYOQNDanA94yTEhYvMpBk5LftIQ0Agyc1pFSn9xZTQpx9nyEVdUp7kaoMXmBIeN4hrpjFXfTFHA5n7sciJWDMF4w5JzYKDP7DkGDgfWiSYuLwKgNJRv3YiDQGHCbQpxj4QDs4U4E4tHuZkenI9WABhxHMYeBYNBVz2IaRWa+3wKIRHIYxh4H3w0mxJoxjYNpzLByqAj4ocHcJI0vMVs0blNhNvapq1LlLiCkheIUhEXl4w1hsmEfP4+FMEWnCSQzMep4GhwYxWGZe1BQDXx8EGGelgBhngf4vMTId9WMrAERavtaY0hC3Q5MUcOg+WVOR2zYIjH2HIcXA8TC2gHHYl0FTGqcvKlKHjxgTke9DikgT7qRnWjkEFhZrU5n1PAlNxcQ0TWHM2alhYPA4Q0oDjwSckYwYBxzMoBmNc5aEaRRYXE2fw8D5l6yMrLHOOWcFAPqeMoOBuYEj4ADAYR/6FFVbdwOcFREx1qHLCwzMRv2mvUhjWGxKrykGngdYZ0TEWAuMZFSmPY+ERWWClxkS1DAYTTniBEczssDGsBB0m0bNaPx9WTSbAtKMbRiZVc5fsYFkxflBE9TIG/oBMNYaAF3+zajMel4Ci4Yxpu+MGHMYydZnjxuyKPI7rLjvnb+TgbmB7zcZJK28yJCikhf1Qf76HzIw6XkELBoDFjfT5zDwhSHIH3AHVZkOfNsZqc7iLvpU4KvtYVzWAG4iQ2trTuQ2sIDBo+ozjPx8FcA456x1zgL9v9FU1A9s48DiWNZSZOS0c9dqAQCz4omTGZXZGKf1FmkcWOxJrznUQJLTP37qjuuvv/6WR97+LpIMylwNfk3kGAyYFWOKqvz1os37tW/uMmDPh5SByaj/bzHSKGK6fsWQw0D+96BVerR0W27X2+cwMjfGOSvBoDqHE/IY+fIaSHff+z16XvcVNeG5OxzgsDNDgpGzxi+D/C4H/URl0nMsGkgs7mMth4HklGfvvuu/n3kyMKk17g6LBoLDJNY0h9TglYVDUOar579gkWuxK72myEBy9tTJP3qSkUn13AoWjQKLQXMYcxhJcvrUXzzJwFz13BUWdTBYXTWHkfGF8w4bddi5j/1M1uIvS0wtMDoDaf6EMcFI/vXihaN3H7b9vqfd9xMZmYzx917SQBDT4VXWcqieuT4yXeNFcGgosbiaIeZlNQafDSEqi8bIM+FQ0OF4Bs2h+shsCMp0jZNg0Tiw2Go+Qw41BGZDUObGyKPgUA8YeU1DDiPzQ/TcF5MZcyYkLDaj1wQ1sGhQpmscCdtIMFjkZXpNkYzB+xCVaa3xTlhpLIjBONJrkYrVk0fDobDDGDLkkNQYVZmrNd4DK40Ehy1n0eeQVI2qLOjJw+FQH4ut6POowWeDssYbIa8y5NySgMWZrGmC1OC9j8H7oMyt8VZYNBQMWm4nfV7JQF4tRtBgEIMdviO91kU9OXlLWJS0GDGXXvOKh8g7rRE0FBwG/48x5JWMgdO2hUWdYHEDW/PytcYnm5pwN30i8CVIBhaXUkOqwhD5QJORBoMBRv9Bei2lIXLO4RBBwwEWPS+dS4agFWkI5NwLF4FFaYd/vE36WEpDoJ4JETQYLLpcScagpTQE8rFl4FA3Me2fpY/FNJD3tUgzxmkq8vsWSEYMjm1lDFqBhkBOggiwY6iFpA+/NQDEYNlbIxl81ByNwZN8bBUYQaFPQy1kW8MjbQsWWPHSX0lGH6JqAdUYfCA5/cqVAYsKLZqP+5lUH1RTGoMn+eoGMIICB4X5IenDmlUcHeaHrA9zSsAAGz9HMvioORqDJ/nR7oBFmZA7PxyZA0HL7WQImtLoyXljAbHYjrWQrq0IkwEM1niKZPBBNU9jCCRf3wwiAHZjwfk9GgCwwD+u/JlZjTFGZuc+uDlgUVRgvmP+s20MYoGe+z34G9Mas6pMznry0L6AFVRqgF5jPmNWY4yR2fjCLoBFQYd/seCQKsaw4DIlIBbY4p5ZzGqMUZmtPbN7E4xBmdVY8IQ8CDDiK5LUGCNJhvtWhwgE/SLzR8OlYIEt753JrMasMtv65M4Ci2yf4cPyt2hCQxoDdN/h8jenBSZnfX7XIf0BY1BSNho+dFh26PC1IG0LMBZA901OuOPNH2czv3XaJ4+M37YfAGtQtVjAbXT2iz97JudMfuTYlQEYFBUsMXzosNxukDKC/sOHDktv04LSVoDF97n+vRnK5J+f3nXoAAAWZQWdh+UOHd4fkgMx6LDHPd96Zme8evrKgEVyw+FDh2WHDl8JkgMjwGK7X/bqj3OZDjM+uPnAZQBYLDiNA4Cea2y916EH7LhB/2YAxmIBK84i22XZIVvtPOLQQ/bcbqNVe1oAME5QT3EA0H3w1nuNPGDHjZZrASBWsAC1FgD6/nP4PiNHbLf+Uk0AxArasAXQZY1tDzx4x/X6AjAGdbYWALquuNH2+4w8eLet1+gjAIwVpAFWUDggpBUAALBaAJ0BKswBQQA+MRaJQyIhIRN5DmAgAwSyhDjv8AGTJPK7/bMmvBP6cP2n2gfN70i/3T1AOdn/Xf+l6gPuA90b/jf5L/K+5b0AP2d9YD1IP6f/1fYa/YT07fYV/cX91PgO/j398//HsAegB/2/YJ/gHYvf3X8YPDL/B/lX4lfrH8v+ZXriV92uj3H4v96/yU1AvYngE/EDwEs0/3foBe231jvSf8f0F+xvsAfzTzV/zHgb/ZP9D+uHwB/y/+x/+b/Pe6p/P/+f/P+b78v/x3/w/13wD/zD+y+md66P2s9jX9jf/Qcwfew0IICNdUjpDOTbnl7BpHpFttLF4IlK7mM939vb4bZwmx6PSnPKbM+7HA1+QO2Mb0Mk2lRp+IwgVms7/dOVfbhsfH89qiXOWiEgafqxHJ11eosSTDfoY87yrbav7j1hx0K1a7Z+p3+zfWUVbn56h2W7l/QsJvHsGlMKnfYaWYzXLVkB45Xpz4lZvwa7xnXbaqqM98g8fOnTKd+eRdWUx1h8uW50rk1FMTo7xsCMbTf3Dj5rn3596wCwYAoX7lUfiTQJCMEh4l5uAZELzZF6pc62xyZFkVx2hyonq7UX0QW23UJzMh9/17UbUYZLXVxTqJIKsrpLbp58b2+GIBydFlWI+o4UBWQstzS9xzBzVdvnyls7pHKKxNuX8P/NS+P4VtV/G5HuYgxhD5vadjUWEkT/C6+cq3zUCqL3IWwgNvfnmz8QA7RJjG3+ZzBrLpUmB0sH2malTBX9ulcFWhE4gUn0IN4Wbin0ktA7YtZQmfOthFa0NPS7BOLU2iE6IYjUN6UjOYjuhFV9kF632tC0dYnbYbkRLGuNxKhrLlatiN45ZIMNXhFM6HwUjIxUzVOnYTmM9PAZV4N/x8hRipakp5UHvrkbmoo/e/dfHDUAInZ3bq0ffnOirTDV93LBnw1e9wyaXbYPBh1O4v4kMb8iaPI0ayvrKPYAAP7R89l1GohZColC3mZ6eDfNVUKcTYXgPjppH3LHfw0s5gH/reZqD6YwSvKvQBGhkIuBj8z61/kDDn8a3PXnBADBT4gWaIjZfPLnXh2PypzTx1wtgIshYDK3wBUPvM42Jkekf81mjf3OF+guTV5B0IKImOYiP1Ed5etZoqJvR3DDioctfUUWLhPbSmh9fhGBBoODOjvtVW90hgCQc6kTBuKCXjSZyMjxD9EH08rxbaLb7+8SnUth0chCpzu9MzPU/Oradxpxqt4epA2++92uGJLmSK73fyP3e+uZtfoUo/RXp+Mwe4DNYBxlWh5b9u/nXEnlwRTE8mcSgaY5uiL+AKW6JIU57zM5/Qkuw5DX5P3mkrYy9E3OyendVkiQQXDm/ggT0xLjr+TQCulsSd5V6reoZuJA+hLKMgwWjGRoRWA3KeNNoksg6Ld8bsH/OTUgACeDB6jPCZ+Vd6OfXmiS7SHB5NMARukp+FEEC/Dl4/lBHdDLFHP13NGIH1YmQJmj6lITU9PwdRAnCxtFZ02O6MZFPmCoQ4sJu6XRzmYsrZd4JHhkIvLRUrwguRAzXHfzfE2igEq6utAF2C2haJq1FlVuKvHBKTy86C3NBA9VVW4mWvvP4GhKtzn8N2+CYFPitkbWQPXFmkKGywnPgqCpOjn64V8YalzvZL9TYQtIDfzZXwVwD0LgQPRyrW6eVt10S9DCRLxb0N/VZaPZgdmcmdy9SYzdDhtpllaZCVhA50m4fnyHO0Eb1tv4laCfwURaz3G9WlhdbouP+aRgGxML+ClueRxjks4ux5zqIgGKXnCEfxfb7bGNJngfHZ8VvYov56KvKnaytCsmSYN6vNWWQJVN4/j4LI3OM/fRMY5YXSdVwedt97KqdAwP8DQlW9aUah66sGtMpMgmC+mbqsVlYTNfeMmNBX6TFxlIED9RaEaryyN8JA3/iK0womLwG1nO0iJAuX2XcjVagQ+4MCMhucFccT3gpN+bL3aTWoUSGyrn6VqyRtLtrGdxXFi7/+9p1Nzol1FbK766cyJCqI7QY9nqbF//sfEsqg8garWx2AAKwUmCk6iVRuZ0/Va4tcxWmJ0pp7LWWBp0tekrERRm+iI5U6KQBTWM55P9Ex4xHxUfFou00JxbQTRwuxo+N9vFheIj3NzbUAxcHiMW5aO2hCgxY0/uDQcc/Qc+miiVailoyHgpl5jKx7yb4WWjXZJaIuMY6HY7obKdXXVr44z/FqfN5qs6b1lkbClLI/cZKWxfmgr8HgasBhrmCxfs79HP91r8EY60LWGt6lJaxA+CXbGY58nVN64dMLVFy/MCRjtMmNTSXLvaG1pp3hpBQTjMe31j++pCF2nMXeRZyliq3WBIOOMnceiu4vdn2DZ8gV7dWHZLdA9RPtchazUeHa60XalIkW5kjx7ra02KjGtABJPUBo3D9NBegodL2OcVJmr/rOzozNqFAHMsgRSXcFH4gZ69dncJquDcbsmyAhX+gK3XuawAO6MdmcXdQII919LNPa2cQgYsE6Rydzsb6u/9+Fku6HHW6PfHGd0sXPc/GS6DVD9aWSfdVNs3CbwreJkE9rgZX6F8sfPgy2JPwMSdbkcTTVSxeTu4nmnYwVdrmzxJ0aLcaJp6gBJiNXB4H6w+B1RzvM5GJHj5iEBVHBSWki66/uwhGqGCsGvmPXru2WgLjcq9nhuidYQsfM2AetpFLAv3N2iKOj4gP3j5mYe1OjlwQdI8F4jJw5fCPUVo67+q3Dd712QI7IkVgs2VxPL/2Nfty0p3CXwYerCfL5NVIsfoJmVl2shG2Lp6GS37XD2xp1j0F4KJKls3YyiesBH5XYPW6OWSPnwM9Kzj+r28ZyiY/EgaUC7W/SaZEIsZjVmDIJDo+EZx0NQ2F88KM5N9pKb+/jW9pUIBVcfjaPW8+HWh5Yw1wc9YSSTgIjr6QKl8pI8mnCLUnOsDi7L3D7UcvBWbFCE7Iiw6jaz1VqMZK5bK9NleQwWBPlJinmet2KUTZ4b04vg3r9afEYL1qEjPfahhNGUqMFIbqu0H5LaazuUeFXlFKLPda1Lwshy2QeTYemc6x6ouGb0yEKbv2xCkUKHparM3gULklmedQoDwoYZlb6NuySKpqE4tg/R3K5XubMA9jCT7U6uGSEBEqwhgTIQGcbOTLrVoEDLrBSedcloF2LWjNO49BqoLrn0OXX5BR2BrsAo1+gHiLSMqINkYXRxof7NtioMn9kXUXs29/RqrrCwD8JmzDCwOmw1tuFtcRfD1ccjIohRT/4PoQSQpsrxxZOYTsZTOeBxxaqUmUDptNess7BvfssJzRNyHK0/c9ZfruGqztYScFSPjWAgeg/Ohh/R9DfjFTY9AhacUei1w3P6JSuocmqdfR5dmYhX5/oQbo17EVNqbshZqT+q+Sy/AIqAAaXV4LjzZi8ttTEwAMD5pEBM0wGEFCehzwqs5MwL6yk7HQdTOGjzIeQ1YRsdV7OtBJJyR1ZF4+KGTSXfHxHg5UD23outvdFem0qgCA5X8l1Dka4cVJd3A1ftKpyTRvhuZjfXRwHOW2gCmZj3dj9CWBlxku2RucYClfwhWndzT0MzChcLl6Na44eGRelraED1A/UzwByT7KoKB3p3LK7ET6UHOaJW4ZIHZwqkcevnnXEq64cGUbSJ7dHrQ7L/zH/hsODX9Rex7kgiaIYIrLk7k8Rb8nCRd9Gjj1Sj/FYFhyTu82AwsyHT1f+NRgWGU38pzkk5/C3lu+USgmKXtF4rbFZN+Z19/4aenjr+ju0ehIQCwaiFHMLEe1FVxL1ybth7QjjHwVyQ/bnOb+1Ty5IPkybePF8U7ATElNeN0qkvNbdll1JlYcKMUuYvf4VyvyMI4tmraQ7mP1avtScLVa/tPZgj9lO2FkUUTx6OMlSPyJHa5ec47XnQy5VlTw88xNWunnPJVkWQJ5aqbZipmusR5fCQC3f/tBPw79UnSU7I/g5SAlOXZuWykO7Q3vN00V3d0MqojL3paxLLgmPAAfYWTFnw4yOEMwhCi4dHfLhoMxfvA0S8Ky/xLy0i57ohdhY4P041UIqTFdrvnmpwAWdHnRqhTvZ13uqyT7D0lVN9yq97Bn7qXRHcFgqAHC46MTyQJpT+QV2U4o2Wx0JCZWcbPWKvVoUPXTFi3bYzg9fyKFXST8Oqlpi4Kw+X5CcesbuVAQ6rje55xC2GX/pT/29arBBzv887ehCiMLTTNK4giV+ZjpfC62vvolJCf7tQSlN2dwftSe9sMzsMDwzODu3hGprL7ryvlN0YoXSjazYRB4kScQZHFV74ske8dNKMT6FZGwZlCJBwJJt0G7vDPAyOjwHV/V2pjqGb/ndgTaefoBMj3Hwgguy8Ac36zIeENTtE/cCm2RuZLq0AIQCbwjR0ww+xRyuQj8SMISIpaVafFX5BRLpJIxU1cVtL2KFq731sfKFEHpjQIcjXWcexbIBUesSQE3bKhdUUhn7iWMHRxqGMqA9ojU74DxkpsSbS+mWMstp5p91tYmHDOasSaZTnaACwuUc2ySe6w5MCPRDsp4zh+F/3Ucg0LH9nEGswvhfD6veIeDooxU5WyOzJbXgJKe96LD79kuCf9kYZhc3ACaoUAFMtXLP6SZwct95tZih/9VuX82BEx25GA+am6WtVa+yYvfuJnkNdrjynhZJ8n2hnCuZCWkABmsRjOfX3RydRrMPI8xA2rlqHbaiczqYJ6qtt3uYk0F+mlwPvmjzAAoXIpbsQWzn4TVwmmRx0k99nsFu2gikC3i8iivwvjmbbzeXAX2E1A26YhAtY068+ETDlyw4rY+6Vm5WoFcYQeOpJ1B1x/NGxJi1YAMhdO7e8PzFgt6Ne3uLz+0qWEbjiu8ykh94riJUCm5iq52nOuMPB1W4MG0qDQpi5Bez5WY3KcZyzCgqxnNID/uHd3gIT2l9NO1BgoxBKY2shYYoogCoKeqpHQ90hPqzOPkXkMppJPJJjoeCQGFHiJZSe6YckFSg0PsA1c+NT4tw8t9+6+PPEHr8BHqj6yzS6jfJgI1oldE/Ka5cVT4a6WgjVnywazcxOuHIfYeO8Qg1sQdTbZUn9eOcr/FmVNzwVurxaDjeHgcT5rb2i5kv/HjxnaSxJUUftNZ7AjiF1u8IXvmes3RAJUeXVxHHI5mrfRKEMZ0ewfyapzNrQ1AArEW351ViM7PogL8njO5D2GCg3+82ySHzvfc8DxgIJn/nJQUGQfZ8OqB2qnRcD+JnC3YmwOj9juuTmQlBkFzdxlzedp/mF7rFjHE6/Qd3nU3OEyjizFN4RSnN1JH79K9v/58z7oy4djiLs6jdPgr3wyFdo8D6slbG75a8T+56Az/U4LNZY7NQqctgg5FvRJV4Pcfuu64ABiDmul1vRQ+YWETuQzBTNEo3IUPSJkefqDdcgmZXUDPxL2Md+MmPQfxSQ2E2YanThoPsp1Bp8ZfJCtxnrf48Q5G8hDW9LHmKphCJRVV/+8YOMHDQYOR1ZIzmbQmjSQV2rJvddE7x0TL7pFTM4QoY/2/KkI8y+z6MNlysF34gH/33QHy7yNjPXN1S0JpNvk9wHkAq/zOwiqXnvZuYAj/LCvhyEUlHbS7e/WfUXdzd5NmZj2eitKqem45KSwH+uIAttEvrJGPpyohJiSvD8xncbA0oUJp98cpTy7qqhbVG47OEcYQTpfJNohkTUKat6LnIV2xZAx7xd7Or0JYA6eq6f/5Gb7o3CsHXR9CkgLv355VSVVpcIOagD6iWtV7rX+Qlx3pm8Wm0cjm8kFzSF5J4Oc2nm5pqPOb5522SQL8WfY4/o6sWHyWKK4BlVq1O9pYcRWGSwrJEUHYy4hrnSyJAW60V21zZTMLO1VoUZjTKGoc6ilhsGcuNfeFxX9YAw/QUAAAkf28piaFsbZOIubmDqLwng/VvJ8Iu/bHCxgIyy8c5NKsa2pcnZvFC5tslyk08mwxg2QrQU7per/UOK3jeHHcbj1Ukmql0ZA29kaYLvIB2bE+TAtEewu9Gwa7JL76CIZFbeTMww6HwSR8+f2DIQ9tDFjheyXzqaoTy+fhxSC4wl39F+PsWDOzdevw74yFPzCqlHhq5gDNwWdHNL1oqnXyhiIyGezMQEgCRejGoIA3tqLBsLhQcrJQe+rQigqzLV+xxc6d3OpV6g8nbhcPuaKsH3h6ouK9wCkhCPLQyvKY4gbPE2vPLgyOXHIK/lIsc7RVHgWp6hW798gRfPiPEf3wc8pFMdhcIs4wfTki0gKJ72h27PPG+Qn9O/im6rzerl/GJ6IuF3VWCo40mYk5kJ+raW0ztWLlZPE3eLL52WToYISfCdbeeP8n48Er6kLYzK46MzhLebIyqgJqzSp7WMj3X+XTEfQO0SxuB4+n1JYdpz16QIwYi21zq5NnKyYOzRXgaInlNPR3nDICens3ADsf1hzvb879/Rbfvi8C8wQT4Xh76hLJjsMEiDj4gQojZ7AQvWKQRmXB5S3M5FssdqmfYl09pVieCd2S8jBvAyQgFtSY8iTG3/jUOOqfHL1KHgtjuk9XL94NFHjbjZJEv2tYdSbjC9ADNwRf/DYctS5eO6idngHjPWSOv1QOqZG31SfOpncoDio8w4ciIcAb/ZRLANFvonBCxu248kj3cSmrPBgaIbA0K/gVy5jxonOdZUPrcEIZnTd7oOqdU00ePVF2S3glrvAed+Md2wr9Mcb37LxhNmxJINsTodhvqkuB9qfUDbJ23uFF5h4gOSZMHvNZzfBfPUaK2mmvo5++p6cmGCwD1s/Iwak8tBzreaeCx2v2bdUe9fVweAJ6JS5m6kjS5J2jaRr3geuIiXiX/HcwchFHxWaR5rIWdzIcl+/WJHtRV+CUU8bYaWNJ3gslah49SUaEcDZVdmoJ12yNzjH05hTAgDWUUGDX2mUsLKOXVwcFyZGUBFvrXJXdRKkItDMInZ0rl7F6kCwdEBt4sKmjsxK0273fqiFE9Ls86clLEYstVfTdfSiw2Nw8gFdPJZPB4zs8G/HdtJNFEABb9mkQ3WGRel9sQPXhg1iuFzf48fYPhvexZfMV0+BdZu9aa41ahojAtZ61foX38PUgyVZ24D3t7Qz4Udr6GQrOpkkczeTnCv7jzQFZkBQ5mHPIlmdJTf8TM+g/wjWBM/jmhn6D42SAIWSByrL6aovOXP/1ZoQiWCLgStnpn+bmW9vWqv1PQ0ABUK3/IAfTXxOG93Z3O/xOG93Q/TRtGEotUY/tddDn4TIPQ3RE/bqHzN3xF/MbJAdC9Tq0gD8nE72Zpif/6DfeqE8gITfxtv5Xu9b73867a7WwxIPSqOFkgIkFJMuLL9f+CUY+o5Nsxspnt8Be52pwSXN0+O+n+IVr/u0Pd6TrKiAiyOkzQP27izsxunhv4V3wa/X1+SkSmGeewA6OAAA" alt="Per Scholas logo." width="230" height="33"></div>
+    <h1 class="page-title" style="border:none;padding:0;">AWS Cost Management: Cost Explorer, Budgets, and Cost and Usage Reports</h1>
+    <p class="page-sub">How to see, organize, watch, and analyze AWS spending: AWS Cost Explorer for analysis and forecasts, cost allocation tags for ownership, AWS Budgets for alerts and actions, and Cost and Usage Reports for line-item data.</p>
+    <div class="sr-only" id="live" aria-live="polite"></div>
+
+<section class="panel active" id="overview" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+
+  <div class="overview-box">
+    <h2>Lesson Overview</h2>
+    <p>Cost optimization is one of the six pillars of the AWS Well-Architected Framework (lesson 275.1), and one of the four domains of the AWS Certified Solutions Architect – Associate (SAA-C03) exam. A cost-optimized design needs more than cheap services. It needs a way to see what the account spends, to know who owns each cost, to be warned before spending passes a limit, and to analyze the details. This lesson covers the four tools that do that work. It builds on the pricing options in lesson 267.3. In this lesson, you will study:</p>
+    <ul>
+      <li><strong>Cost Visibility and Cost Explorer:</strong> what AWS Cost Explorer shows, how far back and forward it looks, its granularity options, its reports, and its recommendations.</li>
+      <li><strong>Organizing Costs With Tags:</strong> why a tag must be activated as a cost allocation tag, the two kinds of cost allocation tags, and how a backfill applies tags to past months.</li>
+      <li><strong>AWS Budgets:</strong> budget types, alerts on actual and forecasted amounts, budget actions, and pricing.</li>
+      <li><strong>Cost and Usage Reports:</strong> the most detailed billing data, delivery to Amazon Simple Storage Service (Amazon S3), and the move to AWS Data Exports.</li>
+      <li><strong>Comparison and Scenarios:</strong> a comparison of the tools, and a cheat sheet for the SAA-C03 exam.</li>
+      <li><strong>Knowledge Check:</strong> open-ended questions with model answers.</li>
+    </ul>
+  </div>
+
+  <div class="overview-box">
+    <h2>Learning Objectives</h2>
+    <p>By the end of this lesson, learners will be able to:</p>
+    <ol>
+      <li><strong>Define</strong> AWS Cost Explorer, AWS Budgets, and Cost and Usage Reports, and name the question that each one answers.</li>
+      <li><strong>Describe</strong> the history, forecast, and granularity options of Cost Explorer, and which of them you must turn on.</li>
+      <li><strong>Explain</strong> why a tag must be activated before it appears in cost reports, and what a cost allocation tag backfill does.</li>
+      <li><strong>Identify</strong> the budget types, and the alerts and actions that a budget can send or run.</li>
+      <li><strong>Differentiate</strong> legacy Cost and Usage Reports from Cost and Usage Report (CUR) 2.0 in AWS Data Exports.</li>
+      <li><strong>Apply</strong> cost allocation tags, Cost Explorer filters and groupings, and budget alerts to a cost-tracking requirement.</li>
+      <li><strong>Compare</strong> Cost Explorer, AWS Budgets, and Cost and Usage Reports for a given requirement.</li>
+      <li><strong>Evaluate</strong> a cost visibility requirement, and choose the tool, the granularity, and the notification method.</li>
+      <li><strong>Design</strong> a cost governance setup for a multi-account organization with tags, budgets, alerts, and detailed reports.</li>
+    </ol>
+  </div>
+
+  <div class="overview-box">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#cost-explorer">Cost Visibility and Cost Explorer</a></li>
+      <li><a href="#cost-tags">Organizing Costs With Tags</a></li>
+      <li><a href="#budgets">AWS Budgets</a></li>
+      <li><a href="#cur">Cost and Usage Reports</a></li>
+      <li><a href="#comparison">Comparison and Scenarios</a></li>
+      <li><a href="#knowledge-check">Knowledge Check</a></li>
+    </ol>
+  </div>
+
+  <div class="overview-box">
+    <h2>Acronyms and Terminology</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th scope="col">Acronym</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>API</td><td>Application programming interface</td></tr>
+        <tr><td>AWS</td><td>Amazon Web Services</td></tr>
+        <tr><td>CSV</td><td>Comma-separated values</td></tr>
+        <tr><td>CUR</td><td>Cost and Usage Report</td></tr>
+        <tr><td>EC2</td><td>Amazon Elastic Compute Cloud</td></tr>
+        <tr><td>ECS</td><td>Amazon Elastic Container Service</td></tr>
+        <tr><td>EKS</td><td>Amazon Elastic Kubernetes Service</td></tr>
+        <tr><td>IAM</td><td>AWS Identity and Access Management</td></tr>
+        <tr><td>RI</td><td>Reserved Instance</td></tr>
+        <tr><td>S3</td><td>Amazon Simple Storage Service</td></tr>
+        <tr><td>SAA-C03</td><td>Exam code of the AWS Certified Solutions Architect – Associate exam</td></tr>
+        <tr><td>SCP</td><td>Service control policy</td></tr>
+        <tr><td>SNS</td><td>Amazon Simple Notification Service</td></tr>
+        <tr><td>SQL</td><td>Structured Query Language</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+</section>
+
+<section class="panel" id="cost-explorer" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+<h1>1. Cost Visibility and Cost Explorer</h1>
+<div class="problem">
+<h2 class="ps-heading">Problem Statement</h2>
+<p>FlashCart Inc. runs its online store in six AWS accounts that belong to one AWS Organizations organization (lesson 268.2). The AWS bill for last month was much higher than the month before, and the finance team asks a short list of questions: Which service grew the most? Which account is responsible? What will FlashCart spend next quarter if nothing changes? The finance team also wants to know whether the company’s Reserved Instances and Savings Plans are being used.</p>
+<p>The engineers do not want to write code or build a data pipeline. They want a console tool that the finance team can open, filter, and save. Someone suggests turning on hourly data to find a spike that happened last Tuesday. Someone else asks whether the tool costs money.</p>
+<p><strong>Your challenge:</strong></p>
+<ul><li>Choose the AWS tool that answers the finance team’s questions with the least effort.</li><li>Describe how far back and how far forward the tool looks, and which data options you must turn on yourself.</li><li>Decide whether the hourly data and the API are free, and say where to check the price.</li><li>Name the reports and recommendations that help with reservations and Savings Plans.</li></ul>
+</div>
+<h2>1.1 What AWS Cost Explorer Does</h2>
+<ul>
+  <li><strong>AWS Cost Explorer</strong> lets you view, analyze, and forecast your AWS costs and usage over time. You can use the Cost Explorer user interface free of charge.</li>
+  <li>You work with a main graph, a set of reports, and filters. You can <strong>filter</strong> by dimensions such as service, linked account, Region, usage type, and tag, and you can <strong>group</strong> the results by one of those dimensions.</li>
+  <li>You can save a report with its filters and grouping, and you can download the filtered view as a CSV file.</li>
+  <li>Cost Explorer helps you find trends and cost drivers. It does not send alerts and it does not stop spending (section 3.1 and section 3.4 cover the tool that does).</li>
+</ul>
+
+<h2>1.2 Turning It On and the Data Range</h2>
+<ul>
+  <li>You turn on Cost Explorer in the Billing and Cost Management console. You cannot turn it on with the API.</li>
+  <li>After you turn it on, AWS prepares the data for the current month and the previous 13 months, and it calculates a forecast. Data for the current month is available in about 24 hours. Cost Explorer refreshes its data at least once every 24 hours.</li>
+  <li>A forecast is a prediction that is based on your past usage. Cost Explorer forecasts use an 80 percent prediction interval. If AWS does not have enough data to produce that interval, such as in an account with less than one full billing cycle, Cost Explorer does not show a forecast.</li>
+  <li>The Cost Explorer user guide and the Cost Explorer FAQ describe a forecast of up to 18 months at monthly granularity, and up to three months at daily granularity. One other AWS page still says 12 months, so check the current documentation before you quote a number.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 270" role="img" aria-labelledby="t1a d1a" xmlns="http://www.w3.org/2000/svg">
+<title id="t1a">How AWS Cost Explorer turns usage into answers</title>
+<desc id="d1a">Cost and usage from all linked accounts flows into AWS Cost Explorer. You filter and group the data, and Cost Explorer returns graphs and saved reports, a forecast, and purchase and rightsizing recommendations.</desc>
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
+<rect x="15" y="80" width="175" height="110" rx="8" class="s-box"/>
+<text x="102" y="120" text-anchor="middle" class="s-b">Cost and usage</text>
+<text x="102" y="140" text-anchor="middle" class="s-t">from every</text>
+<text x="102" y="160" text-anchor="middle" class="s-t">linked account</text>
+<line x1="190" y1="135" x2="240" y2="135" class="s-line" marker-end="url(#ar1)"/>
+<rect x="242" y="55" width="190" height="160" rx="8" class="s-hot"/>
+<text x="337" y="100" text-anchor="middle" class="s-b">AWS Cost Explorer</text>
+<text x="337" y="120" text-anchor="middle" class="s-t">filter by service,</text>
+<text x="337" y="140" text-anchor="middle" class="s-t">account, Region, tag</text>
+<text x="337" y="160" text-anchor="middle" class="s-t">group by a dimension</text>
+<text x="337" y="180" text-anchor="middle" class="s-m">change the time range</text>
+<line x1="432" y1="95" x2="490" y2="55" class="s-line" marker-end="url(#ar1)"/>
+<line x1="432" y1="135" x2="490" y2="135" class="s-line" marker-end="url(#ar1)"/>
+<line x1="432" y1="175" x2="490" y2="215" class="s-line" marker-end="url(#ar1)"/>
+<rect x="492" y="20" width="213" height="70" rx="8" class="s-box"/>
+<text x="598" y="50" text-anchor="middle" class="s-b">Graphs and</text>
+<text x="598" y="70" text-anchor="middle" class="s-t">saved reports</text>
+<rect x="492" y="100" width="213" height="70" rx="8" class="s-box"/>
+<text x="598" y="130" text-anchor="middle" class="s-b">Forecast</text>
+<text x="598" y="150" text-anchor="middle" class="s-t">of future cost</text>
+<rect x="492" y="180" width="213" height="70" rx="8" class="s-box"/>
+<text x="598" y="210" text-anchor="middle" class="s-b">Recommendations</text>
+<text x="598" y="230" text-anchor="middle" class="s-t">purchase and rightsizing</text>
+</svg>
+<figcaption>Image 1a — Cost Explorer takes cost and usage from the linked accounts, lets you filter and group it, and returns reports, a forecast, and recommendations. (Original diagram for this course.)</figcaption>
+</figure>
+
+<h2>1.3 History and Granularity Options</h2>
+<p>Some options are on by default, and some you must turn on. The management account of an organization turns on the extra options on the Cost Management preferences page.</p>
+<div class="table-scroll wide"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">What you get</th><th scope="col">How to get it</th></tr></thead>
+<tbody>
+<tr><td><strong>Default history</strong></td><td>Up to 13 months of daily and monthly data, plus the current month.</td><td>On by default after Cost Explorer is turned on.</td></tr>
+<tr><td><strong>Multi-year history</strong></td><td>Up to 38 months of history at monthly granularity, to study long trends and year-over-year change.</td><td>Turn it on in the Cost Management preferences. AWS lists it as a free feature.</td></tr>
+<tr><td><strong>Resource-level data, daily</strong></td><td>Cost and usage for individual resources, at daily granularity, for the services that you choose.</td><td>Turn it on in the Cost Management preferences, and pick the services. The data appears within 48 hours. AWS lists it as a free feature.</td></tr>
+<tr><td><strong>Hourly granularity</strong></td><td>Cost and usage by the hour for the past 14 days, either for all services without resource detail or for Amazon EC2 resources. It helps you find peak hours and choose a commitment.</td><td>Turn it on in the Cost Management preferences. It is a paid option, and the data appears within 48 hours.</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Price check:</strong> at the time of writing, hourly granularity costs $0.01 per 1,000 usage records each month, and one Amazon EC2 instance that runs all day produces 24 records a day. Each paginated Cost Explorer API request costs $0.01. Prices change, so check the Cost Explorer pricing page before you quote them.</li>
+  <li>Hourly data also shows in the Savings Plans utilization and Savings Plans coverage reports once it is turned on.</li>
+</ul>
+
+<h2>1.4 Default and Saved Reports</h2>
+<ul>
+  <li>Cost Explorer has five default reports: monthly cost by service, monthly cost by linked account, monthly Amazon EC2 running hours costs and usage, daily costs, and AWS Marketplace costs.</li>
+  <li>You cannot change a default report, but you can use it as the starting point for your own report and save it with your filters and grouping.</li>
+  <li>The AWS Marketplace report shows how much you spent through AWS Marketplace.</li>
+</ul>
+
+<h2>1.5 Reservation and Savings Plans Reports and Recommendations</h2>
+<div class="table-scroll wide"><table>
+<thead><tr><th scope="col">Feature</th><th scope="col">What it tells you</th></tr></thead>
+<tbody>
+<tr><td><strong>RI utilization report</strong></td><td>How much of your Reserved Instances you use, how much you saved, and how much you overspent on unused reservations. It covers Amazon EC2, Amazon Redshift, Amazon RDS, Amazon OpenSearch Service, and Amazon ElastiCache.</td></tr>
+<tr><td><strong>RI coverage report</strong></td><td>How much of your instance usage a Reserved Instance covers, so that you can decide when to buy or change a reservation.</td></tr>
+<tr><td><strong>Savings Plans utilization and coverage reports</strong></td><td>How much of your Savings Plans commitment you use, and how much of your eligible usage a Savings Plan covers.</td></tr>
+<tr><td><strong>Purchase recommendations</strong></td><td>Cost Explorer suggests Reserved Instances and Savings Plans to buy, based on your past usage. Lesson 267.3 explains the purchase options themselves.</td></tr>
+<tr><td><strong>Rightsizing recommendations</strong></td><td>Cost Explorer suggests changes to resources that are larger than their usage needs.</td></tr>
+</tbody></table></div>
+<div class="callout warn">
+<span class="label">Exam trap</span>
+<p>Cost Explorer analyzes and forecasts. It does not warn you when spending passes a limit, and it does not stop spending. A question that asks to be notified, or to act automatically, points to AWS Budgets (tab 3), not to Cost Explorer. Also, hourly data and resource-level data are options that you must turn on, and hourly data is paid.</p>
+</div>
+<div class="callout tip">
+<span class="label">Memory hook</span>
+<p>Cost Explorer looks back and forward. Budgets watches and warns.</p>
+</div>
+<div class="exam-question">
+<p class="label">Exam-Style Question</p>
+<p class="note">Written for this course. This is not an AWS exam question.</p>
+<p><strong>Scenario:</strong> The finance team of a company with 12 AWS accounts needs to see the last six months of spending by linked account, and a forecast for the next quarter. Engineers do not want to write code or move data. Which solution meets the requirement with the least effort?</p>
+<ol type="A">
+<li>Use AWS Cost Explorer, group by linked account, and view the forecast.</li>
+<li>Create a budget in AWS Budgets for each account.</li>
+<li>Create a Cost and Usage Report, and query it with Amazon Athena.</li>
+<li>Turn on AWS Config in every account.</li>
+</ol>
+<details><summary>Show the answer</summary>
+<p><strong>Correct answer: A.</strong> Cost Explorer is a console tool that groups costs by linked account and forecasts future cost without code or a data pipeline.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>A</td><td>Yes — it groups by linked account and shows a forecast in the console.</td></tr>
+<tr><td>B</td><td>No — budgets alert on thresholds. They are not an analysis and forecast tool for six months of history.</td></tr>
+<tr><td>C</td><td>No — it can answer the question, but it needs a report, a bucket, and SQL queries, which is more work.</td></tr>
+<tr><td>D</td><td>No — AWS Config records resource configurations, not costs.</td></tr>
+</tbody></table></div>
+</details>
+</div>
+<div class="callout exam">
+<span class="label">SAA-C03 Keyword Triggers</span>
+<p><strong>Trigger 1:</strong> “Visualize and analyze cost and usage over time, and forecast future spending”<br>→ AWS Cost Explorer.</p>
+<p><strong>Trigger 2:</strong> “See spending by service, linked account, Region, or tag in the console”<br>→ AWS Cost Explorer filters and groupings.</p>
+<p><strong>Trigger 3:</strong> “Check whether Reserved Instances or Savings Plans are being used”<br>→ Cost Explorer utilization and coverage reports (or a budget for alerts).</p>
+<p><strong>Trigger 4:</strong> “View cost by the hour for the past 14 days”<br>→ Turn on hourly granularity in Cost Explorer. It is a paid option.</p>
+</div>
+<div class="resources">
+<h2>1.6 Useful Resources</h2>
+<ul>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/console/billing/costexplorer" target="_blank" rel="noopener">Analyzing your costs and usage with AWS Cost Explorer</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/bcm-lite-cost-explorer.html" target="_blank" rel="noopener">Use Cost Explorer in the Billing and Cost Management console</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/ce-default-reports.html" target="_blank" rel="noopener">Using the default Cost Explorer reports</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/ce-services-hourly.html" target="_blank" rel="noopener">Hourly granularity without resource-level data</a></li>
+<li><span class="rtype">Blog</span><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/extended-history-and-more-granular-data-available-within-aws-cost-explorer" target="_blank" rel="noopener">Extended history and more granular data in AWS Cost Explorer</a></li>
+<li><span class="rtype">Pricing</span><a href="https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/" target="_blank" rel="noopener">AWS Cost Explorer pricing</a></li>
+</ul>
+</div>
+</section>
+
+<section class="panel" id="cost-tags" role="tabpanel" aria-labelledby="tab-2" tabindex="0">
+<h1>2. Organizing Costs With Tags</h1>
+<div class="problem">
+<h2 class="ps-heading">Problem Statement</h2>
+<p>In Cost Explorer, FlashCart sees one very large number for Amazon EC2 across all accounts. The finance team wants the cost of each team (checkout, search, and analytics) and each environment. Last month the engineers added a Team tag to their instances and buckets, but the tag does not appear in any Cost Explorer filter.</p>
+<p>A second problem appears when the analytics team asks for the cost of its resources for the last six months, because the tag was added only recently to resources that have existed for a long time. A third problem is that some engineers wrote the tag key in a different way, so the same team appears under two names.</p>
+<p><strong>Your challenge:</strong></p>
+<ul><li>Explain why the Team tag does not appear in Cost Explorer, and name the step that is missing.</li><li>Say who can perform that step, and how long the change can take.</li><li>Choose how to show past months by tag, and name the limit on how far back it goes.</li><li>Suggest a way to keep tags consistent, and a way to find resources without tags (lesson 274.3).</li></ul>
+</div>
+<h2>2.1 Why Tags Must Be Activated</h2>
+<ul>
+  <li>You use tags to organize resources. You use <strong>cost allocation tags</strong> to track costs at a detailed level.</li>
+  <li>A tag does not appear in Cost Explorer or on the cost allocation report until you <strong>activate</strong> it as a cost allocation tag in the Billing and Cost Management console.</li>
+  <li>After you apply a user-defined tag to a resource, it can take up to 24 hours for the tag key to appear on the Cost allocation tags page. It can then take up to 24 hours for the tag key to activate.</li>
+  <li>You activate a tag <strong>key</strong>. Activating or deactivating the key affects all values of that key.</li>
+  <li>Only the management account of an organization, and a single account that is not a member of an organization, can open the cost allocation tags page. When an account moves to another organization, its tags lose their active status and the new management account must activate them again.</li>
+</ul>
+
+<h2>2.2 Two Kinds of Cost Allocation Tags</h2>
+<div class="table-scroll wide"><table>
+<thead><tr><th scope="col">Kind</th><th scope="col">Who creates it</th><th scope="col">Prefix</th><th scope="col">How it works</th></tr></thead>
+<tbody>
+<tr><td><strong>User-defined tags</strong></td><td>You define, create, and apply them.</td><td>The cost allocation report shows them with the <code>user:</code> prefix.</td><td>Activate each tag key in the Billing and Cost Management console. Use AWS Tag Editor to create and apply them in one place.</td></tr>
+<tr><td><strong>AWS-generated tags</strong></td><td>AWS, or an AWS Marketplace seller, defines and applies them.</td><td>They use the <code>aws:</code> prefix, which you cannot use for your own tags.</td><td>The management account activates them, and the activation applies to all member accounts. An example is the <code>createdBy</code> tag, which records who created a resource. It is visible only in the Billing and Cost Management console and reports, and it is available in specific Regions.</td></tr>
+</tbody></table></div>
+<figure class="diagram">
+<svg viewBox="0 0 720 190" role="img" aria-labelledby="t2a d2a" xmlns="http://www.w3.org/2000/svg">
+<title id="t2a">From a tag on a resource to a tag in the cost reports</title>
+<desc id="d2a">You tag a resource. In the Billing and Cost Management console you activate the tag key as a cost allocation tag, which can take up to 24 hours to appear and up to 24 hours to activate. Then you can filter and group by the tag in Cost Explorer, the cost allocation report, and Cost and Usage Reports.</desc>
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
+<rect x="10" y="45" width="150" height="100" rx="8" class="s-box"/>
+<text x="85" y="80" text-anchor="middle" class="s-b">1. Tag the</text>
+<text x="85" y="100" text-anchor="middle" class="s-b">resource</text>
+<text x="85" y="120" text-anchor="middle" class="s-m">Team = checkout</text>
+<line x1="160" y1="95" x2="188" y2="95" class="s-line" marker-end="url(#ar2)"/>
+<rect x="190" y="45" width="160" height="100" rx="8" class="s-hot"/>
+<text x="270" y="80" text-anchor="middle" class="s-b">2. Activate the</text>
+<text x="270" y="100" text-anchor="middle" class="s-b">tag key in the</text>
+<text x="270" y="120" text-anchor="middle" class="s-t">Billing console</text>
+<line x1="350" y1="95" x2="378" y2="95" class="s-line" marker-end="url(#ar2)"/>
+<rect x="380" y="45" width="140" height="100" rx="8" class="s-box"/>
+<text x="450" y="70" text-anchor="middle" class="s-b">3. Wait</text>
+<text x="450" y="90" text-anchor="middle" class="s-t">up to 24 hours</text>
+<text x="450" y="110" text-anchor="middle" class="s-t">to appear, up to</text>
+<text x="450" y="130" text-anchor="middle" class="s-t">24 to activate</text>
+<line x1="520" y1="95" x2="548" y2="95" class="s-line" marker-end="url(#ar2)"/>
+<rect x="550" y="45" width="160" height="100" rx="8" class="s-box"/>
+<text x="630" y="80" text-anchor="middle" class="s-b">4. Filter and</text>
+<text x="630" y="100" text-anchor="middle" class="s-b">group by the tag</text>
+<text x="630" y="120" text-anchor="middle" class="s-t">in the reports</text>
+</svg>
+<figcaption>Image 2a — A tag helps cost reports only after you activate its key, and the change can take up to two days to complete. (Original diagram for this course.)</figcaption>
+</figure>
+
+<h2>2.3 Applying Tags to Past Months With a Backfill</h2>
+<ul>
+  <li>Before March 2024, activating a tag affected only costs from that moment on. Now a management account user can request a <strong>backfill</strong> of cost allocation tags for up to 12 months.</li>
+  <li>A backfill applies the current activation status of your tags to the months that you choose. It can also deactivate a tag in past months.</li>
+  <li>The resource must have carried the tag in the past, so the backfill cannot invent a tag value for a month in which the resource had no tag.</li>
+  <li>You can submit one backfill request every 24 hours. A backfill updates Cost Explorer, AWS Data Exports, and Cost and Usage Reports, but those services refresh their data every 24 hours, so the change does not appear right away.</li>
+</ul>
+
+<h2>2.4 Keeping Tags Consistent</h2>
+<ul>
+  <li>Decide the set of tag keys before you activate them, so that each key represents a way that you want to organize costs, such as team, environment, or project.</li>
+  <li>Create and apply tags with AWS Tag Editor, which gives one central place to manage them.</li>
+  <li>Find resources that have no required tag with the <code>required-tags</code> managed rule in AWS Config (lesson 274.3).</li>
+  <li>Do not put sensitive information in tags.</li>
+</ul>
+<div class="callout warn">
+<span class="label">Exam trap</span>
+<p>Applying a tag to a resource is not enough. Until the tag key is activated as a cost allocation tag, it does not appear in Cost Explorer or in cost reports, and the activation can take up to 24 hours. Tags are also not retroactive by default: a backfill, requested by the management account, can apply them to up to 12 months of past data.</p>
+</div>
+<div class="callout tip">
+<span class="label">Memory hook</span>
+<p>Tag it, activate it, then group by it.</p>
+</div>
+<div class="exam-question">
+<p class="label">Exam-Style Question</p>
+<p class="note">Written for this course. This is not an AWS exam question.</p>
+<p><strong>Scenario:</strong> A company tagged all of its Amazon EC2 instances with the key Team two weeks ago. The finance team opens AWS Cost Explorer but cannot filter or group costs by the Team tag. What is the cause?</p>
+<ol type="A">
+<li>The Team tag key has not been activated as a cost allocation tag.</li>
+<li>The company must first create a Cost and Usage Report.</li>
+<li>The company must create a budget for each team.</li>
+<li>The company must turn on hourly granularity in Cost Explorer.</li>
+</ol>
+<details><summary>Show the answer</summary>
+<p><strong>Correct answer: A.</strong> A tag appears in Cost Explorer and in cost reports only after its key is activated as a cost allocation tag in the Billing and Cost Management console.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>A</td><td>Yes — activation is the missing step.</td></tr>
+<tr><td>B</td><td>No — a report is another way to read cost data, but it does not make tags appear in Cost Explorer.</td></tr>
+<tr><td>C</td><td>No — budgets set limits and alerts. They do not activate tags.</td></tr>
+<tr><td>D</td><td>No — granularity changes the time detail, not which tags are available.</td></tr>
+</tbody></table></div>
+</details>
+</div>
+<div class="callout exam">
+<span class="label">SAA-C03 Keyword Triggers</span>
+<p><strong>Trigger 1:</strong> “Allocate costs to teams, projects, or departments”<br>→ Cost allocation tags, activated in the Billing console, and Cost Explorer grouped by tag.</p>
+<p><strong>Trigger 2:</strong> “Show tagged costs for past months”<br>→ Request a cost allocation tag backfill, for up to 12 months.</p>
+<p><strong>Trigger 3:</strong> “Find resources that are missing required tags”<br>→ The required-tags rule in AWS Config.</p>
+<p><strong>Trigger 4:</strong> “Show who created a resource in the cost reports”<br>→ Activate the AWS-generated createdBy tag from the management account.</p>
+</div>
+<div class="resources">
+<h2>2.5 Useful Resources</h2>
+<ul>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags" target="_blank" rel="noopener">Organizing and tracking costs using AWS cost allocation tags</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html" target="_blank" rel="noopener">Activating user-defined cost allocation tags</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/custom-tags.html" target="_blank" rel="noopener">Using user-defined cost allocation tags</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activate-built-in-tags.html" target="_blank" rel="noopener">Activating AWS-generated cost allocation tags</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-backfill.html" target="_blank" rel="noopener">Backfill cost allocation tags</a></li>
+<li><span class="rtype">News</span><a href="https://aws.amazon.com/about-aws/whats-new/2024/03/aws-cost-allocation-tags-retroactive-application" target="_blank" rel="noopener">AWS cost allocation tags now support retroactive application</a></li>
+</ul>
+</div>
+</section>
+
+<section class="panel" id="budgets" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
+<h1>3. AWS Budgets</h1>
+<div class="problem">
+<h2 class="ps-heading">Problem Statement</h2>
+<p>FlashCart plans a large marketing campaign. Last quarter, a developer left a group of large instances running over a long weekend, and the finance team found out three weeks later when the invoice arrived. The finance team now wants a warning before the month ends, not after.</p>
+<p>The platform team lists three requirements. First, send an email when 80 percent of the monthly budget is spent, and another when the forecast says that spending will pass 100 percent. Second, post the alerts to the team’s notification channel through Amazon SNS (lesson 273.3). Third, in a sandbox account, apply a restrictive policy automatically when the budget is exceeded. A fourth request comes from the finance team: they want a warning when the Savings Plans that the company bought are not being used.</p>
+<p><strong>Your challenge:</strong></p>
+<ul><li>Choose the AWS tool, and list the budget types needed for the cost alerts and for the Savings Plans check.</li><li>Explain the difference between an actual alert and a forecasted alert, and say what a forecast needs.</li><li>Describe what a budget action can do in the sandbox account, and what to check when the action stops instances.</li><li>State which parts are free, and where to check the current price.</li></ul>
+</div>
+<h2>3.1 What AWS Budgets Does</h2>
+<ul>
+  <li><strong>AWS Budgets</strong> lets you set custom cost and usage budgets, and it alerts you when you exceed a threshold, or when you are forecasted to exceed it.</li>
+  <li>You can also track how well you use your Reserved Instances and Savings Plans, with utilization and coverage budgets.</li>
+  <li>Cost Explorer (tab 1) shows what happened and what may happen. A budget watches a number that you choose and acts on it.</li>
+</ul>
+
+<h2>3.2 Budget Types</h2>
+<p>AWS describes four main budget types. The last two have a utilization form and a coverage form.</p>
+<div class="table-scroll wide"><table>
+<thead><tr><th scope="col">Budget type</th><th scope="col">What it tracks</th><th scope="col">When it alerts</th></tr></thead>
+<tbody>
+<tr><td><strong>Cost budget</strong></td><td>The amount that you spend. You can include or exclude items such as refunds, credits, upfront reservation fees, recurring reservation charges, taxes, and support charges.</td><td>When the actual or the forecasted cost passes the amount.</td></tr>
+<tr><td><strong>Usage budget</strong></td><td>The amount of usage of a service, such as hours or gigabytes.</td><td>When the actual or the forecasted usage passes the amount.</td></tr>
+<tr><td><strong>Reservation utilization budget</strong></td><td>How much of your Reserved Instances you use.</td><td>When utilization falls below the threshold, which means that reservations are unused.</td></tr>
+<tr><td><strong>Reservation coverage budget</strong></td><td>The share of your instance hours that Reserved Instances cover.</td><td>When coverage falls below the threshold.</td></tr>
+<tr><td><strong>Savings Plans utilization budget</strong></td><td>How much of your Savings Plans commitment you use.</td><td>When utilization falls below the threshold.</td></tr>
+<tr><td><strong>Savings Plans coverage budget</strong></td><td>The share of your eligible usage that Savings Plans cover.</td><td>When coverage falls below the threshold.</td></tr>
+</tbody></table></div>
+<ul>
+  <li>You can narrow a budget with filters, such as Region, Availability Zone, purchase option, and cost category.</li>
+  <li>A daily utilization or coverage budget can notify you when utilization drops below a level, such as 80 percent for a given day.</li>
+</ul>
+
+<h2>3.3 Alerts and Notifications</h2>
+<ul>
+  <li>A budget can send an <strong>actual</strong> alert, when the real amount passes a threshold, and a <strong>forecasted</strong> alert, when AWS predicts that the amount will pass it.</li>
+  <li>Notifications go by email and to Amazon SNS topics.</li>
+  <li>An actual alert is sent once per budget, per budget period, when the budget first reaches the threshold.</li>
+  <li>AWS needs about five weeks of usage data to produce a budget forecast. A forecast alert does not fire until the account has enough history.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 270" role="img" aria-labelledby="t3a d3a" xmlns="http://www.w3.org/2000/svg">
+<title id="t3a">How an AWS budget reacts to spending</title>
+<desc id="d3a">A budget tracks actual or forecasted cost, usage, or coverage against a threshold. When the threshold is crossed, the budget sends notifications by email or to an Amazon SNS topic, and it can run an optional budget action such as applying an IAM policy or a service control policy, or stopping Amazon EC2 or Amazon RDS instances.</desc>
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
+<rect x="15" y="75" width="185" height="120" rx="8" class="s-box"/>
+<text x="107" y="120" text-anchor="middle" class="s-b">Actual or</text>
+<text x="107" y="140" text-anchor="middle" class="s-t">forecasted cost,</text>
+<text x="107" y="160" text-anchor="middle" class="s-t">usage, or coverage</text>
+<line x1="200" y1="135" x2="250" y2="135" class="s-line" marker-end="url(#ar3)"/>
+<rect x="252" y="55" width="185" height="160" rx="8" class="s-hot"/>
+<text x="344" y="100" text-anchor="middle" class="s-b">AWS Budget</text>
+<text x="344" y="120" text-anchor="middle" class="s-t">threshold crossed</text>
+<text x="344" y="140" text-anchor="middle" class="s-m">for example 80 percent</text>
+<text x="344" y="160" text-anchor="middle" class="s-m">actual, 100 percent</text>
+<text x="344" y="180" text-anchor="middle" class="s-m">forecasted</text>
+<line x1="437" y1="105" x2="490" y2="70" class="s-line" marker-end="url(#ar3)"/>
+<line x1="437" y1="165" x2="490" y2="200" class="s-line" marker-end="url(#ar3)"/>
+<rect x="492" y="20" width="213" height="100" rx="8" class="s-box"/>
+<text x="598" y="55" text-anchor="middle" class="s-b">Notifications</text>
+<text x="598" y="75" text-anchor="middle" class="s-t">email or an</text>
+<text x="598" y="95" text-anchor="middle" class="s-t">Amazon SNS topic</text>
+<rect x="492" y="150" width="213" height="105" rx="8" class="s-box"/>
+<text x="598" y="177" text-anchor="middle" class="s-b">Optional action</text>
+<text x="598" y="197" text-anchor="middle" class="s-t">apply an IAM policy</text>
+<text x="598" y="217" text-anchor="middle" class="s-t">or an SCP, or stop</text>
+<text x="598" y="237" text-anchor="middle" class="s-t">EC2 or RDS instances</text>
+</svg>
+<figcaption>Image 3a — A budget compares spending or coverage with a threshold, sends notifications, and can run an action. (Original diagram for this course.)</figcaption>
+</figure>
+
+<h2>3.4 Budget Actions</h2>
+<ul>
+  <li>You can add an <strong>action</strong> to a budget. When the threshold is exceeded, or forecasted to be exceeded, the action can control IAM and service control policy (SCP) permissions, and it can act on AWS resources, such as stopping Amazon EC2 or Amazon RDS instances.</li>
+  <li>An action can run automatically, or it can wait for an approval.</li>
+  <li>A budget action needs a role that lets AWS Budgets run it.</li>
+  <li>Stopping instances that an Auto Scaling group manages does not hold on its own, because the group can replace them. The AWS best-practices page recommends a second action that removes the permissions of the role that the group uses.</li>
+</ul>
+
+<h2>3.5 Pricing</h2>
+<ul>
+  <li>Monitoring and notifications for budgets without actions are free.</li>
+  <li>Your first two <strong>action-enabled</strong> budgets are free each month, regardless of the number of actions on each budget. Each additional action-enabled budget costs $0.10 per day at the time of writing. Check the AWS Budgets pricing page before you quote the price.</li>
+</ul>
+<div class="callout warn">
+<span class="label">Exam trap</span>
+<p>A budget does not stop spending by itself. It sends alerts, and it stops or restricts only when you add a budget action. A forecast alert also does not work on a brand-new account, because AWS needs about five weeks of usage data. A question that asks for the amount, the trend, or the forecast in a chart points to Cost Explorer, not to a budget.</p>
+</div>
+<div class="callout tip">
+<span class="label">Memory hook</span>
+<p>Explorer explains. Budgets warns, and a budget action acts.</p>
+</div>
+<div class="exam-question">
+<p class="label">Exam-Style Question</p>
+<p class="note">Written for this course. This is not an AWS exam question.</p>
+<p><strong>Scenario:</strong> A company wants an email when its forecasted monthly cost passes 90 percent of 10,000 dollars, and a second alert when its Reserved Instance utilization falls below 80 percent. Which solution meets the requirements?</p>
+<ol type="A">
+<li>Create a cost budget with a forecasted alert, and a reservation utilization budget, in AWS Budgets.</li>
+<li>Save two reports in AWS Cost Explorer.</li>
+<li>Create a Cost and Usage Report and deliver it to Amazon S3.</li>
+<li>Create a trail in AWS CloudTrail.</li>
+</ol>
+<details><summary>Show the answer</summary>
+<p><strong>Correct answer: A.</strong> AWS Budgets can alert on a forecasted cost, and it has reservation utilization budgets that alert when utilization falls below a threshold.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>A</td><td>Yes — a cost budget with a forecasted alert, and a utilization budget, meet both requirements.</td></tr>
+<tr><td>B</td><td>No — saved reports show data when someone opens them. They do not send alerts.</td></tr>
+<tr><td>C</td><td>No — the report holds detailed data, but it does not alert.</td></tr>
+<tr><td>D</td><td>No — CloudTrail records API activity, not spending.</td></tr>
+</tbody></table></div>
+</details>
+</div>
+<div class="callout exam">
+<span class="label">SAA-C03 Keyword Triggers</span>
+<p><strong>Trigger 1:</strong> “Alert when cost exceeds, or is forecasted to exceed, a threshold”<br>→ AWS Budgets, with an actual or a forecasted alert.</p>
+<p><strong>Trigger 2:</strong> “Alert when Reserved Instance or Savings Plans utilization or coverage drops”<br>→ AWS Budgets, with a utilization or coverage budget.</p>
+<p><strong>Trigger 3:</strong> “Automatically restrict permissions or stop instances when spending passes a limit”<br>→ AWS Budgets with a budget action.</p>
+<p><strong>Trigger 4:</strong> “Send a cost alert to a notification channel”<br>→ AWS Budgets notification to an Amazon SNS topic.</p>
+</div>
+<div class="resources">
+<h2>3.6 Useful Resources</h2>
+<ul>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html" target="_blank" rel="noopener">Managing your costs with AWS Budgets</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/custom-budgets.html" target="_blank" rel="noopener">Customizing a budget</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create-filters.html" target="_blank" rel="noopener">Budget filters</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html" target="_blank" rel="noopener">Best practices for AWS Budgets</a></li>
+<li><span class="rtype">FAQ</span><a href="https://aws.amazon.com/aws-cost-management/aws-budgets/faqs" target="_blank" rel="noopener">AWS Budgets FAQs</a></li>
+<li><span class="rtype">Pricing</span><a href="https://aws.amazon.com/aws-cost-management/aws-budgets/pricing" target="_blank" rel="noopener">AWS Budgets pricing</a></li>
+</ul>
+</div>
+</section>
+
+<section class="panel" id="cur" role="tabpanel" aria-labelledby="tab-4" tabindex="0">
+<h1>4. Cost and Usage Reports</h1>
+<div class="problem">
+<h2 class="ps-heading">Problem Statement</h2>
+<p>FlashCart’s cost analyst needs the cost of every Amazon EC2 instance, by the hour, for the last quarter, with the Team tag on each line. The analyst wants to join this data with product data, run SQL queries, and publish dashboards for the finance team. Cost Explorer shows graphs and filters, but the analyst needs raw line items that can be queried.</p>
+<p>The finance team also wants to keep the billing data for several years in a bucket, with older files moved to cheaper storage (lesson 271.2). A colleague says that AWS now recommends a newer way to receive this data, and asks whether the old reports will keep working.</p>
+<p><strong>Your challenge:</strong></p>
+<ul><li>Choose the AWS feature that delivers the most detailed cost and usage data, and say where it delivers it.</li><li>Name the time granularities, and the setting that adds a resource ID to each line.</li><li>Choose how to query the data with SQL, and how to build dashboards (lessons 272.11 and 272.15).</li><li>Explain the difference between legacy Cost and Usage Reports and CUR 2.0 in AWS Data Exports.</li></ul>
+</div>
+<h2>4.1 What Cost and Usage Reports Are</h2>
+<ul>
+  <li>The <strong>AWS Cost and Usage Report (CUR)</strong> holds the most comprehensive set of cost and usage data that AWS provides. You publish it to an Amazon S3 bucket that you own.</li>
+  <li>You can aggregate the data by the <strong>hour</strong>, the <strong>day</strong>, or the <strong>month</strong>, and you can include individual resource IDs.</li>
+  <li>A report is a set of files plus a manifest file. AWS updates the report at least once a day, and up to three times a day, until your charges are finalized.</li>
+  <li>After you create a legacy report, it can take up to 24 hours for AWS to start delivering files to the bucket.</li>
+  <li>You can choose to refresh the report if AWS applies refunds, credits, or support fees after your bill is finalized.</li>
+</ul>
+
+<h2>4.2 Analyzing the Data</h2>
+<ul>
+  <li>Download the files from the Amazon S3 console and open them in spreadsheet software.</li>
+  <li>Query the data with Amazon Athena (lesson 272.11), load it into Amazon Redshift (lesson 272.8), or visualize it with Quick (lesson 272.15).</li>
+  <li>Keep the files in Amazon S3 for as long as you need, and use lifecycle rules to move old files to cheaper storage classes (lesson 271.2).</li>
+  <li>A management account sees the cost and usage of all member accounts. A member account sees only its own data.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 720 270" role="img" aria-labelledby="t4a d4a" xmlns="http://www.w3.org/2000/svg">
+<title id="t4a">How cost and usage data reaches analysis tools</title>
+<desc id="d4a">AWS billing data is exported by a Cost and Usage Report or a Data Exports CUR 2.0 export into an Amazon S3 bucket that you own. From the bucket, you analyze the data with Amazon Athena, load it into Amazon Redshift, or visualize it in Quick.</desc>
+<defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
+<rect x="15" y="85" width="150" height="100" rx="8" class="s-box"/>
+<text x="90" y="110" text-anchor="middle" class="s-b">AWS billing</text>
+<text x="90" y="130" text-anchor="middle" class="s-b">data</text>
+<text x="90" y="150" text-anchor="middle" class="s-m">hourly, daily,</text>
+<text x="90" y="170" text-anchor="middle" class="s-m">or monthly</text>
+<line x1="165" y1="135" x2="205" y2="135" class="s-line" marker-end="url(#ar4)"/>
+<rect x="207" y="65" width="170" height="140" rx="8" class="s-hot"/>
+<text x="292" y="110" text-anchor="middle" class="s-b">Export</text>
+<text x="292" y="130" text-anchor="middle" class="s-t">Cost and Usage</text>
+<text x="292" y="150" text-anchor="middle" class="s-t">Report or CUR 2.0</text>
+<text x="292" y="170" text-anchor="middle" class="s-t">in Data Exports</text>
+<line x1="377" y1="135" x2="417" y2="135" class="s-line" marker-end="url(#ar4)"/>
+<rect x="419" y="85" width="120" height="100" rx="8" class="s-box"/>
+<text x="479" y="120" text-anchor="middle" class="s-b">Amazon S3</text>
+<text x="479" y="140" text-anchor="middle" class="s-t">bucket that</text>
+<text x="479" y="160" text-anchor="middle" class="s-t">you own</text>
+<line x1="539" y1="110" x2="575" y2="50" class="s-line" marker-end="url(#ar4)"/>
+<line x1="539" y1="135" x2="575" y2="135" class="s-line" marker-end="url(#ar4)"/>
+<line x1="539" y1="160" x2="575" y2="220" class="s-line" marker-end="url(#ar4)"/>
+<rect x="577" y="15" width="128" height="70" rx="8" class="s-box"/>
+<text x="641" y="45" text-anchor="middle" class="s-b">Amazon Athena</text>
+<text x="641" y="65" text-anchor="middle" class="s-m">SQL queries</text>
+<rect x="577" y="100" width="128" height="70" rx="8" class="s-box"/>
+<text x="641" y="130" text-anchor="middle" class="s-b">Amazon Redshift</text>
+<text x="641" y="150" text-anchor="middle" class="s-m">data warehouse</text>
+<rect x="577" y="185" width="128" height="70" rx="8" class="s-box"/>
+<text x="641" y="215" text-anchor="middle" class="s-b">Quick</text>
+<text x="641" y="235" text-anchor="middle" class="s-m">dashboards</text>
+</svg>
+<figcaption>Image 4a — Billing data is exported to an Amazon S3 bucket that you own, and then queried, loaded, or visualized. (Original diagram for this course.)</figcaption>
+</figure>
+
+<h2>4.3 AWS Data Exports and CUR 2.0</h2>
+<p>AWS Data Exports creates exports of the Cost and Usage Report 2.0 (CUR 2.0). AWS describes it as the new and recommended way to receive detailed cost and usage data. In the console, the older report page appears under Legacy Pages.</p>
+<div class="table-scroll wide"><table>
+<thead><tr><th scope="col">Item</th><th scope="col">Legacy Cost and Usage Reports</th><th scope="col">CUR 2.0 in AWS Data Exports</th></tr></thead>
+<tbody>
+<tr><td><strong>Schema</strong></td><td>The columns vary from month to month, depending on your services, cost categories, and resource tags.</td><td>A fixed set of columns. Some columns, such as resource tags, are nested key-value columns.</td></tr>
+<tr><td><strong>File formats</strong></td><td>ZIP, GZIP, or Parquet.</td><td>GZIP or Parquet.</td></tr>
+<tr><td><strong>Integration listed by AWS</strong></td><td>Amazon Athena, Amazon Redshift, and Quick.</td><td>Quick.</td></tr>
+<tr><td><strong>Settings</strong></td><td>Time unit, resource IDs, and data refresh, chosen when you create the report. You can create up to 10 reports in an account.</td><td>Table settings: time granularity (hourly, daily, or monthly), a resource-level setting that adds a resource ID to each line, and split cost allocation data for shared Amazon ECS and Amazon EKS resources.</td></tr>
+</tbody></table></div>
+<ul>
+  <li>The resource-level setting adds a resource ID to each line. It increases the number of rows and the size of the export a great deal, so turn it on only when you need it.</li>
+  <li>CUR 2.0 gives the same information as the legacy report, with improvements. AWS provides a migration guide, and a CUR 2.0 export can be made compatible with the pipelines that process the legacy report.</li>
+</ul>
+<div class="callout warn">
+<span class="label">Exam trap</span>
+<p>Cost Explorer shows graphs and filters over a limited history. The Cost and Usage Report is the most detailed data, delivered as files to Amazon S3 for SQL queries and long-term storage. It is not an alerting tool: it does not warn you about spending. A question that asks for line items, resource IDs, or SQL analysis of billing data points to the report, not to Cost Explorer.</p>
+</div>
+<div class="callout tip">
+<span class="label">Memory hook</span>
+<p>Cost Explorer is the dashboard. The Cost and Usage Report is the raw data.</p>
+</div>
+<div class="exam-question">
+<p class="label">Exam-Style Question</p>
+<p class="note">Written for this course. This is not an AWS exam question.</p>
+<p><strong>Scenario:</strong> A cost analyst needs hourly, resource-level billing data for the last 18 months in Amazon S3, so that the analyst can query it with SQL and build dashboards. Which solution meets the requirement?</p>
+<ol type="A">
+<li>Create a Cost and Usage Report with hourly granularity and resource IDs, delivered to Amazon S3, and query it with Amazon Athena.</li>
+<li>Use the default reports in AWS Cost Explorer.</li>
+<li>Create a budget in AWS Budgets and export it.</li>
+<li>Turn on AWS Config recording.</li>
+</ol>
+<details><summary>Show the answer</summary>
+<p><strong>Correct answer: A.</strong> The report holds the most detailed line items, supports hourly granularity and resource IDs, and delivers files to Amazon S3, where Athena can query them.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>A</td><td>Yes — it gives line-item detail in Amazon S3 for SQL queries.</td></tr>
+<tr><td>B</td><td>No — the default reports are graphs over a limited history and do not give you files to query.</td></tr>
+<tr><td>C</td><td>No — a budget tracks a threshold. It is not a data export.</td></tr>
+<tr><td>D</td><td>No — AWS Config records resource configurations, not billing data.</td></tr>
+</tbody></table></div>
+</details>
+</div>
+<div class="callout exam">
+<span class="label">SAA-C03 Keyword Triggers</span>
+<p><strong>Trigger 1:</strong> “The most comprehensive cost and usage data, at line-item or resource level”<br>→ Cost and Usage Report (or a CUR 2.0 export in AWS Data Exports).</p>
+<p><strong>Trigger 2:</strong> “Query billing data with SQL”<br>→ Deliver the report to Amazon S3 and query it with Amazon Athena.</p>
+<p><strong>Trigger 3:</strong> “Keep detailed billing data for years”<br>→ Deliver the report to Amazon S3, and use lifecycle rules.</p>
+<p><strong>Trigger 4:</strong> “The recommended, newer way to get detailed cost data”<br>→ AWS Data Exports, with CUR 2.0.</p>
+</div>
+<div class="resources">
+<h2>4.4 Useful Resources</h2>
+<ul>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html" target="_blank" rel="noopener">What are AWS Cost and Usage Reports?</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cur/latest/userguide/cur-create.html" target="_blank" rel="noopener">Creating Cost and Usage Reports</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cur/latest/userguide/dataexports-migrate.html" target="_blank" rel="noopener">Migrating from CUR to Data Exports CUR 2.0</a></li>
+<li><span class="rtype">Docs</span><a href="https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-cur2.html" target="_blank" rel="noopener">Cost and Usage Report (CUR) 2.0 table dictionary</a></li>
+<li><span class="rtype">Docs</span><a href="https://aws.amazon.com/aws-cost-management/aws-cost-and-usage-reporting/features" target="_blank" rel="noopener">AWS Cost and Usage Reports features</a></li>
+</ul>
+</div>
+</section>
+
+<section class="panel" id="comparison" role="tabpanel" aria-labelledby="tab-5" tabindex="0">
+<h1>5. Comparison and Scenarios</h1>
+
+<h2>5.1 Comparison Tables</h2>
+<h3>5.1.1 Cost Explorer, AWS Budgets, and Cost and Usage Reports</h3>
+<div class="table-scroll wide"><table>
+<thead><tr><th scope="col">Item</th><th scope="col">AWS Cost Explorer</th><th scope="col">AWS Budgets</th><th scope="col">Cost and Usage Report</th></tr></thead>
+<tbody>
+<tr><td><strong>Question it answers</strong></td><td>What did we spend, and what will we spend?</td><td>Are we about to pass a limit, or is a commitment unused?</td><td>What are the exact line items?</td></tr>
+<tr><td><strong>Detail</strong></td><td>Graphs and reports, with filters and groupings.</td><td>A threshold on a cost, usage, utilization, or coverage number.</td><td>The most detailed data, by the hour, day, or month, with resource IDs.</td></tr>
+<tr><td><strong>Alerts and actions</strong></td><td>No — it does not alert or act.</td><td>Yes — email and Amazon SNS alerts, and optional budget actions.</td><td>No — it does not alert or act.</td></tr>
+<tr><td><strong>Where you use it</strong></td><td>The console, and the Cost Explorer API.</td><td>The console, and the AWS Budgets API.</td><td>Files in Amazon S3, queried with Amazon Athena, loaded into Amazon Redshift, or shown in Quick.</td></tr>
+<tr><td><strong>Cost</strong></td><td>The console is free. Hourly granularity and API requests are paid.</td><td>Free to monitor. After the first two action-enabled budgets, each action-enabled budget is charged.</td><td>Check the pricing page. You pay for the Amazon S3 storage of the files.</td></tr>
+</tbody></table></div>
+<h3>5.1.2 Cost Explorer Data Options</h3>
+<div class="table-scroll wide"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">History or range</th><th scope="col">Granularity</th><th scope="col">On by default?</th><th scope="col">Price</th></tr></thead>
+<tbody>
+<tr><td><strong>Default</strong></td><td>Up to 13 months, plus the current month.</td><td>Daily and monthly.</td><td>Yes — after Cost Explorer is turned on.</td><td>Free.</td></tr>
+<tr><td><strong>Multi-year</strong></td><td>Up to 38 months.</td><td>Monthly.</td><td>No — turn it on in the preferences.</td><td>Free.</td></tr>
+<tr><td><strong>Resource-level</strong></td><td>Individual resources, for the services you choose.</td><td>Daily.</td><td>No — turn it on in the preferences.</td><td>Free.</td></tr>
+<tr><td><strong>Hourly</strong></td><td>The past 14 days.</td><td>Hourly.</td><td>No — turn it on in the preferences.</td><td>Paid.</td></tr>
+</tbody></table></div>
+<h3>5.1.3 Which Tool for Reservations and Savings Plans</h3>
+<div class="table-scroll wide"><table>
+<thead><tr><th scope="col">Need</th><th scope="col">Tool</th></tr></thead>
+<tbody>
+<tr><td><strong>See how much of a commitment you use or cover, and get purchase suggestions</strong></td><td>Cost Explorer utilization and coverage reports, and recommendations.</td></tr>
+<tr><td><strong>Be warned when utilization or coverage drops below a level</strong></td><td>AWS Budgets utilization or coverage budget.</td></tr>
+<tr><td><strong>See the discount applied on each line item</strong></td><td>Cost and Usage Report.</td></tr>
+</tbody></table></div>
+<h2>5.2 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
+<div class="table-scroll wide"><table>
+<thead><tr><th scope="col">#</th><th scope="col">If the question says…</th><th scope="col">Answer</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Analyze and forecast cost and usage over time in the console</td><td>AWS Cost Explorer.</td></tr>
+<tr><td>2</td><td>See spending by service, linked account, Region, or tag</td><td>Cost Explorer filters and groupings.</td></tr>
+<tr><td>3</td><td>Warn me when cost exceeds or is forecasted to exceed an amount</td><td>AWS Budgets, with an actual or a forecasted alert.</td></tr>
+<tr><td>4</td><td>Restrict permissions or stop instances automatically when a limit is passed</td><td>AWS Budgets with a budget action.</td></tr>
+<tr><td>5</td><td>Warn me when Reserved Instance or Savings Plans utilization or coverage drops</td><td>AWS Budgets utilization or coverage budget.</td></tr>
+<tr><td>6</td><td>Suggest Reserved Instances or Savings Plans to buy</td><td>Cost Explorer recommendations.</td></tr>
+<tr><td>7</td><td>The most detailed billing data, with resource IDs, delivered to Amazon S3</td><td>Cost and Usage Report, or a CUR 2.0 export in AWS Data Exports.</td></tr>
+<tr><td>8</td><td>Query billing data with SQL</td><td>Cost and Usage Report in Amazon S3, queried with Amazon Athena.</td></tr>
+<tr><td>9</td><td>Allocate costs to teams or projects</td><td>Cost allocation tags, activated in the Billing console.</td></tr>
+<tr><td>10</td><td>A tag does not appear in Cost Explorer</td><td>Activate the tag key as a cost allocation tag.</td></tr>
+<tr><td>11</td><td>Show tagged costs for past months</td><td>Cost allocation tag backfill, up to 12 months, from the management account.</td></tr>
+<tr><td>12</td><td>Find resources without required tags</td><td>The required-tags rule in AWS Config.</td></tr>
+<tr><td>13</td><td>Look at cost by the hour for the past 14 days</td><td>Cost Explorer hourly granularity (paid).</td></tr>
+<tr><td>14</td><td>Look at more than 13 months of history</td><td>Cost Explorer multi-year data, up to 38 months at monthly granularity.</td></tr>
+<tr><td>15</td><td>Per-resource daily cost in Cost Explorer</td><td>Resource-level data at daily granularity, for chosen services.</td></tr>
+<tr><td>16</td><td>Stop spending that is already running, by itself</td><td>Not Cost Explorer. Use a budget action, or fix the resource.</td></tr>
+</tbody></table></div>
+<div class="callout tip">
+<span class="label">Memory hook</span>
+<p>Look back and ahead: Cost Explorer. Watch and warn: Budgets. Raw data: the report. Ownership: tags.</p>
+</div>
+</section>
+
+<section class="panel" id="knowledge-check" role="tabpanel" aria-labelledby="tab-6" tabindex="0">
+<h1>6. Knowledge Check</h1>
+<p>Answer each question in your own words before you open the model answer.</p>
+<ol class="kc-list">
+<li>
+<p class="q">Explain what AWS Cost Explorer shows, how far back and forward it looks by default, and which data options you must turn on yourself.</p>
+<details><summary>Show the model answer</summary>
+<p>Cost Explorer lets you view, analyze, and forecast cost and usage over time, with filters and groupings by dimensions such as service, linked account, Region, and tag. You can save reports and download a view as a CSV file.</p><p>By default, it shows up to 13 months of history, plus the current month, at daily and monthly granularity, and it produces a forecast when it has enough data. You must turn on multi-year history (up to 38 months at monthly granularity), resource-level data at daily granularity, and hourly granularity for the past 14 days. Hourly granularity is paid.</p>
+</details>
+</li>
+<li>
+<p class="q">FlashCart tagged its resources with the key Team, but the tag does not appear in Cost Explorer. Explain the cause, the steps to fix it, and how to show the past six months by team.</p>
+<details><summary>Show the model answer</summary>
+<p>The tag key has not been activated as a cost allocation tag. A management account user, or the owner of a standalone account, opens the Billing and Cost Management console, goes to Cost allocation tags, selects the key, and activates it. The tag can take up to 24 hours to appear on the page and up to 24 hours to activate.</p><p>To show past months, the management account requests a backfill for up to 12 months. The resources must have carried the tag in those months, and the new data appears after Cost Explorer refreshes, which happens every 24 hours.</p>
+</details>
+</li>
+<li>
+<p class="q">Design the AWS Budgets setup for FlashCart. It needs an email at 80 percent of the monthly cost, a warning when the forecast passes 100 percent, a notification in the team’s channel, a warning when Savings Plans are not used, and an automatic restriction in the sandbox account.</p>
+<details><summary>Show the model answer</summary>
+<p>Create a cost budget for the monthly amount, with an actual alert at 80 percent and a forecasted alert at 100 percent. Send the notifications by email and to an Amazon SNS topic that feeds the team’s channel (lesson 273.3).</p><p>Create a Savings Plans utilization budget with a threshold, such as 80 percent, so that AWS warns when the plans are under-used. In the sandbox account, add a budget action that applies a restrictive IAM policy or a service control policy when the budget is exceeded. The first two action-enabled budgets are free, and each additional one is charged.</p>
+</details>
+</li>
+<li>
+<p class="q">A new account has a budget with a forecasted alert, but no forecast alert arrives. Why?</p>
+<details><summary>Show the model answer</summary>
+<p>AWS needs about five weeks of usage data to produce a budget forecast. Until the account has that history, the forecasted alert does not fire. An actual alert still works, because it depends on the real amount.</p>
+</details>
+</li>
+<li>
+<p class="q">When would you use a Cost and Usage Report instead of Cost Explorer? Give two reasons.</p>
+<details><summary>Show the model answer</summary>
+<p>Use the report when you need the most detailed data, such as line items with resource IDs by the hour, because it is the most comprehensive cost and usage data that AWS provides. Use it when you need to query the data with SQL, for example with Amazon Athena, or load it into Amazon Redshift or Quick.</p><p>Use it also when you need to keep the data in Amazon S3 for years, because Cost Explorer shows a limited history, and when you need to join billing data with other data.</p>
+</details>
+</li>
+<li>
+<p class="q">Describe how CUR 2.0 in AWS Data Exports differs from the legacy Cost and Usage Report.</p>
+<details><summary>Show the model answer</summary>
+<p>AWS describes CUR 2.0 in AWS Data Exports as the new and recommended way to receive detailed cost and usage data. It gives the same information as the legacy report with improvements, including a fixed schema, where the legacy report’s columns vary from month to month, and nested columns for items such as resource tags.</p><p>Its table settings control the time granularity, the resource ID, and split cost allocation data for shared Amazon ECS and Amazon EKS resources. The legacy report page appears under Legacy Pages in the console, and AWS provides a migration guide.</p>
+</details>
+</li>
+<li>
+<p class="q">A budget action stops the Amazon EC2 instances of a sandbox account, but new instances keep appearing. What is the likely cause, and what can you do?</p>
+<details><summary>Show the model answer</summary>
+<p>The instances may belong to an Auto Scaling group, which can launch replacements when instances stop. A stop action does not hold on its own in that case.</p><p>The AWS best-practices page recommends adding a second action that removes the permissions of the role that the group uses, so that the group cannot launch new instances.</p>
+</details>
+</li>
+<li>
+<p class="q">Design a cost governance setup for an organization with many accounts.</p>
+<details><summary>Show the model answer</summary>
+<p>Define a small set of tag keys, such as team, environment, and project, apply them with Tag Editor, and detect missing tags with the required-tags rule in AWS Config. Activate the keys as cost allocation tags in the management account, and request a backfill for past months if needed.</p><p>Use Cost Explorer for analysis and forecasts, and turn on multi-year or resource-level data if the finance team needs them. Create cost budgets per account or team with actual and forecasted alerts, utilization budgets for commitments, and budget actions for sandbox accounts. Export a CUR 2.0 export to Amazon S3 for SQL analysis with Amazon Athena and dashboards in Quick.</p>
+</details>
+</li>
+</ol>
+</section>
+
+    <footer>
+      <p>Copyright © 2026 Per Scholas. All rights reserved.</p>
+      <p>Sources: AWS documentation and AWS Cost Management pages, paraphrased. Diagrams are original to this course.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var live = document.getElementById('live');
+  var current = 0;
+
+  function label(i) { return tabs[i].textContent.trim(); }
+
+  function show(i, opts) {
+    opts = opts || {};
+    if (i < 0 || i >= tabs.length) { return; }
+    current = i;
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      panels[k].classList.toggle('active', on);
+    });
+    if (!opts.keepScroll) { window.scrollTo(0, 0); }
+    if (opts.focusTab) { tabs[i].focus(); }
+    if (opts.focusHeading) {
+      var h = panels[i].querySelector('h1');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }
+    if (opts.updateHash) {
+      try { history.replaceState(null, '', '#' + panels[i].id); } catch (e) {}
+    }
+    if (live) {
+      live.textContent = '';
+      setTimeout(function () { live.textContent = 'Tab ' + (i + 1) + ' of ' + tabs.length + ': ' + label(i); }, 50);
+    }
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(i, { updateHash: true }); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { n = (i + 1) % tabs.length; }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { n = (i - 1 + tabs.length) % tabs.length; }
+      else if (e.key === 'Home') { n = 0; }
+      else if (e.key === 'End') { n = tabs.length - 1; }
+      if (n !== null) { e.preventDefault(); show(n, { focusTab: true, updateHash: true, keepScroll: true }); }
+    });
+  });
+
+  panels.forEach(function (p, i) {
+    var nav = document.createElement('div');
+    nav.className = 'panel-nav';
+    var prev = document.createElement('button');
+    var next = document.createElement('button');
+    prev.type = 'button'; next.type = 'button';
+    if (i > 0) {
+      prev.textContent = '\u2190 Previous: ' + label(i - 1);
+      prev.addEventListener('click', function () { show(i - 1, { updateHash: true, focusHeading: true }); });
+    } else { prev.style.visibility = 'hidden'; prev.setAttribute('aria-hidden', 'true'); prev.tabIndex = -1; }
+    if (i < panels.length - 1) {
+      next.textContent = 'Next: ' + label(i + 1) + ' \u2192';
+      next.addEventListener('click', function () { show(i + 1, { updateHash: true, focusHeading: true }); });
+    } else { next.style.visibility = 'hidden'; next.setAttribute('aria-hidden', 'true'); next.tabIndex = -1; }
+    nav.appendChild(prev); nav.appendChild(next);
+    p.appendChild(nav);
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) { return; }
+    var id = a.getAttribute('href').slice(1);
+    var idx = panels.findIndex(function (p) { return p.id === id; });
+    if (idx >= 0) { e.preventDefault(); show(idx, { updateHash: true, focusHeading: true }); }
+  });
+
+  function fromHash() {
+    var id = window.location.hash.replace('#', '');
+    var idx = panels.findIndex(function (p) { return p.id === id; });
+    if (idx >= 0) { show(idx, { keepScroll: true }); }
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>
