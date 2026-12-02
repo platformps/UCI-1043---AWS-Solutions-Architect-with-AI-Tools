@@ -264,7 +264,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p>The tabs in this lesson cover the following topics:</p>
   <ul>
     <li><strong>Tab 1:</strong> why containers, an overview of Docker, how containers and images work, a hands-on Docker exercise, virtual machines, and container orchestration on AWS.</li>
-    <li><strong>Tab 2:</strong> storing, scanning, and managing images in Amazon ECR.</li>
+    <li><strong>Tab 2:</strong> storing, scanning, and managing images in Amazon ECR, and a hands-on lab that creates an image from a Dockerfile and stores it in ECR.</li>
     <li><strong>Tab 3:</strong> clusters, task definitions, tasks, services, standalone tasks, and deployments.</li>
     <li><strong>Tab 4:</strong> the EC2 and Fargate launch types, Fargate Spot, and capacity providers.</li>
     <li><strong>Tab 5:</strong> IAM roles, networking and load balancing, storage, scaling, and common ECS architecture patterns.</li>
@@ -630,6 +630,23 @@ COPY index.html /usr/local/apache2/htdocs/</code></pre>
     </tbody>
   </table></div>
 
+  <h2>2.3 Hands-On Lab</h2>
+  <div class="lab-box">
+    <p class="lab-title">Hands-On Lab</p>
+    <p class="lab-sub">Lab Overview:</p>
+    <p>This lab gives you practice with creating a Docker container from a Dockerfile and storing the image in Amazon ECR.</p>
+    <p class="lab-sub">You can start the following lab:</p>
+    <ul>
+      <li><a class="lab-link" href="https://business.whizlabs.com/labs/create-a-docker-container-using-dockerfile-and-store-the-image-in-ecr" target="_blank" rel="noopener">GLAB 273.5.1 &mdash; Create a Docker Container Using Dockerfile and Store the Image in ECR</a>.</li>
+    </ul>
+  </div>
+  <div class="lab-expectation">
+    <p><strong>Important Lab Expectation</strong></p>
+    <p>You must submit proof of completion of the lab on Canvas using the following document:</p>
+    <p><a href="https://docs.google.com/document/d/1n30-vq2QDqufLuiyRJK5-xeItUouKZZ5J4Ik2Sf9nlI/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.1: Hands-On Labs Validation</strong></a></p>
+    <p>If you do not complete all labs during class time, you must finish them after class. Failing to complete all labs before the next session may cause you to fall behind.</p>
+  </div>
+
   <div class="qbox">
     <h3>Exam-Style Question</h3>
     <p><strong>Scenario:</strong> An auditor requires that a released image tag can never point to a different image, and the security team wants every image checked for known vulnerabilities continuously. Which ECR features meet both needs?</p>
@@ -835,13 +852,13 @@ COPY index.html /usr/local/apache2/htdocs/</code></pre>
     <p>This lab gives you practice with creating an ECS cluster, a task definition, and a service.</p>
     <p class="lab-sub">You can start the following lab:</p>
     <ul>
-      <li><a class="lab-link" href="https://business.whizlabs.com/labs/introduction-to-amazon-elastic-container-service-ecs" target="_blank" rel="noopener">GLAB 273.5.1 &mdash; Introduction to Amazon Elastic Container Service (ECS)</a>.</li>
+      <li><a class="lab-link" href="https://business.whizlabs.com/labs/introduction-to-amazon-elastic-container-service-ecs" target="_blank" rel="noopener">GLAB 273.5.2 &mdash; Introduction to Amazon Elastic Container Service (ECS)</a>.</li>
     </ul>
   </div>
   <div class="lab-expectation">
     <p><strong>Important Lab Expectation</strong></p>
     <p>You must submit proof of completion of the lab on Canvas using the following document:</p>
-    <p><a href="https://docs.google.com/document/d/1NbN98Q4dTG3Qrz1kMBDn49zT2wf9fntdZ8CXMKY9irc/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.1: Hands-On Labs Validation</strong></a></p>
+    <p><a href="https://docs.google.com/document/d/1NbN98Q4dTG3Qrz1kMBDn49zT2wf9fntdZ8CXMKY9irc/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.2: Hands-On Labs Validation</strong></a></p>
     <p>If you do not complete all labs during class time, you must finish them after class. Failing to complete all labs before the next session may cause you to fall behind.</p>
   </div>
 
@@ -1018,15 +1035,15 @@ COPY index.html /usr/local/apache2/htdocs/</code></pre>
     <p>These labs give you practice with running containers on AWS Fargate, and with launching an ECS container on your own in a challenge.</p>
     <p class="lab-sub">You can start the following labs:</p>
     <ul>
-      <li><a class="lab-link" href="https://business.whizlabs.com/labs/getting-started-with-amazon-elastic-container-service-using-fargate" target="_blank" rel="noopener">GLAB 273.5.2 &mdash; Getting Started With Amazon Elastic Container Service Using Fargate</a>.</li>
-      <li><a class="lab-link" href="https://business.whizlabs.com/labs/launch-ecs-container-challenge" target="_blank" rel="noopener">GLAB 273.5.3 &mdash; Launch ECS Container Challenge</a>.</li>
+      <li><a class="lab-link" href="https://business.whizlabs.com/labs/getting-started-with-amazon-elastic-container-service-using-fargate" target="_blank" rel="noopener">GLAB 273.5.3 &mdash; Getting Started With Amazon Elastic Container Service Using Fargate</a>.</li>
+      <li><a class="lab-link" href="https://business.whizlabs.com/labs/launch-ecs-container-challenge" target="_blank" rel="noopener">GLAB 273.5.4 &mdash; Launch ECS Container Challenge</a>.</li>
     </ul>
   </div>
   <div class="lab-expectation">
     <p><strong>Important Lab Expectation</strong></p>
     <p>You must submit proof of completion of each lab on Canvas using the following documents:</p>
-    <p><a href="https://docs.google.com/document/d/10HSTen9Giy6OQVZMj-NNNQgl88juLoNAqMU7XLrwnP0/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.2: Hands-On Labs Validation</strong></a></p>
-    <p><a href="https://docs.google.com/document/d/1hAzyMFgTTKmHwg2RAlAOQ5nb8rUydlctzbHGekt6Jk4/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.3: Hands-On Labs Validation</strong></a></p>
+    <p><a href="https://docs.google.com/document/d/10HSTen9Giy6OQVZMj-NNNQgl88juLoNAqMU7XLrwnP0/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.3: Hands-On Labs Validation</strong></a></p>
+    <p><a href="https://docs.google.com/document/d/1hAzyMFgTTKmHwg2RAlAOQ5nb8rUydlctzbHGekt6Jk4/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.4: Hands-On Labs Validation</strong></a></p>
     <p>If you do not complete all labs during class time, you must finish them after class. Failing to complete all labs before the next session may cause you to fall behind.</p>
   </div>
 
@@ -1227,17 +1244,17 @@ COPY index.html /usr/local/apache2/htdocs/</code></pre>
     <p>These labs give you practice with passing a secret to an ECS task, balancing traffic across containers with an Application Load Balancer, and attaching an EBS volume to an ECS task.</p>
     <p class="lab-sub">You can start the following labs:</p>
     <ul>
-      <li><a class="lab-link" href="https://business.whizlabs.com/labs/use-aws-secrets-manager-secret-with-amazon-ecs" target="_blank" rel="noopener">GLAB 273.5.4 &mdash; Use AWS Secrets Manager Secret With Amazon ECS</a>.</li>
-      <li><a class="lab-link" href="https://business.whizlabs.com/labs/balance-load-across-containers-through-application-load-balancer-in-ecs" target="_blank" rel="noopener">GLAB 273.5.5 &mdash; Balance Load Across Containers Through Application Load Balancer in ECS</a>.</li>
-      <li><a class="lab-link" href="https://business.whizlabs.com/labs/configuring-ebs-volume-to-ecs-task" target="_blank" rel="noopener">GLAB 273.5.6 &mdash; Configuring EBS Volume to ECS Task</a>.</li>
+      <li><a class="lab-link" href="https://business.whizlabs.com/labs/use-aws-secrets-manager-secret-with-amazon-ecs" target="_blank" rel="noopener">GLAB 273.5.5 &mdash; Use AWS Secrets Manager Secret With Amazon ECS</a>.</li>
+      <li><a class="lab-link" href="https://business.whizlabs.com/labs/balance-load-across-containers-through-application-load-balancer-in-ecs" target="_blank" rel="noopener">GLAB 273.5.6 &mdash; Balance Load Across Containers Through Application Load Balancer in ECS</a>.</li>
+      <li><a class="lab-link" href="https://business.whizlabs.com/labs/configuring-ebs-volume-to-ecs-task" target="_blank" rel="noopener">GLAB 273.5.7 &mdash; Configuring EBS Volume to ECS Task</a>.</li>
     </ul>
   </div>
   <div class="lab-expectation">
     <p><strong>Important Lab Expectation</strong></p>
     <p>You must submit proof of completion of each lab on Canvas using the following documents:</p>
-    <p><a href="https://docs.google.com/document/d/1UqXPXwwYp6XNW86TlEoCOgiPK-zMHjKaAAEVOFhPIJM/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.4: Hands-On Labs Validation</strong></a></p>
-    <p><a href="https://docs.google.com/document/d/1TfMos-Kd3axTOTtVPg5ABdbwqBLgYAw66agleMxNW7Y/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.5: Hands-On Labs Validation</strong></a></p>
-    <p><a href="https://docs.google.com/document/d/1wIX6gHsgRqTDPSLRaASipngDV5Xg5_yQz3UKPRi70hg/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.6: Hands-On Labs Validation</strong></a></p>
+    <p><a href="https://docs.google.com/document/d/1UqXPXwwYp6XNW86TlEoCOgiPK-zMHjKaAAEVOFhPIJM/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.5: Hands-On Labs Validation</strong></a></p>
+    <p><a href="https://docs.google.com/document/d/1TfMos-Kd3axTOTtVPg5ABdbwqBLgYAw66agleMxNW7Y/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.6: Hands-On Labs Validation</strong></a></p>
+    <p><a href="https://docs.google.com/document/d/1wIX6gHsgRqTDPSLRaASipngDV5Xg5_yQz3UKPRi70hg/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.7: Hands-On Labs Validation</strong></a></p>
     <p>If you do not complete all labs during class time, you must finish them after class. Failing to complete all labs before the next session may cause you to fall behind.</p>
   </div>
 
@@ -1371,13 +1388,13 @@ COPY index.html /usr/local/apache2/htdocs/</code></pre>
     <p>This lab gives you practice with creating an Amazon EKS cluster and installing kubectl, the Kubernetes command-line tool.</p>
     <p class="lab-sub">You can start the following lab:</p>
     <ul>
-      <li><a class="lab-link" href="https://business.whizlabs.com/labs/create-a-cluster-in-amazon-eks-and-install-kubectl" target="_blank" rel="noopener">GLAB 273.5.7 &mdash; Create a Cluster in Amazon EKS and Install kubectl</a>.</li>
+      <li><a class="lab-link" href="https://business.whizlabs.com/labs/create-a-cluster-in-amazon-eks-and-install-kubectl" target="_blank" rel="noopener">GLAB 273.5.8 &mdash; Create a Cluster in Amazon EKS and Install kubectl</a>.</li>
     </ul>
   </div>
   <div class="lab-expectation">
     <p><strong>Important Lab Expectation</strong></p>
     <p>You must submit proof of completion of the lab on Canvas using the following document:</p>
-    <p><a href="https://docs.google.com/document/d/15bOE8K_qU5q_ElEZ8IVnOtG8e7H6QqHahhR6AMKKuRg/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.7: Hands-On Labs Validation</strong></a></p>
+    <p><a href="https://docs.google.com/document/d/15bOE8K_qU5q_ElEZ8IVnOtG8e7H6QqHahhR6AMKKuRg/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>POC 273.5.8: Hands-On Labs Validation</strong></a></p>
     <p>If you do not complete all labs during class time, you must finish them after class. Failing to complete all labs before the next session may cause you to fall behind.</p>
   </div>
 
