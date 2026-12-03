@@ -13,9 +13,10 @@
   --th:#611940; --border:#ccd3da; --surface:#f4f7fa; --link:#611940; --labdark:#a31515; --cyan:#71E2FD;
   --prob-bg:#ffeef7; --prob-bd:#611940;
   --warn-bg:#fff1dc; --warn-bd:#d47c00;
-  --tip-bg:#e5fe77; --tip-bd:#0b5394; --svb-bg:#e8f2fb; --h34:#05576b;
+  --tip-bg:#e5fe77; --tip-bd:#0b5394; --svb-bg:#e8f2fb; --h34:#7a2455;
   --exam-bg:#e6f5e9; --exam-bd:#2e7d32;
   --lab-bg:#fffaf0; --focus:#611940; --nav-active:#611940;
+  --plum:#611940; --qb-bg:#f7eef3; --hl-bg:#d9f6fd; --hl-bd:#611940;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -23,9 +24,10 @@
     --th:#611940; --border:#3b434b; --surface:#1d2227; --link:#f0b3d3; --labdark:#ff9c9c; --cyan:#71E2FD;
     --prob-bg:#2b1722; --prob-bd:#f0b3d3;
     --warn-bg:#352711; --warn-bd:#e39a2d;
-    --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#7fd4e6;
+    --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#f5c8df;
     --exam-bg:#12291a; --exam-bd:#5cc36a;
     --lab-bg:#24201a; --focus:#71E2FD; --nav-active:#8a2d5f;
+    --plum:#f0b8d6; --qb-bg:#2b1722; --hl-bg:#10263a; --hl-bd:#71E2FD;
   }
 }
 :root[data-theme="dark"]{
@@ -33,9 +35,10 @@
   --th:#611940; --border:#3b434b; --surface:#1d2227; --link:#f0b3d3; --labdark:#ff9c9c; --cyan:#71E2FD;
   --prob-bg:#2b1722; --prob-bd:#f0b3d3;
   --warn-bg:#352711; --warn-bd:#e39a2d;
-  --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#7fd4e6;
+  --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#f5c8df;
   --exam-bg:#12291a; --exam-bd:#5cc36a;
   --lab-bg:#24201a; --focus:#71E2FD; --nav-active:#8a2d5f;
+  --plum:#f0b8d6; --qb-bg:#2b1722; --hl-bg:#10263a; --hl-bd:#71E2FD;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *,*::before,*::after{box-sizing:border-box}
@@ -86,7 +89,7 @@ tbody tr:nth-child(even){background:var(--surface)}
 .warn{background:var(--warn-bg);border-color:var(--warn-bd)}
 .tip{background:var(--tip-bg);border-color:var(--tip-bd)}
 .exam{background:var(--exam-bg);border-color:var(--exam-bd)}
-.qbox{border:2px solid var(--tip-bd);border-radius:12px;padding:18px 22px;margin:24px 0;background:var(--bg)}
+.qbox{border:2px solid var(--plum);border-radius:12px;padding:18px 22px;margin:24px 0;background:var(--qb-bg)}
 .qbox h3{margin-top:0;color:var(--text);font-size:1.25rem}
 .qbox h2{margin-top:0;color:var(--text);font-size:1.25rem}
 .qbox .origin{color:var(--muted);font-size:1rem;margin-bottom:10px}
@@ -104,10 +107,10 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .res li a{font-weight:600}
 .res .lbl{display:inline-block;min-width:3.6rem;color:var(--muted);font-size:1rem}
 .side-by-side{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.sv-box{fill:var(--surface);stroke:var(--tip-bd);stroke-width:1.6}
-.sv-boxw{fill:var(--warn-bg);stroke:var(--warn-bd);stroke-width:1.6}
-.sv-boxg{fill:var(--exam-bg);stroke:var(--exam-bd);stroke-width:1.6}
-.sv-boxb{fill:var(--svb-bg);stroke:var(--tip-bd);stroke-width:1.6}
+.sv-box{fill:var(--qb-bg);stroke:var(--plum);stroke-width:1.6}
+.sv-boxw{fill:var(--qb-bg);stroke:var(--plum);stroke-width:1.6}
+.sv-boxg{fill:var(--hl-bg);stroke:var(--hl-bd);stroke-width:1.6}
+.sv-boxb{fill:var(--hl-bg);stroke:var(--hl-bd);stroke-width:1.6}
 .sv-dash{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 4}
 .sv-line{stroke:var(--text);stroke-width:1.8;fill:none}
 .sv-arrow{fill:var(--text)}
@@ -575,8 +578,17 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>AWS Site-to-Site VPN</td><td>Encrypted tunnels between your network and AWS over the internet.</td><td>Lesson 269.6</td></tr>
       <tr><td>AWS Storage Gateway</td><td>Lets on-premises applications use cloud storage.</td><td>Lesson 271.3</td></tr>
       <tr><td>AWS Outposts</td><td>Runs AWS infrastructure and services in your own data center.</td><td>Course reference</td></tr>
+      <tr><td>VMware Cloud on AWS</td><td>Runs VMware software on AWS infrastructure, so VMware workloads move without re-architecting.</td><td>Section 3.2.1</td></tr>
     </tbody>
   </table></div>
+
+  <h3>3.2.1 VMware Cloud on AWS</h3>
+  <ul>
+    <li><strong>VMware Cloud on AWS</strong> is a managed service that combines the AWS global cloud infrastructure with VMware software-defined data center software.</li>
+    <li>Use it when a company already runs VMware workloads and wants to move them to AWS <strong>without re-architecting</strong> them, with the VMware tools that the team already knows. This matches the <strong>Relocate</strong> strategy in section 4.2.</li>
+    <li>As of April 30, 2024, AWS and its channel partners no longer resell VMware Cloud on AWS. The service remains available through Broadcom, and customers renew their subscriptions with Broadcom or an authorized Broadcom reseller.</li>
+    <li>The in-scope list of the SAA-C03 exam guide, checked on December 2, 2026, names VMware Cloud on AWS under Compute. Learners should recognize the scenario “migrate VMware workloads without re-architecting.” Check the current exam guide.</li>
+  </ul>
 
   <h2>3.3 Overview of CapEx and OpEx</h2>
   <div class="tw"><table>
@@ -642,6 +654,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html" target="_blank" rel="noopener">What Is AWS Site-to-Site VPN?</a></li>
       <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/storagegateway/" target="_blank" rel="noopener">AWS Storage Gateway</a></li>
       <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/outposts/" target="_blank" rel="noopener">AWS Outposts</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/vmware/vmwarecloudonaws/" target="_blank" rel="noopener">VMware Cloud on AWS</a></li>
+      <li><span class="lbl">FAQ</span> <a href="https://aws.amazon.com/vmware/faqs" target="_blank" rel="noopener">AWS for VMware FAQs</a></li>
       <li><span class="lbl">Video</span> <a href="https://youtu.be/LWMRSNMDoZo" target="_blank" rel="noopener">Course Video: Public, Private, and Hybrid Cloud (YouTube)</a></li>
     </ul>
   </div>
