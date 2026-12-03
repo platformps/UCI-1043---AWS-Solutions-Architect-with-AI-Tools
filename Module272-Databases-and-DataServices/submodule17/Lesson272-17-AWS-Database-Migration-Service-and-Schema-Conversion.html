@@ -13,9 +13,10 @@
   --th:#611940; --border:#ccd3da; --surface:#f4f7fa; --link:#611940; --labdark:#a31515; --cyan:#71E2FD;
   --prob-bg:#ffeef7; --prob-bd:#611940;
   --warn-bg:#fff1dc; --warn-bd:#d47c00;
-  --tip-bg:#e5fe77; --tip-bd:#0b5394; --svb-bg:#e8f2fb; --h34:#05576b;
+  --tip-bg:#e5fe77; --tip-bd:#0b5394; --svb-bg:#e8f2fb; --h34:#7a2455;
   --exam-bg:#e6f5e9; --exam-bd:#2e7d32;
   --lab-bg:#fffaf0; --focus:#611940; --nav-active:#611940;
+  --plum:#611940; --qb-bg:#f7eef3; --hl-bg:#d9f6fd; --hl-bd:#611940;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -23,9 +24,10 @@
     --th:#611940; --border:#3b434b; --surface:#1d2227; --link:#f0b3d3; --labdark:#ff9c9c; --cyan:#71E2FD;
     --prob-bg:#2b1722; --prob-bd:#f0b3d3;
     --warn-bg:#352711; --warn-bd:#e39a2d;
-    --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#7fd4e6;
+    --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#f5c8df;
     --exam-bg:#12291a; --exam-bd:#5cc36a;
     --lab-bg:#24201a; --focus:#71E2FD; --nav-active:#8a2d5f;
+    --plum:#f0b8d6; --qb-bg:#2b1722; --hl-bg:#10263a; --hl-bd:#71E2FD;
   }
 }
 :root[data-theme="dark"]{
@@ -33,9 +35,10 @@
   --th:#611940; --border:#3b434b; --surface:#1d2227; --link:#f0b3d3; --labdark:#ff9c9c; --cyan:#71E2FD;
   --prob-bg:#2b1722; --prob-bd:#f0b3d3;
   --warn-bg:#352711; --warn-bd:#e39a2d;
-  --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#7fd4e6;
+  --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#f5c8df;
   --exam-bg:#12291a; --exam-bd:#5cc36a;
   --lab-bg:#24201a; --focus:#71E2FD; --nav-active:#8a2d5f;
+  --plum:#f0b8d6; --qb-bg:#2b1722; --hl-bg:#10263a; --hl-bd:#71E2FD;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *,*::before,*::after{box-sizing:border-box}
@@ -86,7 +89,7 @@ tbody tr:nth-child(even){background:var(--surface)}
 .warn{background:var(--warn-bg);border-color:var(--warn-bd)}
 .tip{background:var(--tip-bg);border-color:var(--tip-bd)}
 .exam{background:var(--exam-bg);border-color:var(--exam-bd)}
-.qbox{border:2px solid var(--tip-bd);border-radius:12px;padding:18px 22px;margin:24px 0;background:var(--bg)}
+.qbox{border:2px solid var(--plum);border-radius:12px;padding:18px 22px;margin:24px 0;background:var(--qb-bg)}
 .qbox h3{margin-top:0;color:var(--text);font-size:1.25rem}
 .qbox h2{margin-top:0;color:var(--text);font-size:1.25rem}
 .qbox .origin{color:var(--muted);font-size:1rem;margin-bottom:10px}
@@ -104,10 +107,10 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .res li a{font-weight:600}
 .res .lbl{display:inline-block;min-width:3.6rem;color:var(--muted);font-size:1rem}
 .side-by-side{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.sv-box{fill:var(--surface);stroke:var(--tip-bd);stroke-width:1.6}
-.sv-boxw{fill:var(--warn-bg);stroke:var(--warn-bd);stroke-width:1.6}
-.sv-boxg{fill:var(--exam-bg);stroke:var(--exam-bd);stroke-width:1.6}
-.sv-boxb{fill:var(--svb-bg);stroke:var(--tip-bd);stroke-width:1.6}
+.sv-box{fill:var(--qb-bg);stroke:var(--plum);stroke-width:1.6}
+.sv-boxw{fill:var(--qb-bg);stroke:var(--plum);stroke-width:1.6}
+.sv-boxg{fill:var(--hl-bg);stroke:var(--hl-bd);stroke-width:1.6}
+.sv-boxb{fill:var(--hl-bg);stroke:var(--hl-bd);stroke-width:1.6}
 .sv-dash{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 4}
 .sv-line{stroke:var(--text);stroke-width:1.8;fill:none}
 .sv-arrow{fill:var(--text)}
@@ -147,7 +150,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 <header class="pagehead">
   <div class="brand"><img src="data:image/webp;base64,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" alt="Per Scholas logo."></div>
   <h1 class="title">AWS Database Migration Service and Schema Conversion</h1>
-  <p>Move a database to AWS with AWS Database Migration Service, keep it in sync until the cutover, and convert the schema and code when the engines differ.</p>
+  <p>Move a database to AWS with AWS Database Migration Service, keep it in sync until the cutover, convert the schema and code when the engines differ, and move servers with AWS Transform MGN.</p>
 </header>
 
 <div class="layout">
@@ -157,8 +160,9 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="true" aria-controls="tab0" id="b0">Overview and Objectives</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab1" id="b1">1. AWS Database Migration Service</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab2" id="b2">2. Schema Conversion, Security, and Pricing</button></li>
-      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab3" id="b3">3. Comparison &amp; Scenarios</button></li>
-      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab4" id="b4">4. Knowledge Check</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab3" id="b3">3. AWS Transform MGN</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab4" id="b4">4. Comparison &amp; Scenarios</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab5" id="b5">5. Knowledge Check</button></li>
 
     </ul>
   </nav>
@@ -177,14 +181,15 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <h1 class="tabh">Overview and Objectives</h1>
 
   <h2>Lesson Overview</h2>
-  <p>This lesson explains how to move a database to AWS with AWS Database Migration Service (AWS DMS), how the service keeps the target in sync until the cutover, and how to convert the schema and code when the source and target engines differ. AWS DMS is an in-scope service for the AWS Certified Solutions Architect – Associate (SAA-C03) exam.</p>
+  <p>This lesson explains how to move a database to AWS with AWS Database Migration Service (AWS DMS), how the service keeps the target in sync until the cutover, and how to convert the schema and code when the source and target engines differ. AWS DMS is an in-scope service for the AWS Certified Solutions Architect – Associate (SAA-C03) exam. The lesson also explains how AWS Transform MGN moves servers.</p>
   <p>The last two tabs prepare you for the exam and check what you learned.</p>
   <p>The tabs in this lesson cover the following topics:</p>
   <ul>
     <li><strong>Tab 1:</strong> AWS DMS: homogeneous and heterogeneous migrations, how a migration runs, and the three deployment options.</li>
     <li><strong>Tab 2:</strong> DMS Schema Conversion and the AWS Schema Conversion Tool (AWS SCT), reliability and security, and pricing.</li>
-    <li><strong>Tab 3:</strong> a comparison with other migration services, the SAA-C03 cheat sheet, and the lesson summary.</li>
-    <li><strong>Tab 4:</strong> open-ended Knowledge Check questions with model answers.</li>
+    <li><strong>Tab 3:</strong> AWS Transform MGN: how a server migration runs, the staging area, launch settings and waves, limits, and the availability changes of AWS Migration Hub and AWS Application Discovery Service.</li>
+    <li><strong>Tab 4:</strong> a comparison with other migration services, the SAA-C03 cheat sheet, and the lesson summary.</li>
+    <li><strong>Tab 5:</strong> open-ended Knowledge Check questions with model answers.</li>
   </ul>
 
   <h2>Table of Contents</h2>
@@ -192,8 +197,9 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <ol class="toc" style="padding-left:1.4rem">
     <li><button type="button" class="linkbtn" data-go="1" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">AWS Database Migration Service</button>.</li>
     <li><button type="button" class="linkbtn" data-go="2" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Schema Conversion, Security, and Pricing</button>.</li>
-    <li><button type="button" class="linkbtn" data-go="3" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Comparison &amp; Scenarios</button>.</li>
-    <li><button type="button" class="linkbtn" data-go="4" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Knowledge Check</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="3" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">AWS Transform MGN</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="4" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Comparison &amp; Scenarios</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="5" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Knowledge Check</button>.</li>
   </ol>
 
   <h2>Learning Objectives</h2>
@@ -203,6 +209,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>Differentiate homogeneous from heterogeneous migrations, and describe the stages of a migration: full load, change data capture, and cutover.</li>
     <li>Describe the three AWS DMS deployment options: replication instances, DMS Serverless, and homogeneous data migrations.</li>
     <li>Explain what DMS Schema Conversion and the AWS SCT do, and when a migration needs them.</li>
+    <li>Explain what AWS Transform MGN does, how a server migration runs from replication to cutover, and what the availability changes of AWS Migration Hub and AWS Application Discovery Service mean.</li>
     <li>Choose the right AWS service to move a database, files, or servers for a stated requirement.</li>
     <li>Design a low-downtime migration of an on-premises database to Amazon Aurora.</li>
   </ol>
@@ -214,6 +221,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>AWS</td><td>Amazon Web Services</td></tr>
       <tr><td>CDC</td><td>Change data capture</td></tr>
       <tr><td>DMS</td><td>AWS Database Migration Service</td></tr>
+      <tr><td>EBS</td><td>Amazon Elastic Block Store</td></tr>
       <tr><td>EC2</td><td>Amazon Elastic Compute Cloud</td></tr>
       <tr><td>NFS</td><td>Network File System</td></tr>
       <tr><td>PL/SQL</td><td>Procedural Language/Structured Query Language, the Oracle dialect</td></tr>
@@ -225,6 +233,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>SMB</td><td>Server Message Block</td></tr>
       <tr><td>SQL</td><td>Structured Query Language</td></tr>
       <tr><td>T-SQL</td><td>Transact-SQL, the Microsoft SQL Server dialect</td></tr>
+      <tr><td>TCP</td><td>Transmission Control Protocol</td></tr>
       <tr><td>TLS</td><td>Transport Layer Security</td></tr>
       <tr><td>VPC</td><td>Amazon Virtual Private Cloud</td></tr>
     </tbody>
@@ -460,9 +469,150 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 <!-- ============ TAB 3 ============ -->
 
 <section class="tab" id="tab3" role="tabpanel" aria-labelledby="b3">
-  <h1 class="tabh">3. Comparison &amp; Scenarios</h1>
+  <h1 class="tabh">3. AWS Transform MGN</h1>
 
-  <h2>3.1 Migration Services Compared</h2>
+  <div class="problem">
+    <h2>Problem Statement</h2>
+    <p>FlashCart must also move the 40 servers of the marketplace company out of the office data center. The servers run Windows and Linux, and they host the marketplace website, a queue worker, and a reporting job. The engineers do not want to rebuild the servers, and each application can stop for only a few minutes at the cutover.</p>
+    <p>One engineer asks whether AWS DMS can move these servers. Another asks how to test a migrated server before the cutover, and a third asks what happens to the file shares that the servers use.</p>
+    <p><strong>Your challenge:</strong></p>
+    <ul>
+      <li>Choose the AWS service that moves whole servers with minimal downtime and without a rebuild.</li>
+      <li>Describe the steps of a server migration, from the first replication to the end of the cutover.</li>
+      <li>Say what the engineers install, and where the replicated data lands.</li>
+      <li>Name what this service cannot replicate, and which service to use instead.</li>
+    </ul>
+  </div>
+
+  <h2>3.1 What AWS Transform MGN Does</h2>
+  <ul>
+    <li><strong>AWS Transform MGN</strong> automates the migration of physical, virtual, and cloud servers to AWS with minimal downtime. AWS describes cutover windows of typically minutes.</li>
+    <li>It is a <strong>lift-and-shift</strong> (rehost) service. It handles continuous block-level replication, automated machine conversion, and orchestrated cutover.</li>
+    <li>AWS calls it the primary migration service that it recommends for lift-and-shift migrations to AWS.</li>
+    <li>AWS Transform MGN moves <strong>servers</strong>. AWS DMS moves <strong>databases</strong> (tabs 1 and 2).</li>
+    <li>It was named <strong>AWS Application Migration Service</strong> until June 2026. AWS states that the capabilities, APIs, and replication engine are unchanged.</li>
+  </ul>
+
+  <h2>3.2 How a Server Migration Works</h2>
+  <figure>
+    <div class="figwrap">
+    <svg viewBox="0 0 920 200" role="img" aria-label="A server migration with AWS Transform MGN. The AWS Replication Agent on a source server sends data continuously, at the block level, to replication servers and Amazon EBS volumes in a staging area in your AWS account. You launch a test instance, and replication continues. After the test, you launch the cutover instance, and then you finalize the cutover."><defs><marker id="ar17d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-box" x="10" y="35" width="200" height="120" rx="6"/><text class="sv-tb" x="110.0" y="75.0" text-anchor="middle">Source server</text><text class="sv-t" x="110.0" y="97.0" text-anchor="middle">Windows or Linux</text><text class="sv-t" x="110.0" y="117.0" text-anchor="middle">AWS Replication Agent</text><rect class="sv-boxb" x="255" y="35" width="220" height="120" rx="6"/><text class="sv-tb" x="365.0" y="75.0" text-anchor="middle">Staging area</text><text class="sv-t" x="365.0" y="97.0" text-anchor="middle">replication servers and</text><text class="sv-t" x="365.0" y="117.0" text-anchor="middle">Amazon EBS volumes</text><text class="sv-tm" x="365.0" y="139.0" text-anchor="middle">in your AWS account</text><rect class="sv-box" x="520" y="35" width="190" height="120" rx="6"/><text class="sv-tb" x="615.0" y="75.0" text-anchor="middle">Test instance</text><text class="sv-t" x="615.0" y="97.0" text-anchor="middle">launch and validate</text><text class="sv-tm" x="615.0" y="119.0" text-anchor="middle">replication continues</text><rect class="sv-boxg" x="755" y="35" width="155" height="120" rx="6"/><text class="sv-tb" x="832.5" y="75.0" text-anchor="middle">Cutover</text><text class="sv-t" x="832.5" y="97.0" text-anchor="middle">launch the instance,</text><text class="sv-t" x="832.5" y="117.0" text-anchor="middle">then finalize</text><line class="sv-line" x1="214" y1="95" x2="251" y2="95" marker-end="url(#ar17d)"/><line class="sv-line" x1="479" y1="95" x2="516" y2="95" marker-end="url(#ar17d)"/><line class="sv-line" x1="714" y1="95" x2="751" y2="95" marker-end="url(#ar17d)"/></svg>
+    </div>
+    <figcaption>Image 3a — The agent replicates a source server to a staging area, you test, and then you cut over. (Original diagram for this course.)</figcaption>
+  </figure>
+  <div class="tw"><table>
+    <thead><tr><th>Step</th><th>What happens</th><th>What to know</th></tr></thead>
+    <tbody>
+      <tr><td>1. Install the agent</td><td>You install the <strong>AWS Replication Agent</strong> on each source server.</td><td>This is how you add a source server. The agent runs on Windows and Linux.</td></tr>
+      <tr><td>2. Replicate</td><td>The agent monitors the disk input and output, and it sends the changed blocks continuously to replication servers in a staging area. The replication servers write the data to Amazon EBS volumes.</td><td>The data travels over TCP port 1500, and it is encrypted in transit. The source server keeps running.</td></tr>
+      <tr><td>3. Launch test instances</td><td>AWS Transform MGN converts the replicated server so that it boots and runs natively on AWS, with your launch settings. You validate it.</td><td>Launching a test instance does not stop replication. When the test passes, you mark the server as ready for cutover.</td></tr>
+      <tr><td>4. Launch the cutover instance</td><td>You connect to the cutover instance and validate the application.</td><td>The source server is still available, so you can fall back to it.</td></tr>
+      <tr><td>5. Finalize the cutover</td><td>This stops the replication, discards the replicated data, terminates the replication resources, and tells the agent to uninstall itself.</td><td>Finalize only after the cutover instance works. Restarting replication requires reinstalling the agent.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>3.3 The Staging Area</h2>
+  <ul>
+    <li>The <strong>staging area</strong> is a subnet in your own AWS account. AWS Transform MGN provisions small Amazon EC2 instances there as <strong>replication servers</strong>, and it adds, removes, and replaces them automatically.</li>
+    <li>It creates one staging volume for each source volume, with the same size.</li>
+    <li>Pausing the replication of a source server stops its replication server, which reduces cost. Changes on the source server are not replicated while the replication is paused.</li>
+  </ul>
+
+  <h2>3.4 Launch Settings and Waves</h2>
+  <ul>
+    <li>You set how the test and cutover instances launch with an <strong>Amazon EC2 launch template</strong>.</li>
+    <li><strong>Post-launch actions</strong> can run an AWS Systems Manager document after an instance launches.</li>
+    <li>You can change settings and run actions, such as launch, cutover, and archive, for one server, for an application, or for a whole <strong>wave</strong> of servers.</li>
+  </ul>
+
+  <h2>3.5 Limits to Know</h2>
+  <ul>
+    <li>The AWS Replication Agent supports <strong>x86</strong> servers that run Windows or Linux, and the source server must run a supported operating system.</li>
+    <li>Block-level replication does not support network-attached storage or shared drives such as <strong>NFS and SMB shares</strong>. Use AWS DataSync (lesson 271.3) to copy file shares.</li>
+    <li>When you must change the database engine, or keep a database in sync with change data capture, use <strong>AWS DMS</strong> (tabs 1 and 2).</li>
+  </ul>
+
+  <h2>3.6 Two Ways to Rehost With AWS Transform</h2>
+  <ul>
+    <li>Use the <strong>AWS Transform MGN console</strong> when you want direct control over replication and cutover.</li>
+    <li>Use the <strong>AWS Transform agentic workflow</strong> when you want an agent to handle discovery, wave planning, landing zone setup, network creation, and rehosting or containerization for you.</li>
+    <li>AWS Transform uses AWS Transform MGN for the data replication.</li>
+  </ul>
+
+  <h2>3.7 Availability Changes</h2>
+  <ul>
+    <li>AWS Migration Hub is no longer open to new customers as of November 7, 2025. For similar capabilities, AWS points to AWS Transform.</li>
+    <li>AWS Application Discovery Service is also closed to new customers, and AWS points to AWS Transform for similar capabilities.</li>
+    <li>The in-scope list of the SAA-C03 exam guide, checked on December 2, 2026, lists AWS Application Migration Service under Migration and Transfer. It is the same service as AWS Transform MGN, and exam questions may still use the older name. Check the current exam guide.</li>
+  </ul>
+
+  <div class="callout warn">
+    <h4>Exam Trap</h4>
+    <p>Remember these points:</p>
+    <ul>
+      <li><strong>AWS Transform MGN is the new name of AWS Application Migration Service.</strong> They are the same service.</li>
+      <li>It moves <strong>servers</strong> with block-level replication. It does not convert a database engine, and it does not copy NFS or SMB file shares. Use <strong>AWS DMS</strong> for databases and <strong>AWS DataSync</strong> for file shares.</li>
+      <li>Launching a <strong>test instance</strong> does not stop the replication. <strong>Finalizing the cutover</strong> does, and it removes the replicated data and the agent.</li>
+    </ul>
+  </div>
+  <div class="callout tip">
+    <h4>Memory Hook</h4>
+    <p>Install the agent, replicate, test, and cut over.</p>
+  </div>
+  <div class="callout exam">
+    <h4>SAA-C03 Keyword Triggers</h4>
+    <p><strong>Trigger 1:</strong> “Lift-and-shift migration of physical, virtual, or cloud servers with minimal downtime”<br>→ AWS Transform MGN (formerly AWS Application Migration Service)</p>
+    <p><strong>Trigger 2:</strong> “Continuous block-level replication of a server to a staging area in AWS”<br>→ AWS Transform MGN</p>
+    <p><strong>Trigger 3:</strong> “Install the AWS Replication Agent on the source server”<br>→ AWS Transform MGN</p>
+    <p><strong>Trigger 4:</strong> “Test the migrated server without stopping the replication”<br>→ Launch test instances in AWS Transform MGN</p>
+  </div>
+
+  <div class="qbox">
+    <h2>3.8 Exam-Style Question</h2>
+    <p class="origin">Written for this course.</p>
+    <p><strong>Scenario:</strong> A company must move 60 Windows and Linux servers from its data center to Amazon EC2. The applications can stop for only a few minutes at the cutover, and the company does not want to rebuild the servers. Which solution meets the requirements?</p>
+    <ul class="opts">
+      <li><strong>A.</strong> Install the AWS Replication Agent on the servers, replicate them with AWS Transform MGN, test the replicated servers, and then cut over.</li>
+      <li><strong>B.</strong> Use AWS DMS to replicate the servers to Amazon EC2.</li>
+      <li><strong>C.</strong> Use AWS DataSync to copy the server files to Amazon S3, and rebuild the servers from the files.</li>
+      <li><strong>D.</strong> Use AWS Storage Gateway (lesson 271.3) to present the server disks to Amazon EC2.</li>
+    </ul>
+    <details>
+      <summary>Show Answer and Explanation</summary>
+      <p><strong>Correct answer: A.</strong> AWS Transform MGN replicates whole servers continuously at the block level, lets you test the converted servers while the replication continues, and keeps the downtime to the cutover.</p>
+<div class="tw"><table>
+    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Correct</td><td>It replicates the servers continuously, supports a test before the cutover, and needs no rebuild.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>AWS DMS migrates databases. It does not migrate whole servers.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>DataSync copies files. It requires a rebuild of the servers, and it does not keep them in sync until the cutover.</td></tr>
+      <tr><td>D</td><td>Incorrect</td><td>Storage Gateway gives file, volume, or tape access. It does not migrate servers.</td></tr>
+    </tbody>
+  </table></div>
+    </details>
+  </div>
+
+  <div class="res">
+    <h2>3.9 Useful Resources</h2>
+    <ul>
+      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/server-migration-service/" target="_blank" rel="noopener">AWS Transform MGN</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/mgn/index.html" target="_blank" rel="noopener">AWS Transform MGN documentation</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/mgn/latest/ug/source-server-actions-during-migration.html" target="_blank" rel="noopener">Source server actions during migration</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-database-rehost-tools/mgn.html" target="_blank" rel="noopener">Migration with AWS Transform MGN (AWS Prescriptive Guidance)</a></li>
+      <li><span class="lbl">Blog</span> <a href="https://aws.amazon.com/blogs/aws/how-to-use-the-new-aws-application-migration-service-for-lift-and-shift-migrations" target="_blank" rel="noopener">How to Use the New AWS Application Migration Service for Lift-and-Shift Migrations</a></li>
+      <li><span class="lbl">News</span> <a href="https://aws.amazon.com/about-aws/whats-new/2026/06/aws-transform-mgn-rebrand/" target="_blank" rel="noopener">AWS Transform MGN: the new name of AWS Application Migration Service</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html" target="_blank" rel="noopener">What Is AWS Migration Hub? (availability change)</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/application-discovery/latest/userguide/application-discovery-service-availability-change.html" target="_blank" rel="noopener">AWS Application Discovery Service availability change</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TAB 4 ============ -->
+
+<section class="tab" id="tab4" role="tabpanel" aria-labelledby="b4">
+  <h1 class="tabh">4. Comparison &amp; Scenarios</h1>
+
+  <h2>4.1 Migration Services Compared</h2>
   <div class="tw"><table>
     <thead><tr><th>Requirement</th><th>Best fit</th><th>Why</th></tr></thead>
     <tbody>
@@ -471,11 +621,12 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Copy files from NFS or SMB to Amazon S3, Amazon EFS, or Amazon FSx</td><td>AWS DataSync (lesson 271.3)</td><td>It copies on a schedule and verifies the data.</td></tr>
       <tr><td>Accept SFTP uploads from partners</td><td>AWS Transfer Family (lesson 271.3)</td><td>It gives a managed SFTP endpoint that stores the files in S3 or EFS.</td></tr>
       <tr><td>Move large data that sits on your own drives at a slow site</td><td>AWS Data Transfer Terminal (lesson 271.3)</td><td>You bring the drives to a location with a fast connection.</td></tr>
-      <tr><td>Move servers, such as virtual machines</td><td>AWS Application Migration Service</td><td>It is a server migration service, and it is not covered in this course.</td></tr>
+      <tr><td>Move servers, such as virtual machines</td><td>AWS Transform MGN (formerly AWS Application Migration Service)</td><td>It replicates servers continuously at the block level, lets you test them, and keeps the downtime to the cutover (tab 3).</td></tr>
+      <tr><td>Discover servers or track a migration in AWS Migration Hub</td><td>AWS Transform</td><td>AWS Migration Hub and AWS Application Discovery Service are closed to new customers, and AWS points to AWS Transform.</td></tr>
     </tbody>
   </table></div>
 
-  <h2>3.2 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
+  <h2>4.2 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
   <div class="tw"><table>
     <thead><tr><th>#</th><th>Scenario keywords</th><th>Answer</th></tr></thead>
     <tbody>
@@ -489,10 +640,16 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>8</td><td>Convert a data warehouse schema to Amazon Redshift</td><td>AWS SCT</td></tr>
       <tr><td>9</td><td>Copy files from NFS or SMB</td><td>AWS DataSync</td></tr>
       <tr><td>10</td><td>On-premises database to on-premises database</td><td>Not supported by AWS DMS</td></tr>
+      <tr><td>11</td><td>Lift-and-shift migration of physical, virtual, or cloud servers with minimal downtime</td><td>AWS Transform MGN (formerly AWS Application Migration Service)</td></tr>
+      <tr><td>12</td><td>Continuous block-level replication of a server to a staging area</td><td>AWS Transform MGN</td></tr>
+      <tr><td>13</td><td>Software that you install on a source server for the migration</td><td>The AWS Replication Agent</td></tr>
+      <tr><td>14</td><td>Test a migrated server while the replication continues</td><td>A test instance in AWS Transform MGN</td></tr>
+      <tr><td>15</td><td>Migrate a file share that uses NFS or SMB</td><td>AWS DataSync, not block-level replication</td></tr>
+      <tr><td>16</td><td>Track migrations in AWS Migration Hub, or discover servers with AWS Application Discovery Service</td><td>Both are closed to new customers, and AWS points to AWS Transform</td></tr>
     </tbody>
   </table></div>
 
-  <h2>3.3 Lesson Summary</h2>
+  <h2>4.3 Lesson Summary</h2>
   <p>This lesson covered the following points:</p>
   <ul>
     <li>AWS DMS is a managed service that migrates and replicates databases. The source stays online during the migration.</li>
@@ -500,6 +657,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>Homogeneous migrations use the same or compatible engines. Heterogeneous migrations need the schema and code converted first.</li>
     <li>AWS DMS runs on a replication instance or as DMS Serverless, and homogeneous data migrations use serverless native tooling.</li>
     <li>DMS Schema Conversion and the AWS SCT convert schemas and code. The AWS SCT does not replicate, and AWS DMS does.</li>
+    <li>AWS Transform MGN (formerly AWS Application Migration Service) moves servers with continuous block-level replication, a test before the cutover, and a short cutover. AWS Migration Hub and AWS Application Discovery Service are closed to new customers, and AWS points to AWS Transform.</li>
   </ul>
   <div class="callout tip">
     <h4>Memory Hook</h4>
@@ -507,10 +665,10 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 </section>
 
-<!-- ============ TAB 4 ============ -->
+<!-- ============ TAB 5 ============ -->
 
-<section class="tab" id="tab4" role="tabpanel" aria-labelledby="b4">
-  <h1 class="tabh">4. Knowledge Check</h1>
+<section class="tab" id="tab5" role="tabpanel" aria-labelledby="b5">
+  <h1 class="tabh">5. Knowledge Check</h1>
 
   <p>Answer each question in your own words before you open the model answer. The questions were written for this course.</p>
 
@@ -539,14 +697,33 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </details>
 
   <details>
-    <summary>Question 5: A team must move an NFS file share, a database, and a group of servers to AWS. Choose a service for each, and say why.</summary>
-    <p><em>Maps to:</em> Objective 5 (Application).</p>
-    <p>Use AWS DataSync for the NFS files, because it copies on a schedule and verifies the data. Use AWS DMS for the database, because it migrates the data with minimal downtime. Use AWS Application Migration Service for the servers, because it is the server migration service.</p>
+    <summary>Question 5: Explain what AWS Transform MGN does, and describe the steps of a server migration.</summary>
+    <p><em>Maps to:</em> Objective 5 (Comprehension).</p>
+    <p>AWS Transform MGN, formerly AWS Application Migration Service, migrates physical, virtual, and cloud servers to AWS with minimal downtime. You install the AWS Replication Agent on each source server. The agent sends the data continuously, at the block level, to replication servers and Amazon EBS volumes in a staging area in your account, while the source server keeps running.</p>
+    <p>You launch test instances to validate the converted server, and the replication continues. When the test passes, you mark the server as ready for cutover, launch the cutover instance, and validate the application. Then you finalize the cutover, which stops the replication and removes the replicated data, the replication resources, and the agent.</p>
   </details>
 
   <details>
-    <summary>Question 6: Design a low-downtime migration of an on-premises SQL Server database to Amazon Aurora PostgreSQL.</summary>
-    <p><em>Maps to:</em> Objective 6 (Synthesis).</p>
+    <summary>Question 6: What limits does block-level replication have, and which services do you use for file shares and for databases?</summary>
+    <p><em>Maps to:</em> Objective 5 (Comprehension).</p>
+    <p>The AWS Replication Agent supports x86 servers that run Windows or Linux. Block-level replication does not support network-attached storage or NFS and SMB shares, so you copy file shares with AWS DataSync. When you must change the database engine, or keep a database in sync with change data capture, you use AWS DMS, with schema conversion when the engines differ.</p>
+  </details>
+
+  <details>
+    <summary>Question 7: A company that has never used AWS Migration Hub or AWS Application Discovery Service asks to start with them for a new migration. What do you tell them?</summary>
+    <p><em>Maps to:</em> Objective 5 (Comprehension).</p>
+    <p>AWS Migration Hub is no longer open to new customers as of November 7, 2025, and AWS points to AWS Transform for similar capabilities. AWS Application Discovery Service is also closed to new customers, and AWS points to AWS Transform for similar capabilities.</p>
+  </details>
+
+<details>
+    <summary>Question 8: A team must move an NFS file share, a database, and a group of servers to AWS. Choose a service for each, and say why.</summary>
+    <p><em>Maps to:</em> Objective 6 (Application).</p>
+    <p>Use AWS DataSync for the NFS files, because it copies on a schedule and verifies the data. Use AWS DMS for the database, because it migrates the data with minimal downtime. Use AWS Transform MGN (formerly AWS Application Migration Service) for the servers, because it is the server migration service.</p>
+  </details>
+
+  <details>
+    <summary>Question 9: Design a low-downtime migration of an on-premises SQL Server database to Amazon Aurora PostgreSQL.</summary>
+    <p><em>Maps to:</em> Objective 7 (Synthesis).</p>
     <p>Create the Aurora PostgreSQL cluster. Convert the schema and the T-SQL code with DMS Schema Conversion or the AWS SCT, and finish the code that is marked for manual work. Create the endpoints and a task in AWS DMS, with a replication instance or DMS Serverless, and run a full load followed by CDC. Use data validation to compare the data, and switch the application at the cutover. The target is in AWS, which meets the rule that one side must be in RDS or on EC2.</p>
   </details>
 
