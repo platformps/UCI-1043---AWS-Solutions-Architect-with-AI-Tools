@@ -13,9 +13,10 @@
   --th:#611940; --border:#ccd3da; --surface:#f4f7fa; --link:#611940; --labdark:#a31515; --cyan:#71E2FD;
   --prob-bg:#ffeef7; --prob-bd:#611940;
   --warn-bg:#fff1dc; --warn-bd:#d47c00;
-  --tip-bg:#e5fe77; --tip-bd:#0b5394; --svb-bg:#e8f2fb; --h34:#05576b;
+  --tip-bg:#e5fe77; --tip-bd:#0b5394; --svb-bg:#e8f2fb; --h34:#7a2455;
   --exam-bg:#e6f5e9; --exam-bd:#2e7d32;
   --lab-bg:#fffaf0; --focus:#611940; --nav-active:#611940;
+  --plum:#611940; --qb-bg:#f7eef3; --hl-bg:#d9f6fd; --hl-bd:#611940;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -23,9 +24,10 @@
     --th:#611940; --border:#3b434b; --surface:#1d2227; --link:#f0b3d3; --labdark:#ff9c9c; --cyan:#71E2FD;
     --prob-bg:#2b1722; --prob-bd:#f0b3d3;
     --warn-bg:#352711; --warn-bd:#e39a2d;
-    --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#7fd4e6;
+    --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#f5c8df;
     --exam-bg:#12291a; --exam-bd:#5cc36a;
     --lab-bg:#24201a; --focus:#71E2FD; --nav-active:#8a2d5f;
+    --plum:#f0b8d6; --qb-bg:#2b1722; --hl-bg:#10263a; --hl-bd:#71E2FD;
   }
 }
 :root[data-theme="dark"]{
@@ -33,9 +35,10 @@
   --th:#611940; --border:#3b434b; --surface:#1d2227; --link:#f0b3d3; --labdark:#ff9c9c; --cyan:#71E2FD;
   --prob-bg:#2b1722; --prob-bd:#f0b3d3;
   --warn-bg:#352711; --warn-bd:#e39a2d;
-  --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#7fd4e6;
+  --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#f5c8df;
   --exam-bg:#12291a; --exam-bd:#5cc36a;
   --lab-bg:#24201a; --focus:#71E2FD; --nav-active:#8a2d5f;
+  --plum:#f0b8d6; --qb-bg:#2b1722; --hl-bg:#10263a; --hl-bd:#71E2FD;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *,*::before,*::after{box-sizing:border-box}
@@ -86,7 +89,7 @@ tbody tr:nth-child(even){background:var(--surface)}
 .warn{background:var(--warn-bg);border-color:var(--warn-bd)}
 .tip{background:var(--tip-bg);border-color:var(--tip-bd)}
 .exam{background:var(--exam-bg);border-color:var(--exam-bd)}
-.qbox{border:2px solid var(--tip-bd);border-radius:12px;padding:18px 22px;margin:24px 0;background:var(--bg)}
+.qbox{border:2px solid var(--plum);border-radius:12px;padding:18px 22px;margin:24px 0;background:var(--qb-bg)}
 .qbox h3{margin-top:0;color:var(--text);font-size:1.25rem}
 .qbox .origin{color:var(--muted);font-size:1rem;margin-bottom:10px}
 .opts{list-style:none;padding:0}
@@ -103,10 +106,10 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .res li a{font-weight:600}
 .res .lbl{display:inline-block;min-width:3.6rem;color:var(--muted);font-size:1rem}
 .side-by-side{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.sv-box{fill:var(--surface);stroke:var(--tip-bd);stroke-width:1.6}
-.sv-boxw{fill:var(--warn-bg);stroke:var(--warn-bd);stroke-width:1.6}
-.sv-boxg{fill:var(--exam-bg);stroke:var(--exam-bd);stroke-width:1.6}
-.sv-boxb{fill:var(--svb-bg);stroke:var(--tip-bd);stroke-width:1.6}
+.sv-box{fill:var(--qb-bg);stroke:var(--plum);stroke-width:1.6}
+.sv-boxw{fill:var(--qb-bg);stroke:var(--plum);stroke-width:1.6}
+.sv-boxg{fill:var(--hl-bg);stroke:var(--hl-bd);stroke-width:1.6}
+.sv-boxb{fill:var(--hl-bg);stroke:var(--hl-bd);stroke-width:1.6}
 .sv-dash{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 4}
 .sv-line{stroke:var(--text);stroke-width:1.8;fill:none}
 .sv-arrow{fill:var(--text)}
@@ -294,7 +297,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>Use stages, throttling, usage plans, caching, and monitoring to run APIs in production.</li>
     <li>Compare IAM, Cognito, and Lambda authorizers, resource policies, and AWS WAF for securing APIs.</li>
     <li>Compare Amazon Cognito user pools and identity pools for app users.</li>
-    <li>Assess when to use AWS AppSync for GraphQL and real-time APIs.</li>
+    <li>Assess when to use AWS AppSync for GraphQL and real-time APIs, and when AWS Amplify fits a full-stack app.</li>
     <li>Design a secure, scalable API and identity layer for a serverless application.</li>
   </ol>
 
@@ -1022,7 +1025,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>AppSync supports several <strong>authorization modes</strong>: API keys, IAM, Cognito user pools, OpenID Connect, and Lambda. One API can use more than one mode.</li>
     <li>It supports private APIs, AWS WAF integration, custom domain names, and server-side caching.</li>
     <li>You pay for the API operations, the real-time connection minutes, and the data transfer, and AppSync handles the scaling.</li>
-    <li><strong>AWS Amplify</strong> is a set of tools to build and deploy full-stack web and mobile apps. It can create the Cognito, AppSync, API Gateway, S3, and Lambda backends for you.</li>
   </ul>
 
   <h2>6.4 AppSync Compared With API Gateway</h2>
@@ -1033,6 +1035,29 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Data fetching</td><td>The client asks for exactly the fields it needs, from several sources in one request.</td><td>One endpoint per resource, so several calls may be needed.</td></tr>
       <tr><td>Real-time</td><td>Built-in subscriptions and Event API channels.</td><td>WebSocket APIs that you program yourself.</td></tr>
       <tr><td>Choose it when</td><td>Mobile and web apps need flexible queries over many sources, real-time updates, or offline sync.</td><td>You need REST endpoints, API management features such as usage plans, or proxies to existing services.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>6.5 AWS Amplify</h2>
+  <ul>
+    <li><strong>AWS Amplify</strong> is a set of tools and services that help front-end web and mobile developers build and host full-stack applications on AWS. The parts can be used together or on their own.</li>
+    <li><strong>Amplify Libraries</strong> connect a front-end app to its backend for sign-in, data, and file storage. <strong>Amplify UI Components</strong> are ready-made interface components. <strong>Amplify Hosting</strong> gives a git-based workflow for continuous deployment and hosting of full-stack web apps.</li>
+    <li>For the backend, you define the data model and the authentication rules in TypeScript. Amplify deploys an API that AWS AppSync powers, with an Amazon DynamoDB database behind it (lesson 272.3), and sign-in that Amazon Cognito powers (tab 5). AWS recommends Amplify Gen 2 for creating and managing the backend of an Amplify app.</li>
+    <li>Amplify Hosting distributes the application globally through the Amazon CloudFront network (lesson 269.7).</li>
+    <li>You pay for the AWS resources that your Amplify app uses. Check the AWS Amplify pricing page for current prices.</li>
+    <li>Exam keyword: “front-end developers need a full-stack backend with authentication, an API, and hosting, with little setup” points to AWS Amplify. Offline sync for mobile apps points to AppSync with the Amplify libraries.</li>
+  </ul>
+
+  <h3>6.5.1 Amplify Hosting Compared With S3 and CloudFront</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>AWS Amplify Hosting</th><th>Amazon S3 behind Amazon CloudFront</th></tr></thead>
+    <tbody>
+      <tr><td>What it hosts</td><td>Static sites, single-page apps, and server-side rendered apps built with frameworks such as Next.js and Nuxt.</td><td>Static content only, with no server-side code (lesson 271.2).</td></tr>
+      <tr><td>How you deploy</td><td>You connect a Git repository, such as GitHub, Bitbucket, GitLab, or AWS CodeCommit, and each push deploys the app.</td><td>You upload the files to the bucket, and you invalidate the CloudFront cache when files change (lesson 269.7).</td></tr>
+      <tr><td>HTTPS and global delivery</td><td>Amplify deploys the app to the AWS global content delivery network, with custom domains.</td><td>You put CloudFront in front of the bucket, because the S3 website endpoint serves only HTTP. A private bucket uses origin access control (lesson 269.7).</td></tr>
+      <tr><td>Release features</td><td>Feature branches, pull request previews, password-protected branches, atomic deployments, and rewrites and redirects.</td><td>You build or add them with other services.</td></tr>
+      <tr><td>Backend</td><td>An Amplify backend adds authentication, data, and storage (section 6.5).</td><td>You add and connect each backend service yourself.</td></tr>
+      <tr><td>Choose it when</td><td>A front-end team wants a Git-based pipeline, previews, or server-side rendering, with little setup.</td><td>The site is a simple static site, and you want direct control of each service.</td></tr>
     </tbody>
   </table></div>
 
@@ -1056,6 +1081,30 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
 
 <tr><td>A</td><td>Incorrect</td><td>CloudFront caches content; it does not combine data sources.</td></tr><tr><td>B</td><td>Incorrect</td><td>REST needs several calls and has no built-in subscriptions.</td></tr><tr><td>C</td><td>Incorrect</td><td>SQS is a queue for backend services.</td></tr><tr><td>D</td><td>Correct</td><td>This is the main use case for AppSync.</td></tr></tbody>
+</table></div>
+</details>
+</div>
+
+  <div class="qbox">
+<h3>Exam-Style Question</h3>
+<p><strong>Scenario:</strong> A small team of front-end developers builds a Next.js web app that renders pages on the server. The app needs user sign-in and a data API. The team wants every commit to its Git repository to deploy automatically, wants to preview pull requests, and does not want to manage servers. Which solution meets the requirements?</p>
+<ul class="opts">
+<li><strong>A.</strong> Use AWS Amplify Hosting connected to the Git repository, with an Amplify backend for authentication and data.</li>
+<li><strong>B.</strong> Host the app in an Amazon S3 bucket with static website hosting.</li>
+<li><strong>C.</strong> Launch Amazon EC2 instances in an Auto Scaling group, and deploy the app with a script.</li>
+<li><strong>D.</strong> Use AWS AppSync alone.</li>
+</ul>
+<details>
+<summary>Show Answer and Explanation</summary>
+<p><strong>Correct answer: A.</strong> Amplify Hosting deploys from a Git repository, supports server-side rendered frameworks such as Next.js, and previews pull requests, and an Amplify backend adds authentication and data without servers to manage.</p>
+<div class="tw"><table>
+<thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Correct</td><td>It deploys from Git, supports server-side rendering, previews pull requests, and adds the backend.</td></tr>
+<tr><td>B</td><td>Incorrect</td><td>S3 static website hosting serves static files only, with no server-side code, and it does not preview pull requests.</td></tr>
+<tr><td>C</td><td>Incorrect</td><td>The team would manage servers and build the deployment pipeline itself.</td></tr>
+<tr><td>D</td><td>Incorrect</td><td>AppSync provides a GraphQL API. It does not host the web app or deploy it from Git.</td></tr>
+</tbody>
 </table></div>
 </details>
 </div>
@@ -1084,6 +1133,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <ul>
       <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html" target="_blank" rel="noopener">What is AWS AppSync?</a></li>
       <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/appsync/latest/eventapi/event-api-welcome.html" target="_blank" rel="noopener">AWS AppSync Events</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/amplify/index.html" target="_blank" rel="noopener">AWS Amplify documentation</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/amplify/features/" target="_blank" rel="noopener">AWS Amplify features</a></li>
     </ul>
   </div>
 </section>
@@ -1291,6 +1342,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <summary>Question 8: A user reports 504 errors on a report API, and another user cannot upload a 50 MB video through the same API. Explain the causes and how you would redesign the API.</summary>
     <p><em>Maps to:</em> Objective 3 (Application).</p>
     <p>A 504 Gateway Timeout means the backend took longer than the integration timeout, 29 seconds by default for a REST API. The report should run asynchronously: the API puts the job in SQS or starts Step Functions, returns a job ID with 202 Accepted, and the client polls a status endpoint or gets a WebSocket or AppSync notification. The upload fails because API Gateway accepts at most 10 MB per request. The API should return an S3 presigned URL from a Lambda function, and the client uploads the video straight to S3, where an event can trigger the processing.</p>
+  </details>
+
+  <details>
+    <summary>Question 9: Explain what AWS Amplify provides, and compare Amplify Hosting with hosting a static website in Amazon S3 behind CloudFront.</summary>
+    <p><em>Maps to:</em> Objective 6 (Evaluation).</p>
+    <p>AWS Amplify is a set of tools and services that help front-end web and mobile developers build and host full-stack apps. Amplify Libraries and UI Components connect the app to its backend, and the backend that you define in TypeScript deploys an AppSync API with DynamoDB and Cognito sign-in. Amplify Hosting deploys from a Git repository to the AWS global content delivery network, supports server-side rendered frameworks such as Next.js, and offers feature branches, pull request previews, and custom domains.</p>
+    <p>An S3 bucket behind CloudFront hosts static files only. You upload the files, you invalidate the cache when they change, you add CloudFront for HTTPS, and you build the rest yourself. Choose Amplify for a front-end team that needs a Git-based pipeline, previews, or server-side rendering with little setup. Choose S3 behind CloudFront for a simple static site where you want direct control of each service.</p>
   </details>
 
 </section>
