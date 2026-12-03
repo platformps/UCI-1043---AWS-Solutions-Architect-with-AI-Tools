@@ -13,9 +13,10 @@
   --th:#611940; --border:#ccd3da; --surface:#f4f7fa; --link:#611940; --labdark:#a31515; --cyan:#71E2FD;
   --prob-bg:#ffeef7; --prob-bd:#611940;
   --warn-bg:#fff1dc; --warn-bd:#d47c00;
-  --tip-bg:#e5fe77; --tip-bd:#0b5394; --svb-bg:#e8f2fb; --h34:#05576b;
+  --tip-bg:#e5fe77; --tip-bd:#0b5394; --svb-bg:#e8f2fb; --h34:#7a2455;
   --exam-bg:#e6f5e9; --exam-bd:#2e7d32;
   --lab-bg:#fffaf0; --focus:#611940; --nav-active:#611940;
+  --plum:#611940; --qb-bg:#f7eef3; --hl-bg:#d9f6fd; --hl-bd:#611940;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -23,9 +24,10 @@
     --th:#611940; --border:#3b434b; --surface:#1d2227; --link:#f0b3d3; --labdark:#ff9c9c; --cyan:#71E2FD;
     --prob-bg:#2b1722; --prob-bd:#f0b3d3;
     --warn-bg:#352711; --warn-bd:#e39a2d;
-    --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#7fd4e6;
+    --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#f5c8df;
     --exam-bg:#12291a; --exam-bd:#5cc36a;
     --lab-bg:#24201a; --focus:#71E2FD; --nav-active:#8a2d5f;
+    --plum:#f0b8d6; --qb-bg:#2b1722; --hl-bg:#10263a; --hl-bd:#71E2FD;
   }
 }
 :root[data-theme="dark"]{
@@ -33,9 +35,10 @@
   --th:#611940; --border:#3b434b; --surface:#1d2227; --link:#f0b3d3; --labdark:#ff9c9c; --cyan:#71E2FD;
   --prob-bg:#2b1722; --prob-bd:#f0b3d3;
   --warn-bg:#352711; --warn-bd:#e39a2d;
-  --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#7fd4e6;
+  --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#f5c8df;
   --exam-bg:#12291a; --exam-bd:#5cc36a;
   --lab-bg:#24201a; --focus:#71E2FD; --nav-active:#8a2d5f;
+  --plum:#f0b8d6; --qb-bg:#2b1722; --hl-bg:#10263a; --hl-bd:#71E2FD;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *,*::before,*::after{box-sizing:border-box}
@@ -86,7 +89,7 @@ tbody tr:nth-child(even){background:var(--surface)}
 .warn{background:var(--warn-bg);border-color:var(--warn-bd)}
 .tip{background:var(--tip-bg);border-color:var(--tip-bd)}
 .exam{background:var(--exam-bg);border-color:var(--exam-bd)}
-.qbox{border:2px solid var(--tip-bd);border-radius:12px;padding:18px 22px;margin:24px 0;background:var(--bg)}
+.qbox{border:2px solid var(--plum);border-radius:12px;padding:18px 22px;margin:24px 0;background:var(--qb-bg)}
 .qbox h3{margin-top:0;color:var(--text);font-size:1.25rem}
 .qbox .origin{color:var(--muted);font-size:1rem;margin-bottom:10px}
 .opts{list-style:none;padding:0}
@@ -103,10 +106,10 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .res li a{font-weight:600}
 .res .lbl{display:inline-block;min-width:3.6rem;color:var(--muted);font-size:1rem}
 .side-by-side{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.sv-box{fill:var(--surface);stroke:var(--tip-bd);stroke-width:1.6}
-.sv-boxw{fill:var(--warn-bg);stroke:var(--warn-bd);stroke-width:1.6}
-.sv-boxg{fill:var(--exam-bg);stroke:var(--exam-bd);stroke-width:1.6}
-.sv-boxb{fill:var(--svb-bg);stroke:var(--tip-bd);stroke-width:1.6}
+.sv-box{fill:var(--qb-bg);stroke:var(--plum);stroke-width:1.6}
+.sv-boxw{fill:var(--qb-bg);stroke:var(--plum);stroke-width:1.6}
+.sv-boxg{fill:var(--hl-bg);stroke:var(--hl-bd);stroke-width:1.6}
+.sv-boxb{fill:var(--hl-bg);stroke:var(--hl-bd);stroke-width:1.6}
 .sv-dash{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 4}
 .sv-line{stroke:var(--text);stroke-width:1.8;fill:none}
 .sv-arrow{fill:var(--text)}
@@ -233,8 +236,10 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>API</td><td>Application programming interface</td></tr>
       <tr><td>AWS</td><td>Amazon Web Services</td></tr>
       <tr><td>CSV</td><td>Comma-separated values</td></tr>
+      <tr><td>DASH</td><td>Dynamic Adaptive Streaming over HTTP</td></tr>
       <tr><td>EC2</td><td>Amazon Elastic Compute Cloud</td></tr>
       <tr><td>ETL</td><td>Extract, transform, and load</td></tr>
+      <tr><td>HLS</td><td>HTTP Live Streaming</td></tr>
       <tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
       <tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
       <tr><td>IAM</td><td>AWS Identity and Access Management</td></tr>
@@ -252,6 +257,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>SNS</td><td>Amazon Simple Notification Service</td></tr>
       <tr><td>SQL</td><td>Structured Query Language</td></tr>
       <tr><td>SQS</td><td>Amazon Simple Queue Service</td></tr>
+      <tr><td>WebRTC</td><td>Web Real-Time Communication</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -331,7 +337,17 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <ul>
     <li><strong>Amazon Kinesis Data Streams</strong> ingests real-time records such as logs, metrics, and events.</li>
-    <li><strong>Amazon Kinesis Video Streams</strong> securely ingests, stores, and processes real-time video and media streams from devices and cameras. This lesson does not cover it further.</li>
+    <li><strong>Amazon Kinesis Video Streams</strong> securely ingests, stores, and processes real-time video and media streams from devices and cameras (section 1.4.1).</li>
+  </ul>
+
+  <h3>1.4.1 Amazon Kinesis Video Streams</h3>
+  <ul>
+    <li><strong>Amazon Kinesis Video Streams</strong> is a fully managed service that streams media from connected devices to AWS for storage, analytics, machine learning, playback, and other processing. It also ingests other time-encoded data, such as audio.</li>
+    <li>A device, called a producer, sends its media with the Kinesis Video Streams Producer SDKs or the <strong>PutMedia</strong> API. The service stores the incoming media as chunks and indexes it by time, so that you can find and retrieve video fragments by timestamp.</li>
+    <li>For playback, it offers fully managed HTTP Live Streaming (HLS) and Dynamic Adaptive Streaming over HTTP (DASH), for live and on-demand viewing in a browser or mobile app. It also supports Web Real-Time Communication (WebRTC) for low-latency, two-way media streaming.</li>
+    <li>Amazon S3 is the underlying data store. You set the retention period for each stream, from a limited time to indefinite. AWS KMS encrypts the data at rest, and AWS IAM controls access.</li>
+    <li>Amazon Rekognition Video accepts a Kinesis video stream as input, so that it can detect and recognize faces in streaming video (lesson 299.1). The service also provides a library for machine learning frameworks such as TensorFlow and OpenCV.</li>
+    <li>Exam keyword: “ingest, store, and analyze video from cameras or other devices” points to Amazon Kinesis Video Streams. Records, logs, and clicks point to Kinesis Data Streams.</li>
   </ul>
 
   <h2>1.5 Amazon MSK as an Alternative</h2>
@@ -368,6 +384,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <ul>
       <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/streams/latest/dev/introduction.html" target="_blank" rel="noopener">What is Amazon Kinesis Data Streams?</a></li>
       <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html" target="_blank" rel="noopener">What is Amazon Managed Service for Apache Flink?</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/kinesis/video-streams/features/" target="_blank" rel="noopener">Amazon Kinesis Video Streams features</a></li>
+      <li><span class="lbl">FAQ</span> <a href="https://aws.amazon.com/kinesis/video-streams/faqs/" target="_blank" rel="noopener">Amazon Kinesis Video Streams FAQs</a></li>
     </ul>
   </div>
 </section>
@@ -981,6 +999,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>18</td><td>Stream CloudWatch Logs to another service</td><td>Subscription filter</td></tr>
       <tr><td>19</td><td>Each message processed once and removed</td><td>Amazon SQS</td></tr>
       <tr><td>20</td><td>Push a message to many subscribers</td><td>Amazon SNS</td></tr>
+      <tr><td>21</td><td>Ingest, store, and analyze video from cameras or other devices</td><td>Amazon Kinesis Video Streams</td></tr>
+      <tr><td>22</td><td>Detect faces in streaming video</td><td>Amazon Rekognition Video, with a Kinesis video stream as input</td></tr>
     </tbody>
   </table></div>
 
@@ -1025,6 +1045,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>Amazon Data Firehose buffers, transforms, converts, and delivers streaming data to Amazon S3, Amazon Redshift, Amazon OpenSearch Service, partners, and HTTP endpoints. It does not store or replay data.</li>
     <li>Amazon Managed Service for Apache Flink runs Apache Flink to aggregate, enrich, and analyze streams. It reads from Kinesis Data Streams and Amazon MSK, and it can write to Firehose.</li>
     <li>Amazon MSK is managed Apache Kafka. Amazon SQS and Amazon SNS handle messages that are consumed once or pushed to subscribers.</li>
+    <li>Amazon Kinesis Video Streams ingests, stores, and plays back video and other media from devices, and Amazon Rekognition Video can analyze a stream. Kinesis Data Streams handles records such as logs, clicks, and events.</li>
   </ul>
   <div class="callout tip">
     <h4>Memory Hook</h4>
