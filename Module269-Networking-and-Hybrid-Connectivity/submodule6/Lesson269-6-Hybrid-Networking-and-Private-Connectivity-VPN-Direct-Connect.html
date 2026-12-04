@@ -107,7 +107,7 @@ details>div{padding:4px 16px 14px}
 .res .tag{font-weight:700}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:1rem}
 @media (max-width:900px){
-  .layout{flex-direction:column;gap:18px}
+  .layout{flex-direction:column;gap:18px;align-items:stretch}
   .side{position:static;width:100%;flex:none}
   .tablist{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   h2{font-size:1.4rem}
@@ -149,6 +149,7 @@ pre.flowcode code{font-family:inherit}
 .sl-dot[aria-current="true"]{background:var(--plum)}
 .sl-dot:focus-visible,.slider:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+main{overflow-wrap:anywhere}
 </style>
 </head>
 <body>

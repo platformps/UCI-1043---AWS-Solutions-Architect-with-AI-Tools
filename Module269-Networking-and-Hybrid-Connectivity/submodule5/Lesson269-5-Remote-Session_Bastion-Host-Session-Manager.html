@@ -107,7 +107,7 @@ details>div{padding:4px 16px 14px}
 .res .tag{font-weight:700}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:1rem}
 @media (max-width:900px){
-  .layout{flex-direction:column;gap:18px}
+  .layout{flex-direction:column;gap:18px;align-items:stretch}
   .side{position:static;width:100%;flex:none}
   .tablist{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   h2{font-size:1.4rem}
@@ -137,6 +137,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:v
 pre.flowcode{background:#f4f7fa;color:#1b1b1b;border:1px solid #ccd3da;border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:Consolas,'SF Mono',Menlo,monospace;font-size:.95rem;line-height:1.5;margin:16px 0;white-space:pre}
 pre.flowcode code{font-family:inherit}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+main{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -260,7 +261,7 @@ ssh ec2-user@10.0.2.15</code></pre>
 <div class="callout tip"><h3>Endpoints, Not Policies</h3>
 
 <p>The three addresses above are <strong>service endpoints</strong>: the hostnames of the Systems Manager services in your Region, which the SSM Agent connects to over HTTPS (443). They are <strong>not</strong> IAM policies.</p>
-<div>
+<div class="tablewrap">
 <table>
 <thead><tr><th>Endpoint</th><th>What the agent uses it for</th></tr></thead>
 <tbody>
