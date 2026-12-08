@@ -119,7 +119,7 @@
   .overview-box { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 24px 14px; margin: 0 0 24px; }
   .overview-box h2 { margin-top: 20px; }
   figure.diagram { margin: 14px 0 26px; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 14px 8px; overflow-x: auto; background: var(--card); }
-  figure.diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  figure.diagram svg { display: block; width: 100%; min-width: 860px; height: auto; }
   figure.diagram figcaption { color: var(--muted); font-size: 14.5px; padding: 8px 4px 6px; }
   .s-box { fill: var(--svg-box); stroke: var(--svg-stroke); stroke-width: 1.5; }
   .s-hot { fill: var(--svg-hot); stroke: var(--svg-hot-stroke); stroke-width: 1.5; }
@@ -224,6 +224,27 @@
   </div>
 
   <div class="overview-box">
+    <h2>Acronyms and Terminology</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th scope="col">Acronym</th><th scope="col">What it stands for</th></tr></thead>
+      <tbody>
+        <tr><td><strong>EC2</strong></td><td>Amazon Elastic Compute Cloud (Amazon EC2)</td></tr>
+        <tr><td><strong>HIPAA</strong></td><td>Health Insurance Portability and Accountability Act</td></tr>
+        <tr><td><strong>HTTP</strong></td><td>Hypertext Transfer Protocol</td></tr>
+        <tr><td><strong>JSON</strong></td><td>JavaScript Object Notation</td></tr>
+        <tr><td><strong>MP3</strong></td><td>MPEG-1 Audio Layer 3</td></tr>
+        <tr><td><strong>PCM</strong></td><td>pulse-code modulation</td></tr>
+        <tr><td><strong>PHI</strong></td><td>protected health information</td></tr>
+        <tr><td><strong>S3</strong></td><td>Amazon Simple Storage Service (Amazon S3)</td></tr>
+        <tr><td><strong>SDK</strong></td><td>software development kit</td></tr>
+        <tr><td><strong>SNS</strong></td><td>Amazon Simple Notification Service (Amazon SNS)</td></tr>
+        <tr><td><strong>SSML</strong></td><td>Speech Synthesis Markup Language</td></tr>
+        <tr><td><strong>XML</strong></td><td>Extensible Markup Language</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="overview-box">
     <h2>Table of Contents</h2>
     <ol>
       <li><a href="#intro">Introduction to Amazon Polly</a></li>
@@ -254,6 +275,7 @@
   </div>
 
   <h2>1.1 What Amazon Polly Is</h2>
+  <p>These points describe what Amazon Polly is:</p>
   <ul>
     <li>Amazon Polly is a service that turns text into lifelike speech. You send the text to the Polly API, and Polly returns the audio at once as a stream that you can play, or save as a standard audio file such as MP3.</li>
     <li>It uses deep learning, and it lets existing applications speak as a first-class feature, in cars, mobile apps, devices, and appliances.</li>
@@ -261,6 +283,18 @@
     <li>It supports Speech Synthesis Markup Language (SSML) tags, such as prosody, so that you can change the speaking rate, pitch, or volume.</li>
     <li>It sits in the AI services layer, with Amazon Rekognition, Amazon Textract, Amazon Comprehend, Amazon Translate, and Amazon Transcribe. Polly goes from text to speech, and Transcribe goes the other way, from speech to text.</li>
   </ul>
+
+  <div class="lab-box" style="margin-bottom: 26px;">
+    <p class="lab-title">Mandatory Video</p>
+    <p>Watch the following video before you continue.</p>
+    <ul>
+      <li><a class="lab-link" href="https://www.youtube.com/watch?v=A_mXvBcDY7c" target="_blank" rel="noopener">Amazon Polly Overview Video</a>. This is the video that AWS features at the top of the Amazon Polly page.</li>
+    </ul>
+    <p>You can also watch this optional video, which is about 3 minutes and 30 seconds long:</p>
+    <ul>
+      <li><a class="lab-link" href="https://www.youtube.com/watch?v=VcVfjB7TCrQ" target="_blank" rel="noopener">Amazon Polly: Text-to-Speech Service | AWS AI/ML Tutorial for Beginners</a>. A short beginner tutorial from a third-party channel.</li>
+    </ul>
+  </div>
 
   <h2>1.2 From Text to Audio</h2>
   <figure class="diagram">
@@ -296,17 +330,25 @@
     </svg>
     <figcaption>Image 1b — An application sends text, a voice, and an engine to Amazon Polly. (Original diagram for this course.)</figcaption>
   </figure>
+  <p>A call to Polly works as follows:</p>
   <ul>
     <li>You send text, either plain text or SSML, and you choose a voice. You can also choose the engine, the output format, and the sampling rate.</li>
     <li>Polly supports MP3, Ogg Vorbis, and raw PCM audio stream formats. You can stream the audio to your users in near real time.</li>
-    <li>Polly works with all AWS SDK languages, such as Java, Node.js, .NET, PHP, Python, Ruby, Go, and C++, with the AWS mobile SDKs, and with an HTTP API.</li>
+    <li>Polly works with all AWS SDK languages, such as Java, Node.js, .NET, PHP, Python, Ruby, Go, and C++, with the AWS mobile SDKs, with the AWS Command Line Interface (AWS CLI), and with an HTTP API.</li>
     <li>To try it, open the Polly console, type text, and listen to the result or save it as an audio file.</li>
     <li>If you do not name an engine, Polly uses the standard engine, and a voice that the standard engine does not support causes an error.</li>
   </ul>
+  <p>If you are interested in developing or using an application, you can try Polly with these optional resources:</p>
+  <ul>
+    <li><a href="https://docs.aws.amazon.com/code-library/latest/ug/polly_code_examples.html" target="_blank" rel="noopener">Code Examples for Amazon Polly Using AWS SDKs</a>. Code examples for the other AWS SDK languages.</li>
+    <li><a href="https://docs.aws.amazon.com/code-library/latest/ug/python_3_polly_code_examples.html" target="_blank" rel="noopener">Amazon Polly Examples Using SDK for Python (Boto3)</a>. Code examples for the AWS SDK for Python.</li>
+    <li><a href="https://docs.aws.amazon.com/polly/latest/dg/python-samples.html" target="_blank" rel="noopener">Python Samples for Amazon Polly</a>. Short snippets for synthesizing speech, starting a synthesis task, and managing lexicons.</li>
+  </ul>
 
   <h2>1.4 Languages and Voices</h2>
+  <p>Voices and languages work as follows:</p>
   <ul>
-    <li>Polly includes dozens of voices in many languages. The supported languages page lists them, and the available voices page shows which engines each voice supports.</li>
+    <li>Polly includes more than 100 male and female voices in more than 40 languages and language variants, and AWS keeps adding voices. The supported languages page lists them, and the available voices page shows which engines each voice supports.</li>
     <li>A voice can be bilingual. For example, the voice Aditi can speak Indian English or Hindi. If you do not give a language code, Polly uses the default language of the voice.</li>
     <li>To read one text in several languages, translate the text first with Amazon Translate, and then synthesize each version with a voice for its language.</li>
   </ul>
@@ -321,10 +363,12 @@
       <tr><td><strong>E-learning and training</strong></td><td>Narrate lessons and quizzes.</td><td>Narrate seller onboarding courses.</td></tr>
       <tr><td><strong>Announcements and notifications</strong></td><td>Create public announcements and alerts.</td><td>Announce pickup counter updates in a store.</td></tr>
       <tr><td><strong>Devices and games</strong></td><td>Add voice output to devices, avatars, and games.</td><td>Let a delivery locker speak instructions.</td></tr>
+      <tr><td><strong>Media voiceovers and dubbing</strong></td><td>Create voiceovers for animations, games, and other media from scripts, and adjust the speech duration to help with multilingual dubbing.</td><td>Voice the product demo videos in several languages.</td></tr>
       </tbody>
   </table></div>
 
   <h2>1.6 Reusing the Audio</h2>
+  <p>These points cover reusing the audio:</p>
   <ul>
     <li>You can cache and replay the speech that Polly generates at no additional cost, and there are no restrictions on storing and reusing it.</li>
     <li>You own the audio that Polly creates from your text. If you send text that belongs to someone else, you need the rights to use it.</li>
@@ -352,21 +396,22 @@
     <p class="note">This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company wants its mobile app to read articles aloud to users in near real time. It has no speech experts and wants the least operational effort. Which solution fits best?</p>
     <ol type="A">
-      <li>Call Amazon Polly to synthesize the text and stream the audio to the app.</li>
       <li>Train a speech synthesis model on Amazon SageMaker AI, and host it on an endpoint.</li>
-      <li>Use Amazon Transcribe to convert the articles to audio.</li>
-      <li>Use Amazon Comprehend to read the articles aloud.</li>
+      <li>Use Amazon Transcribe to convert the articles into audio for the app.</li>
+      <li>Call Amazon Polly to synthesize the text and stream the audio to the app.</li>
+      <li>Use Amazon Comprehend to read the articles aloud to the users of the app.</li>
       </ol>
     <details>
       <summary>Show the answer</summary>
-      <p><strong>Correct answer: A.</strong> Polly is a managed text-to-speech service. The app sends text to the API and plays the audio stream that comes back.</p>
+      <p><strong>Correct answer: C.</strong> Polly is a managed text-to-speech service. The app sends text to the API and plays the audio stream that comes back.</p>
       <div class="table-scroll"><table>
         <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
         <tbody>
-          <tr><td>A</td><td>Correct. Polly is made for this need.</td></tr>
-          <tr><td>B</td><td>Wrong. It works, but it needs ML expertise and more operational effort.</td></tr>
-          <tr><td>C</td><td>Wrong. Transcribe converts speech to text, which is the opposite direction.</td></tr>
+          <tr><td>A</td><td>Wrong. It works, but it needs ML expertise and more operational effort.</td></tr>
+          <tr><td>B</td><td>Wrong. Transcribe converts speech to text, which is the opposite direction.</td></tr>
+          <tr><td>C</td><td>Correct. Polly is made for this need.</td></tr>
           <tr><td>D</td><td>Wrong. Comprehend analyzes text. It does not produce speech.</td></tr>
+
           </tbody>
       </table></div>
     </details>
@@ -448,12 +493,14 @@
       <tr><td><strong>Regions</strong></td><td>The widest coverage.</td><td>A subset of the Regions.</td><td>US East (N. Virginia) only.</td><td>A smaller set of Regions.</td></tr>
       </tbody>
   </table></div>
+  <p>These points apply to all four engines:</p>
   <ul>
     <li>If you do not name an engine in a request, Polly uses the standard engine. Name the engine that the voice supports.</li>
     <li>The available voices page shows which engines each voice supports. Many voices exist in more than one engine.</li>
   </ul>
 
   <h2>2.2 Neural Voices and the Newscaster Style</h2>
+  <p>The neural engine works as follows:</p>
   <ul>
     <li>The neural engine can produce higher-quality voices than the standard engine, and it is available in a subset of the Regions.</li>
     <li>The Newscaster speaking style makes a voice sound like a TV or radio newscaster. It works only with the neural engine, for the US English voices Matthew and Joanna, the British English voice Amy, and the US Spanish voice Lupe.</li>
@@ -461,6 +508,7 @@
   </ul>
 
   <h2>2.3 Long-Form Voices</h2>
+  <p>The long-form engine works as follows:</p>
   <ul>
     <li>The long-form engine is built for content that holds a listener’s attention for a long time, such as news articles, training materials, and marketing videos.</li>
     <li>It offers a small set of voices, in US English and Spain Spanish, and it is available only in the US East (N. Virginia) Region.</li>
@@ -468,6 +516,7 @@
   </ul>
 
   <h2>2.4 Generative Voices</h2>
+  <p>The generative engine works as follows:</p>
   <ul>
     <li>The generative engine is the largest Polly model. It turns text into speech codes with a billion-parameter transformer, and then a decoder makes the audio in a streamable way.</li>
     <li>It gives emotionally engaged, colloquial speech, for example for a customer assistant, a virtual trainer, or an advertiser.</li>
@@ -477,10 +526,17 @@
     <li>AWS says that a built-in safety mechanism reduces the risk of hallucinated speech, but it does not remove it. Do not assume complete protection.</li>
   </ul>
 
-  <h2>2.5 Brand Voice</h2>
+  <h2>2.5 Brand Voice and Voice Cloning</h2>
+  <p>Brand Voice works as follows:</p>
   <ul>
     <li>Brand Voice is a custom engagement. You work with the Polly team to build a neural voice that only your organization uses.</li>
     <li>You start by contacting your AWS account manager. The cost and the timeline depend on your goals.</li>
+  </ul>
+  <p>Voice cloning works as follows:</p>
+  <ul>
+    <li>AWS also describes a <strong>voice cloning</strong> feature with built-in consent. You turn a few minutes of consented audio into a custom cloned voice that you manage and use in the generative engine through the standard Polly APIs.</li>
+    <li>Access is enabled for select Polly customers. New customers ask their AWS account manager or contact AWS.</li>
+    <li>For the self-service voice cloning feature, Polly does not retain a copy of the recordings after the voice is created, and it does not use them to train Polly models. It keeps only the voice data that it needs to synthesize speech, encrypted with your AWS Key Management Service (AWS KMS) key or an AWS owned key, until you call <code>DeleteVoice</code>.</li>
   </ul>
 
   <h2>2.6 Choosing an Engine</h2>
@@ -517,21 +573,22 @@
     <p class="note">This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A developer needs speech marks to highlight each word as it is spoken, and she wants natural-sounding speech. Which engine meets the requirement?</p>
     <ol type="A">
-      <li>The neural engine.</li>
-      <li>The generative engine.</li>
-      <li>No engine supports speech marks.</li>
-      <li>Brand Voice is the only option.</li>
+      <li>The generative engine, which gives the most human-like speech.</li>
+      <li>The neural engine, which supports speech marks and natural speech.</li>
+      <li>The standard engine, which supports speech marks but sounds less natural.</li>
+      <li>Brand Voice, a custom voice that AWS builds for the company brand.</li>
       </ol>
     <details>
       <summary>Show the answer</summary>
-      <p><strong>Correct answer: A.</strong> The neural engine supports speech marks and has higher quality than standard. The generative engine does not support speech marks.</p>
+      <p><strong>Correct answer: B.</strong> The neural engine supports speech marks and has higher quality than standard. The generative engine does not support speech marks.</p>
       <div class="table-scroll"><table>
         <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
         <tbody>
-          <tr><td>A</td><td>Correct. Neural supports speech marks and natural speech.</td></tr>
-          <tr><td>B</td><td>Wrong. Speech marks are not available with generative voices.</td></tr>
-          <tr><td>C</td><td>Wrong. Standard, neural, and long-form voices support speech marks.</td></tr>
-          <tr><td>D</td><td>Wrong. Brand Voice is a custom neural voice engagement. It is not the only option.</td></tr>
+          <tr><td>A</td><td>Wrong. Speech marks are not available with generative voices.</td></tr>
+          <tr><td>B</td><td>Correct. Neural supports speech marks and natural speech.</td></tr>
+          <tr><td>C</td><td>Wrong. Standard supports speech marks, but its speech is the least natural of the engines.</td></tr>
+          <tr><td>D</td><td>Wrong. Brand Voice is a custom neural voice engagement. It is not needed for this requirement.</td></tr>
+
           </tbody>
       </table></div>
     </details>
@@ -565,6 +622,7 @@
   </div>
 
   <h2>3.1 Plain Text and SSML</h2>
+  <p>Plain text and SSML work as follows:</p>
   <ul>
     <li>You can send plain text, or text marked up with Speech Synthesis Markup Language (SSML), a standard XML-based markup for speech synthesis. SSML needs <code>&lt;speak&gt;</code> tags around the text, and the request must say that the text type is SSML.</li>
     <li>With SSML you can add pauses, change the speaking rate, pitch, and volume, specify how numbers and dates are spoken, and give a phonetic pronunciation.</li>
@@ -588,6 +646,7 @@
       <tr><td><strong>Newscaster style</strong></td><td>No</td><td>Select voices</td><td>No</td><td>No</td></tr>
       </tbody>
   </table></div>
+  <p>These rules apply to SSML tags in each engine:</p>
   <ul>
     <li>The standard engine supports all tags except the newscaster tag.</li>
     <li>If you use an SSML tag that the standard, neural, or long-form engine does not support, you get an error. That is the developer’s result with the whispering effect and emphasis on a neural voice.</li>
@@ -595,6 +654,7 @@
   </ul>
 
   <h2>3.3 Pronunciation Lexicons</h2>
+  <p>Pronunciation lexicons work as follows:</p>
   <ul>
     <li>A pronunciation lexicon lets you change how Polly says particular words, such as company names, acronyms, foreign words, and new words. Examples are a stylized name, such as “P!nk,” an acronym, such as “ROTFL,” and a phrase like “C’est la vie” in a non-French voice.</li>
     <li>For example, a lexicon can map the acronym AWS to “Amazon Web Services,” or a stylized spelling of a name to the name itself. You can also give the pronunciation with a phonetic alphabet.</li>
@@ -604,6 +664,7 @@
   </ul>
 
   <h2>3.4 Speech Marks</h2>
+  <p>Speech marks work as follows:</p>
   <ul>
     <li>Speech marks are metadata that Polly returns with the speech, so that your application can do speech-synchronized animation and karaoke-style highlighting.</li>
     <li>There are four kinds: <strong>sentence</strong>, <strong>word</strong>, <strong>viseme</strong>, and <strong>ssml</strong>.</li>
@@ -643,21 +704,22 @@
     <p class="note">This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company’s name is pronounced wrongly in every announcement. The company wants to fix the pronunciation once for all requests, in the same Region, with no change to the text. Which solution meets the requirement?</p>
     <ol type="A">
-      <li>Create a pronunciation lexicon and name it in each SynthesizeSpeech request.</li>
-      <li>Add a speech mark of type word to each request.</li>
-      <li>Use the generative engine, which pronounces every name correctly.</li>
-      <li>Move the audio to Amazon S3.</li>
+      <li>Add a speech mark of type word to each request, with the name of the company.</li>
+      <li>Switch to the generative engine, and trust it to say the name correctly.</li>
+      <li>Move the audio files to Amazon S3, and play them from the bucket.</li>
+      <li>Create a pronunciation lexicon, and name it in each synthesis request.</li>
       </ol>
     <details>
       <summary>Show the answer</summary>
-      <p><strong>Correct answer: A.</strong> A pronunciation lexicon stores pronunciations that Polly applies when you name the lexicon in a request.</p>
+      <p><strong>Correct answer: D.</strong> A pronunciation lexicon stores pronunciations that Polly applies when you name the lexicon in a request.</p>
       <div class="table-scroll"><table>
         <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
         <tbody>
-          <tr><td>A</td><td>Correct. A lexicon is made for fixed pronunciations.</td></tr>
-          <tr><td>B</td><td>Wrong. Speech marks describe timing. They do not change pronunciation.</td></tr>
-          <tr><td>C</td><td>Wrong. No engine guarantees every name, and generative does not support speech marks or all tags.</td></tr>
-          <tr><td>D</td><td>Wrong. Storage does not change how a word is spoken.</td></tr>
+          <tr><td>A</td><td>Wrong. Speech marks describe timing. They do not change pronunciation.</td></tr>
+          <tr><td>B</td><td>Wrong. No engine guarantees a name, and generative does not support speech marks or all tags.</td></tr>
+          <tr><td>C</td><td>Wrong. Storage does not change how a word is spoken.</td></tr>
+          <tr><td>D</td><td>Correct. A lexicon is made for fixed pronunciations.</td></tr>
+
           </tbody>
       </table></div>
     </details>
@@ -670,6 +732,7 @@
       <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/polly/latest/dg/ssml.html" target="_blank" rel="noopener">Generating Speech From SSML Documents</a></li>
       <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html" target="_blank" rel="noopener">Managing Lexicons</a></li>
       <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/polly/latest/dg/speechmarks.html" target="_blank" rel="noopener">Speech Marks</a></li>
+      <li><span class="rtype">AWS</span><a href="https://aws.amazon.com/blogs/machine-learning/read-webpages-and-highlight-content-using-amazon-polly/" target="_blank" rel="noopener">Read Webpages and Highlight Content Using Amazon Polly</a>. Additional reading: an example of using speech marks to highlight text on a web page while it is read aloud.</li>
       </ul>
   </div>
 </section>
@@ -728,6 +791,7 @@
     </svg>
     <figcaption>Image 4a — An asynchronous speech synthesis task. (Original diagram for this course.)</figcaption>
   </figure>
+  <p>A synthesis task works as follows:</p>
   <ul>
     <li>You call <code>StartSpeechSynthesisTask</code> with the text, the voice, the output format, and the name of an Amazon S3 bucket. You can add an S3 key prefix, and an Amazon SNS topic to receive status notifications.</li>
     <li>Polly runs the task asynchronously and saves the audio file in your bucket.</li>
@@ -756,6 +820,7 @@
     </svg>
     <figcaption>Image 4b — Text events go in and audio events come back on one stream. (Original diagram for this course.)</figcaption>
   </figure>
+  <p>Bidirectional streaming works as follows:</p>
   <ul>
     <li>Bidirectional streaming sends text to Polly and receives audio at the same time over one stream. It suits a conversational assistant that generates its answer in pieces.</li>
     <li>It works only with generative voices, in a subset of the Regions that support them. It supports SSML and lexicons, but not speech marks.</li>
@@ -763,6 +828,7 @@
   </ul>
 
   <h2>4.4 Audio Formats and Sampling Rates</h2>
+  <p>These points cover audio formats and sampling rates:</p>
   <ul>
     <li>Polly supports MP3, Ogg Vorbis, and raw PCM audio.</li>
     <li>For MP3 and Ogg Vorbis, the sampling rates are 8, 16, 22.05, and 24 kHz. The default is 22.05 kHz for standard voices and 24 kHz for neural, long-form, and generative voices. For PCM, the rates are 8 and 16 kHz, with 16 kHz as the default.</li>
@@ -790,10 +856,10 @@
     <p class="note">This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A publisher must convert 500 articles, each about 60,000 characters long, into MP3 files stored in Amazon S3, with no servers to manage. Which approach fits best?</p>
     <ol type="A">
-      <li>Start an Amazon Polly asynchronous synthesis task for each article, with an S3 bucket for the output.</li>
-      <li>Call SynthesizeSpeech once for each article from an Amazon EC2 instance.</li>
-      <li>Use bidirectional streaming for every article.</li>
-      <li>Use Amazon Transcribe to produce the MP3 files.</li>
+      <li>Start a Polly asynchronous synthesis task for each article, with an S3 output bucket.</li>
+      <li>Call SynthesizeSpeech once for each article from an Amazon EC2 instance that the team runs.</li>
+      <li>Use bidirectional streaming for every article, and save the audio in the app.</li>
+      <li>Use Amazon Transcribe to produce the MP3 files from the text of each article.</li>
       </ol>
     <details>
       <summary>Show the answer</summary>
@@ -805,6 +871,7 @@
           <tr><td>B</td><td>Wrong. The text is far above the limit of SynthesizeSpeech, and it needs servers.</td></tr>
           <tr><td>C</td><td>Wrong. Streaming is for generative voices and conversational use, and it does not save files.</td></tr>
           <tr><td>D</td><td>Wrong. Transcribe converts speech to text.</td></tr>
+
           </tbody>
       </table></div>
     </details>
@@ -868,6 +935,7 @@
     </svg>
     <figcaption>Image 5a — A new article is turned into an audio file. (Original diagram for this course.)</figcaption>
   </figure>
+  <p>The pipeline runs in these steps:</p>
   <ol>
     <li>A new article is saved to an Amazon S3 bucket.</li>
     <li>The upload event starts an AWS Lambda function, which starts a Polly synthesis task with an output bucket and an SNS topic.</li>
@@ -901,6 +969,7 @@
     </svg>
     <figcaption>Image 5b — A caller, Amazon Connect, Amazon Lex, and Amazon Polly. (Original diagram for this course.)</figcaption>
   </figure>
+  <p>Polly works with other services in these ways:</p>
   <ul>
     <li>With Amazon Lex, you can build voice user interfaces. With Amazon Connect, Polly speech is used for cloud-based self-service contact centers.</li>
     <li>Polly can also voice IVR systems, announcement systems, and IoT devices.</li>
@@ -918,6 +987,7 @@
       <tr><td><strong><code>StartSpeechSynthesisStream</code></strong></td><td>8 requests per second, and up to 8 concurrent requests.</td></tr>
       </tbody>
   </table></div>
+  <p>These points help you handle throttling:</p>
   <ul>
     <li>Excess requests are rejected with an HTTP 400 status and a <code>ThrottlingException</code> header.</li>
     <li>Retry throttled requests with exponential backoff and jitter, which spreads the load over a short time.</li>
@@ -927,6 +997,7 @@
   </ul>
 
   <h2>5.4 Security and Data Privacy</h2>
+  <p>These points cover security and data privacy:</p>
   <ul>
     <li>Use AWS Identity and Access Management (IAM) policies and roles to control who can call Polly and who can read the audio in Amazon S3.</li>
     <li>AWS says that it protects content with encryption at rest and in transit, and that only authorized employees can access it.</li>
@@ -937,8 +1008,10 @@
   </ul>
 
   <h2>5.5 The Cost Model</h2>
+  <p>These points explain how Polly is billed:</p>
   <ul>
     <li>You pay for the number of characters that you send, and the price depends on the engine. Check the pricing page for current rates and the free tier.</li>
+    <li>Prices are quoted for each 1 million characters. At the time of writing, outside the free tier, the pricing page lists standard voices at $4.00, neural voices at $16.00, generative voices at $30, and long-form voices at $100. Rates can differ by Region and they change, so check the pricing page.</li>
     <li>SSML tags are not billed as characters.</li>
     <li>A request for speech marks is billed separately, so speech and speech marks for the same text cost twice the characters.</li>
     <li>Caching and replaying speech costs nothing extra, so synthesize fixed prompts once and store the audio.</li>
@@ -967,21 +1040,22 @@
     <p class="note">This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company plays the same 40 prompts to millions of callers, and the Polly bill and throttling errors keep growing. Which change fixes both with the least effort?</p>
     <ol type="A">
-      <li>Synthesize each prompt once, store the audio in Amazon S3, and play the stored files.</li>
-      <li>Move to the generative engine for every prompt.</li>
-      <li>Ask callers to speak more slowly.</li>
-      <li>Add a speech mark request to every call.</li>
+      <li>Move to the generative engine for every prompt, to get more human-like speech.</li>
+      <li>Ask the callers to speak more slowly, to reduce the number of calls.</li>
+      <li>Synthesize each prompt once, store the audio, and play the stored files.</li>
+      <li>Add a speech mark request to every call, to track the prompts that play.</li>
       </ol>
     <details>
       <summary>Show the answer</summary>
-      <p><strong>Correct answer: A.</strong> Caching and replaying Polly audio costs nothing extra, and it removes the repeated requests that cause the cost and the throttling.</p>
+      <p><strong>Correct answer: C.</strong> Caching and replaying Polly audio costs nothing extra, and it removes the repeated requests that cause the cost and the throttling.</p>
       <div class="table-scroll"><table>
         <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
         <tbody>
-          <tr><td>A</td><td>Correct. Synthesize once and reuse.</td></tr>
-          <tr><td>B</td><td>Wrong. Generative voices cost more and have lower default request rates.</td></tr>
-          <tr><td>C</td><td>Wrong. The caller’s speed has no effect on Polly calls.</td></tr>
+          <tr><td>A</td><td>Wrong. Generative voices cost more and have lower default request rates.</td></tr>
+          <tr><td>B</td><td>Wrong. The caller’s speed has no effect on Polly calls.</td></tr>
+          <tr><td>C</td><td>Correct. Synthesize once and reuse.</td></tr>
           <tr><td>D</td><td>Wrong. Speech marks add a separate charge.</td></tr>
+
           </tbody>
       </table></div>
     </details>
@@ -994,6 +1068,7 @@
       <li><span class="rtype">AWS</span><a href="https://aws.amazon.com/polly/faqs/" target="_blank" rel="noopener">Amazon Polly FAQs: Billing and Data Privacy</a></li>
       <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html" target="_blank" rel="noopener">Managing AI Services Opt-Out Policies</a></li>
       <li><span class="rtype">AWS</span><a href="https://aws.amazon.com/polly/pricing/" target="_blank" rel="noopener">Amazon Polly Pricing</a></li>
+      <li><span class="rtype">AWS</span><a href="https://aws.amazon.com/blogs/machine-learning/break-through-language-barriers-with-amazon-transcribe-amazon-translate-and-amazon-polly/" target="_blank" rel="noopener">Break Through Language Barriers With Amazon Transcribe, Amazon Translate, and Amazon Polly</a>. Additional reading: an example of the speech to speech pipeline that section 5.2 describes.</li>
       </ul>
   </div>
 </section>
@@ -1067,6 +1142,7 @@
   </table></div>
 
   <h2>6.5 Lesson Summary</h2>
+  <p>This lesson covered these main points:</p>
   <ul>
     <li>Amazon Polly is a managed text-to-speech service in the AI services layer. You send text and get lifelike audio in MP3, Ogg Vorbis, or PCM, with no ML expertise. You can cache and reuse the audio at no extra cost.</li>
     <li>Polly has four engines: standard, neural, long-form, and generative. They differ in quality, Regions, speech marks, the Newscaster style, and request rates. A request without an engine uses standard.</li>
@@ -1082,7 +1158,7 @@
 
 <section class="panel" id="knowledge-check" role="tabpanel" aria-labelledby="tab-7" tabindex="0">
   <h1>7. Knowledge Check</h1>
-  <p>Answer each question in your own words before you open the model answer.</p>
+  <p>Answer each of the following questions in your own words before you open the model answer:</p>
   <ol class="kc-list">
     <li>
       <p class="q">Explain what Amazon Polly is, and why FlashCart can use it with no ML engineers.</p>
