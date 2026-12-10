@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -158,7 +159,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab1" id="b1">1. What Amazon DynamoDB Is</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab2" id="b2">2. Capacity Modes and Table Classes</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab3" id="b3">3. Indexes, Consistency, and Transactions</button></li>
-      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab4" id="b4">4. Global Tables, DAX, Streams, and TTL</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab4" id="b4">4. Global Tables, Caching, Streams, and Expiry</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab5" id="b5">5. Backup, Export, and Security</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab6" id="b6">6. DynamoDB Pricing</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab7" id="b7">7. Comparison &amp; Scenarios</button></li>
@@ -206,7 +207,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li><button type="button" class="linkbtn" data-go="1" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">What Amazon DynamoDB Is</button>.</li>
     <li><button type="button" class="linkbtn" data-go="2" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Capacity Modes and Table Classes</button>.</li>
     <li><button type="button" class="linkbtn" data-go="3" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Indexes, Consistency, and Transactions</button>.</li>
-    <li><button type="button" class="linkbtn" data-go="4" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Global Tables, DAX, Streams, and TTL</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="4" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Global Tables, Caching, Streams, and Expiry</button>.</li>
     <li><button type="button" class="linkbtn" data-go="5" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Backup, Export, and Security</button>.</li>
     <li><button type="button" class="linkbtn" data-go="6" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">DynamoDB Pricing</button>.</li>
     <li><button type="button" class="linkbtn" data-go="7" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Comparison &amp; Scenarios</button>.</li>
@@ -222,31 +223,65 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p>By the end of this lesson, learners will be able to:</p>
   <ol>
     <li>Define Amazon DynamoDB, and describe its tables, items, attributes, and primary keys.</li>
+    <li>Explain global tables, DAX, DynamoDB Streams, and TTL.</li>
     <li>Differentiate Query from Scan, and explain the 400 KB item limit.</li>
     <li>Compare provisioned and on-demand capacity modes, and calculate capacity units.</li>
     <li>Choose between a global secondary index and a local secondary index, and select a read consistency.</li>
-    <li>Explain global tables, DAX, DynamoDB Streams, and TTL.</li>
     <li>Select a backup, restore, or export method for a DynamoDB table.</li>
-    <li>Design a DynamoDB solution for a global application with performance and cost requirements.</li>
     <li>Determine cost-effective AWS database services for a workload, for example DynamoDB compared with Amazon RDS, and serverless options.</li>
+    <li>Design a DynamoDB solution for a global application with performance and cost requirements.</li>
   </ol>
 
   <h2>Acronyms and Terminology</h2>
   <div class="tw"><table>
     <thead><tr><th>Acronym</th><th>Meaning</th></tr></thead>
     <tbody>
-      <tr><td>API</td><td>Application programming interface</td></tr><tr><td>ISO</td><td>International Organization for Standardization</td></tr><tr><td>ACID</td><td>Atomicity, consistency, isolation, and durability</td></tr>
+      <tr><td>ACID</td><td>Atomicity, consistency, isolation, and durability</td></tr>
+      <tr><td>ACU</td><td>Aurora capacity unit</td></tr>
+      <tr><td>API</td><td>Application programming interface</td></tr>
       <tr><td>AWS</td><td>Amazon Web Services</td></tr>
+      <tr><td>AZ</td><td>Availability Zone</td></tr>
+      <tr><td>CFO</td><td>Chief financial officer</td></tr>
+      <tr><td>CLI</td><td>Command Line Interface</td></tr>
+      <tr><td>CRM</td><td>Customer relationship management</td></tr>
+      <tr><td>CSV</td><td>Comma-separated values</td></tr>
       <tr><td>DAX</td><td>DynamoDB Accelerator</td></tr>
+      <tr><td>DB</td><td>Database</td></tr>
+      <tr><td>EBS</td><td>Amazon Elastic Block Store</td></tr>
+      <tr><td>EC2</td><td>Amazon Elastic Compute Cloud</td></tr>
+      <tr><td>ERP</td><td>Enterprise resource planning</td></tr>
+      <tr><td>ETL</td><td>Extract, transform, and load</td></tr>
+      <tr><td>GB</td><td>Gigabyte</td></tr>
       <tr><td>GSI</td><td>Global secondary index</td></tr>
+      <tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+      <tr><td>IA</td><td>Infrequent Access</td></tr>
       <tr><td>IAM</td><td>AWS Identity and Access Management</td></tr>
+      <tr><td>ID</td><td>Identifier</td></tr>
+      <tr><td>IOPS</td><td>Input/output operations per second</td></tr>
+      <tr><td>IP</td><td>Internet Protocol</td></tr>
+      <tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+      <tr><td>KB</td><td>Kilobyte</td></tr>
       <tr><td>KMS</td><td>AWS Key Management Service</td></tr>
       <tr><td>LSI</td><td>Local secondary index</td></tr>
-      <tr><td>OLAP</td><td>Online analytical processing</td></tr><tr><td>PITR</td><td>Point-in-time recovery</td></tr><tr><td>RDBMS</td><td>Relational database management system</td></tr><tr><td>REST</td><td>Representational State Transfer</td></tr>
+      <tr><td>NAT</td><td>Network address translation</td></tr>
+      <tr><td>OLAP</td><td>Online analytical processing</td></tr>
+      <tr><td>OTP</td><td>One-time password</td></tr>
+      <tr><td>PITR</td><td>Point-in-time recovery</td></tr>
       <tr><td>RCU</td><td>Read capacity unit</td></tr>
+      <tr><td>RDBMS</td><td>Relational database management system</td></tr>
+      <tr><td>RDS</td><td>Amazon Relational Database Service</td></tr>
+      <tr><td>REST</td><td>Representational State Transfer</td></tr>
+      <tr><td>S3</td><td>Amazon Simple Storage Service</td></tr>
       <tr><td>SAA-C03</td><td>The exam code for the AWS Certified Solutions Architect – Associate exam</td></tr>
-      <tr><td>SDK</td><td>Software development kit</td></tr><tr><td>SES</td><td>Amazon Simple Email Service</td></tr><tr><td>TTL</td><td>Time to Live</td></tr>
-      <tr><td>UTF-8</td><td>Unicode Transformation Format, 8-bit</td></tr><tr><td>WCU</td><td>Write capacity unit</td></tr>
+      <tr><td>SDK</td><td>Software development kit</td></tr>
+      <tr><td>SES</td><td>Amazon Simple Email Service</td></tr>
+      <tr><td>SNS</td><td>Amazon Simple Notification Service</td></tr>
+      <tr><td>SQL</td><td>Structured Query Language</td></tr>
+      <tr><td>TTL</td><td>Time to Live</td></tr>
+      <tr><td>UTF-8</td><td>Unicode Transformation Format, 8-bit</td></tr>
+      <tr><td>VPC</td><td>Virtual private cloud</td></tr>
+      <tr><td>VPN</td><td>Virtual private network</td></tr>
+      <tr><td>WCU</td><td>Write capacity unit</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -261,6 +296,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>1.1 What Amazon DynamoDB Is</h2>
+  <p>These points describe Amazon DynamoDB:</p>
   <ul>
     <li><strong>Amazon DynamoDB</strong> is a fully managed, <strong>serverless NoSQL</strong> database for key-value and document data.</li>
     <li>It gives consistent <strong>single-digit millisecond</strong> reads and writes at any scale, with millions of requests per second and hundreds of terabytes of data.</li>
@@ -271,6 +307,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>1.2 Tables, Items, and Attributes</h2>
+  <p>Tables, items, and attributes work as follows:</p>
   <ul>
     <li>A <strong>table</strong> is the basic entity. It holds <strong>items</strong>, which are like rows, and each item has <strong>attributes</strong>.</li>
     <li>The primary key must be decided <strong>when you create the table</strong>. A table can hold an unlimited number of items.</li>
@@ -293,6 +330,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </figure>
 
   <h2>1.3 Supported Data Types</h2>
+  <p>These points describe the data types:</p>
   <ul>
     <li>DynamoDB groups its data types into three categories: <strong>scalar</strong> types, <strong>document</strong> types, and <strong>set</strong> types.</li>
     <li>When you create a table or a secondary index, you must give the name and the data type of each primary key attribute. A key attribute must be a <strong>string</strong>, a <strong>number</strong>, or <strong>binary</strong>.</li>
@@ -311,6 +349,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Set</td><td>String set, number set, and binary set</td><td>Several <strong>unique</strong> values of the <strong>same type</strong>. The order is not preserved. DynamoDB does not support an empty set.</td></tr>
     </tbody>
   </table></div>
+  <p>Remember these points about data type limits:</p>
   <ul>
     <li>Lists and maps can be <strong>nested</strong> inside each other, up to <strong>32 levels</strong> deep. There is no limit on the number of values in a list, a map, or a set, as long as the item stays within the <strong>400 KB</strong> item size limit.</li>
     <li>An empty string or an empty binary value is allowed if the attribute is not a key. Empty lists and empty maps are allowed.</li>
@@ -347,6 +386,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </table></div>
 
   <h2>1.5 Naming Rules</h2>
+  <p>These naming rules apply:</p>
   <ul>
     <li>All names are encoded in <strong>UTF-8</strong> and are <strong>case-sensitive</strong>.</li>
     <li><strong>Table names and index names</strong> must be between <strong>3 and 255 characters</strong> long. They can contain only the letters a to z and A to Z, the digits 0 to 9, an underscore (<code>_</code>), a dash (<code>-</code>), and a dot (<code>.</code>).</li>
@@ -386,6 +426,7 @@ aws dynamodb scan \
   </figure>
 
   <h2>1.7 When to Use DynamoDB</h2>
+  <p>DynamoDB fits these workloads:</p>
   <ul>
     <li>Predictable access patterns, where about 90 to 95 percent of the queries are known in advance.</li>
     <li>Workloads that need steady performance at any scale, such as shopping carts, sessions, user profiles, leaderboards, and IoT data.</li>
@@ -395,7 +436,7 @@ aws dynamodb scan \
 
   <h3>1.7.1 Real-World Scenario: Shopping Carts During a Flash Sale</h3>
   <p><strong>The situation.</strong> FlashCart runs a flash sale four times a year. On a normal day, about 5,000 shoppers use the site at the same time. When a sale starts at 10:00, traffic jumps to about 300,000 shoppers within minutes, and every one of them adds items to a cart. Carts were stored in the relational order database, which slowed down and timed out at the start of the last sale, and blocked checkout too.</p>
-  <p><strong>Why DynamoDB fits.</strong></p>
+  <p><strong>Why DynamoDB fits:</strong></p>
   <ul>
     <li><strong>Known access patterns:</strong> the app always reads and writes the cart of one customer, so every request is a lookup by key. No joins and no ad hoc queries are needed.</li>
     <li><strong>Scale and spikes:</strong> in on-demand capacity mode, DynamoDB serves the jump from 5,000 to 300,000 shoppers without capacity planning, and FlashCart pays per request, so quiet days cost little.</li>
@@ -439,7 +480,7 @@ aws dynamodb scan \
   </figure>
   <p><strong>Where DynamoDB would not fit in the same company.</strong> The finance team wants a monthly report of sales by region, product category, and discount, joined with returns. That is an ad hoc, analytical query across many items, so FlashCart exports the data to Amazon S3 and queries it with Athena (lesson 272.11), or loads it into Redshift (lesson 272.8). The order records themselves, which need joins with payments and invoices, stay in Aurora.</p>
 
-  <h2>1.8 SQL or NoSQL?</h2>
+  <h2>1.8 Relational or NoSQL?</h2>
   <div class="tw"><table>
     <thead><tr><th>Question</th><th>Points to SQL</th><th>Points to NoSQL (DynamoDB)</th></tr></thead>
     <tbody>
@@ -517,24 +558,24 @@ aws dynamodb scan \
 
   <div class="qbox">
     <h2>1.12 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company needs a database for user sessions. It needs single-digit millisecond reads and writes at any scale, no servers to manage, and a flexible item structure. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Amazon DynamoDB.</li>
-      <li><strong>B.</strong> Amazon RDS for PostgreSQL with a large instance.</li>
-      <li><strong>C.</strong> Amazon Redshift.</li>
-      <li><strong>D.</strong> Amazon EBS volumes with a custom database.</li>
+      <li><strong>A.</strong> Amazon RDS for PostgreSQL on a large instance, with a fixed schema.</li>
+      <li><strong>B.</strong> Amazon Redshift, a data warehouse for analytics queries.</li>
+      <li><strong>C.</strong> Amazon DynamoDB, a serverless NoSQL database with flexible items.</li>
+      <li><strong>D.</strong> Amazon EBS volumes with a custom database that the team runs.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> DynamoDB is a serverless NoSQL database with millisecond performance at any scale and a flexible item structure.</p>
+      <p><strong>Correct answer: C.</strong> DynamoDB is a serverless NoSQL database with millisecond performance at any scale and a flexible item structure.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>It matches every requirement with no servers to manage.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>RDS needs instance sizing, and a fixed schema is the norm.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>Redshift is a data warehouse for analytics, not for session lookups.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>RDS needs instance sizing, and a fixed schema is the norm.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>Redshift is a data warehouse for analytics, not for session lookups.</td></tr>
+      <tr><td>C</td><td>Correct</td><td>It matches every requirement with no servers to manage.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>A custom database on EBS means managing servers.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -581,6 +622,7 @@ aws dynamodb scan \
   </div>
 
   <h2>2.1 Read and Write Capacity</h2>
+  <p>The two capacity modes work as follows:</p>
   <ul>
     <li>DynamoDB has two <strong>capacity modes</strong>: <strong>provisioned</strong> (the default) and <strong>on-demand</strong>.</li>
     <li>You can switch from provisioned to on-demand up to <strong>four times in a 24-hour period</strong>, and from on-demand to provisioned at any time.</li>
@@ -604,13 +646,14 @@ aws dynamodb scan \
       <tr><td>1 write capacity unit (WCU)</td><td>One write per second for an item up to 1 KB.</td></tr>
     </tbody>
   </table></div>
+  <p>Capacity units follow these rules:</p>
   <ul>
     <li>DynamoDB rounds up to the next unit. A strongly consistent read of a 10 KB item takes 3 RCUs, and a transactional read of the same item takes 6.</li>
     <li>On-demand tables use read request units and write request units of the same sizes.</li>
     <li>When the traffic goes above the provisioned capacity, DynamoDB <strong>throttles</strong> the requests. Use auto scaling, or retry with a backoff.</li>
   </ul>
 
-  <h2>2.3 Table Classes</h2>
+  <h2>2.3 DynamoDB Table Class</h2>
   <div class="tw"><table>
     <thead><tr><th></th><th>DynamoDB Standard (default)</th><th>DynamoDB Standard-IA</th></tr></thead>
     <tbody>
@@ -619,12 +662,17 @@ aws dynamodb scan \
       <tr><td>Best for</td><td>Frequently accessed tables.</td><td>Tables where storage is the largest cost, such as history, archives, and old sessions.</td></tr>
     </tbody>
   </table></div>
+  <p>Table classes work as follows:</p>
   <ul>
+    <li><strong>Standard</strong> is the default. It suits <strong>hot data</strong>, which is the items that the application reads and writes regularly.</li>
+    <li><strong>Standard-IA</strong> stands for <strong>Standard-Infrequent Access</strong>. It suits <strong>cold data</strong>, which is the items that the application rarely reads.</li>
+    <li>AWS states that Standard-IA lowers the storage price by about 60 percent compared with Standard, and it raises the price of reads and writes. Check the pricing page for the current prices.</li>
     <li>You can change the table class of a table in either direction.</li>
     <li>Standard-IA works with global tables, point-in-time recovery, streams, TTL, transactions, and DAX.</li>
   </ul>
 
   <h2>2.4 Partition Key Design and Hot Partitions</h2>
+  <p>Partition key design works as follows:</p>
   <ul>
     <li>DynamoDB hashes the partition key of each item to choose the <strong>partition</strong> where the item is stored. Each partition is designed to deliver up to <strong>3,000 read units</strong> and <strong>1,000 write units</strong> per second.</li>
     <li>A <strong>hot partition</strong> receives much more traffic than the others, for example because one key value is very popular. It is throttled at the partition limit, even when the table as a whole still has unused capacity. A throttled request returns <strong>ProvisionedThroughput<wbr>ExceededException</strong>, and the AWS SDKs retry it with exponential backoff.</li>
@@ -644,14 +692,39 @@ aws dynamodb scan \
     </tbody>
   </table></div>
 
+  <h2>2.5 Real-World Example: Sizing the Orders Table</h2>
+  <p><strong>Scenario:</strong> The FlashCart orders table holds items of about 6 KB. At the Friday peak, the application does these operations every second:</p>
+  <ul>
+    <li>It writes 100 new orders.</li>
+    <li>It reads 300 orders with eventually consistent reads, for the order list.</li>
+    <li>It reads 50 orders with strongly consistent reads, for the payment check.</li>
+  </ul>
+  <p>The team has to size the table, and to choose between provisioned and on-demand capacity mode. The capacity units follow these steps:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Operation</th><th>Calculation</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Writes</td><td>One WCU covers 1 KB, so a 6 KB item takes 6 WCUs. Then 100 writes per second times 6 WCUs.</td><td>600 WCUs</td></tr>
+      <tr><td>Eventually consistent reads</td><td>One RCU covers 4 KB, so a 6 KB item rounds up to 8 KB, which is 2 units. An eventually consistent read costs half of that, so 1 RCU. Then 300 reads per second times 1 RCU.</td><td>300 RCUs</td></tr>
+      <tr><td>Strongly consistent reads</td><td>A strongly consistent read of the same item takes 2 RCUs. Then 50 reads per second times 2 RCUs.</td><td>100 RCUs</td></tr>
+      <tr><td>All reads</td><td>300 RCUs plus 100 RCUs.</td><td>400 RCUs</td></tr>
+    </tbody>
+  </table></div>
+  <p>The choice of the capacity mode follows these points:</p>
+  <ul>
+    <li><strong>Peak:</strong> on Friday, the table needs about 600 WCUs and 400 RCUs.</li>
+    <li><strong>Average:</strong> the load for the rest of the week is about a tenth of the peak. A table sized for the peak would run at about 10 percent of its capacity.</li>
+    <li><strong>Cost rule:</strong> AWS states that on-demand mode costs less than provisioned mode for a workload whose average use of the provisioned capacity is below about 35 percent.</li>
+    <li><strong>Decision:</strong> the spike is sharp, and a throttled checkout on Friday is costly, so FlashCart chooses <strong>on-demand mode</strong>. It reviews the bill after a few months of traffic data.</li>
+    <li><strong>Later:</strong> if the traffic becomes steady and predictable, FlashCart can switch to provisioned mode with auto scaling. The switch from provisioned to on-demand is limited to four times in 24 hours, and the switch back is not limited (section 2.1).</li>
+  </ul>
+
   <div class="qbox">
-    <h2>2.5 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
+    <h2>2.6 Exam-Style Question</h2>
     <p><strong>Scenario:</strong> A company stores seven years of order history in DynamoDB. The data is read rarely, and storage is the largest part of the cost. The company wants to lower the cost without changing the application. Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Change the table class to DynamoDB Standard-IA.</li>
-      <li><strong>B.</strong> Switch the table to on-demand mode.</li>
-      <li><strong>C.</strong> Add a DAX cluster.</li>
+      <li><strong>B.</strong> Switch the table to on-demand mode for all requests.</li>
+      <li><strong>C.</strong> Add a DAX cluster in front of the order table.</li>
       <li><strong>D.</strong> Create a global secondary index on every attribute.</li>
     </ul>
     <details>
@@ -664,6 +737,7 @@ aws dynamodb scan \
       <tr><td>B</td><td>Incorrect</td><td>On-demand mode changes how requests are billed, not the storage price.</td></tr>
       <tr><td>C</td><td>Incorrect</td><td>DAX adds a cache cost and helps repeated reads.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>Indexes copy data and raise the storage cost.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -692,7 +766,7 @@ aws dynamodb scan \
     <p><strong>Trigger 5:</strong> "Many reads of the same few items"<br>→ DAX in front of the table</p>
   </div>
   <div class="res">
-    <h2>2.6 Useful Resources</h2>
+    <h2>2.7 Useful Resources</h2>
     <ul>
       <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/dynamodb/" target="_blank" rel="noopener">Amazon DynamoDB</a></li>
       <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html" target="_blank" rel="noopener">Constraints in Amazon DynamoDB</a></li>
@@ -722,6 +796,7 @@ aws dynamodb scan \
       <tr><td>Use it for</td><td>A new access pattern that the primary key cannot support.</td><td>Another sort order inside the same partition key.</td></tr>
     </tbody>
   </table></div>
+  <p>Secondary indexes work as follows:</p>
   <ul>
     <li>A GSI keeps a copy of the attributes that you project into it, and DynamoDB updates it automatically when the table changes.</li>
     <li>Example: an Orders table is keyed by customer, and it answers "show the orders of one customer". A GSI with the order date as the sort key answers "what is the most recent order?" in a different way, without a scan.</li>
@@ -739,6 +814,7 @@ aws dynamodb scan \
   </figure>
 
   <h2>3.2 Read Consistency</h2>
+  <p>Read consistency works as follows:</p>
   <ul>
     <li><strong>Eventually consistent</strong> reads (the default) may not show a write that just finished. They cost half as much.</li>
     <li><strong>Strongly consistent</strong> reads return the latest data. Set the consistent read option on the request. They are not available on a GSI.</li>
@@ -746,6 +822,7 @@ aws dynamodb scan \
   </ul>
 
   <h2>3.3 Transactions</h2>
+  <p>Transactions work as follows:</p>
   <ul>
     <li>DynamoDB transactions give <strong>ACID</strong> (atomicity, consistency, isolation, and durability) across one or more tables in one account and one Region.</li>
     <li>Use them when several writes must succeed or fail together, for example a payment and an inventory change.</li>
@@ -754,6 +831,7 @@ aws dynamodb scan \
   </ul>
 
   <h2>3.4 Conditional Writes and Optimistic Locking</h2>
+  <p>Conditional writes work as follows:</p>
   <ul>
     <li>By default, a write replaces or changes an item no matter what is in it. A <strong>conditional write</strong> succeeds only if the item meets a condition that you give in a <strong>ConditionExpression</strong>. It works with PutItem, UpdateItem, and DeleteItem.</li>
     <li>If the condition is false, the write fails with <strong>ConditionalCheck<wbr>FailedException</strong>, and nothing changes.</li>
@@ -788,24 +866,24 @@ aws dynamodb scan \
 
   <div class="qbox">
     <h2>3.6 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A DynamoDB table is keyed by CustomerId and OrderDate. The application must now also look up orders by ProductId, and the lookup does not use CustomerId. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Create a global secondary index with ProductId as the partition key.</li>
-      <li><strong>B.</strong> Create a local secondary index with ProductId as the partition key.</li>
-      <li><strong>C.</strong> Run a scan with a filter on ProductId.</li>
-      <li><strong>D.</strong> Create a second table with the same data and copy the changes by hand.</li>
+      <li><strong>A.</strong> Create a local secondary index with ProductId as the partition key.</li>
+      <li><strong>B.</strong> Run a scan with a filter on ProductId for every single lookup.</li>
+      <li><strong>C.</strong> Create a second table with the same data and copy changes by hand.</li>
+      <li><strong>D.</strong> Create a global secondary index that uses ProductId as its key.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> A GSI can use a different partition key and can be added to an existing table, so it supports the new access pattern efficiently.</p>
+      <p><strong>Correct answer: D.</strong> A GSI can use a different partition key and can be added to an existing table, so it supports the new access pattern efficiently.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>A GSI answers a query on another key.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>An LSI must keep the table partition key and can only be created with the table.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>A scan reads every item, which is slow and costly.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>A manual copy adds work and risks stale data.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>An LSI must keep the table partition key and can only be created with the table.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>A scan reads every item, which is slow and costly.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>A manual copy adds work and risks stale data.</td></tr>
+      <tr><td>D</td><td>Correct</td><td>A GSI answers a query on another key.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -845,7 +923,7 @@ aws dynamodb scan \
 
 <!-- ============ TAB 4 ============ -->
 <section class="tab" id="tab4" role="tabpanel" aria-labelledby="b4">
-  <h1 class="tabh">4. Global Tables, DAX, Streams, and TTL</h1>
+  <h1 class="tabh">4. Global Tables, Caching, Streams, and Expiry</h1>
 
   <div class="problem">
     <h2>Problem Statement</h2>
@@ -859,22 +937,24 @@ aws dynamodb scan \
     </div>
     <figcaption>Image 4a — A global table is multi-Region and multi-active: every replica can read and write (Original diagram for this course.)</figcaption>
   </figure>
+  <p>Global tables work as follows:</p>
   <ul>
     <li>A <strong>global table</strong> is a multi-Region, <strong>multi-active</strong>, serverless table. You can read and write in <strong>any replica</strong>, and DynamoDB copies the changes to the others.</li>
     <li>It gives low-latency access for users around the world, and it survives the failure of a whole Region. Availability reaches up to <strong>99.999 percent</strong>.</li>
     <li>By default, global tables use <strong>multi-Region eventual consistency</strong>, and when two Regions write the same item, the last writer wins.</li>
     <li>Global tables also offer <strong>multi-Region strong consistency</strong>, for applications that need zero data loss across Regions.</li>
     <li>Transactions are not supported across Regions in global tables.</li>
-    <li>DynamoDB Streams are a prerequisite of a global table, because DynamoDB uses them to replicate the changes (course slide).</li>
+    <li>DynamoDB Streams are a prerequisite of a global table, because DynamoDB uses them to replicate the changes, according to the AWS documentation.</li>
   </ul>
 
-  <h2>4.2 DynamoDB Accelerator (DAX)</h2>
+  <h2>4.2 DynamoDB Accelerator</h2>
   <figure>
     <div class="figwrap">
     <svg viewBox="0 0 900 150" role="img" aria-label="Flow from an application that uses the DAX client, to a DAX in-memory cache cluster, to the DynamoDB table, to DynamoDB Streams, and then to Lambda, Kinesis, or SNS."><defs><marker id="dx1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxw" x="28" y="35" width="140" height="80" rx="8"/><text class="sv-tb" x="98" y="71.0" text-anchor="middle">Application</text><text class="sv-tb" x="98" y="89.0" text-anchor="middle">(DAX client)</text><line class="sv-line" x1="170" y1="75" x2="202" y2="75" marker-end="url(#dx1)"/><rect class="sv-boxb" x="204" y="35" width="140" height="80" rx="8"/><text class="sv-tb" x="274" y="71.0" text-anchor="middle">DAX cluster</text><text class="sv-tb" x="274" y="89.0" text-anchor="middle">(in-memory cache)</text><line class="sv-line" x1="346" y1="75" x2="378" y2="75" marker-end="url(#dx1)"/><rect class="sv-boxg" x="380" y="35" width="140" height="80" rx="8"/><text class="sv-tb" x="450" y="71.0" text-anchor="middle">DynamoDB</text><text class="sv-tb" x="450" y="89.0" text-anchor="middle">table</text><line class="sv-line" x1="522" y1="75" x2="554" y2="75" marker-end="url(#dx1)"/><rect class="sv-box" x="556" y="35" width="140" height="80" rx="8"/><text class="sv-tb" x="626" y="71.0" text-anchor="middle">DynamoDB</text><text class="sv-tb" x="626" y="89.0" text-anchor="middle">Streams</text><line class="sv-line" x1="698" y1="75" x2="730" y2="75" marker-end="url(#dx1)"/><rect class="sv-box" x="732" y="35" width="140" height="80" rx="8"/><text class="sv-tb" x="802" y="71.0" text-anchor="middle">Lambda, Kinesis,</text><text class="sv-tb" x="802" y="89.0" text-anchor="middle">or SNS</text></svg>
     </div>
     <figcaption>Image 4b — DAX caches reads in front of the table, and Streams send the changes to other services (Original diagram for this course.)</figcaption>
   </figure>
+  <p>DynamoDB Accelerator works as follows:</p>
   <ul>
     <li><strong>DAX</strong> is a fully managed, highly available, in-memory cache for DynamoDB. It brings read latency down from milliseconds to <strong>microseconds</strong>.</li>
     <li>It is API-compatible with DynamoDB. Only the client and the endpoint change in an existing application.</li>
@@ -885,6 +965,7 @@ aws dynamodb scan \
   </ul>
 
   <h2>4.3 DynamoDB Streams</h2>
+  <p>DynamoDB Streams work as follows:</p>
   <ul>
     <li>A <strong>stream</strong> captures item-level changes in a time-ordered sequence, and keeps them for <strong>24 hours</strong>.</li>
     <li>It works asynchronously, so it does not slow the table. You can turn it on for a new or an existing table.</li>
@@ -904,7 +985,8 @@ aws dynamodb scan \
     <figcaption>Image 4c — Streams and Kinesis send the item changes of a table to other services (Source: Stephane Maarek.)</figcaption>
   </figure>
 
-  <h2>4.4 Time to Live (TTL)</h2>
+  <h2>4.4 Time to Live</h2>
+  <p>Time to Live works as follows:</p>
   <ul>
     <li><strong>TTL</strong> deletes expired items automatically. You choose a numeric attribute that holds an expiry time in <strong>Unix epoch seconds</strong>.</li>
     <li>DynamoDB removes expired items in the background. A deletion by TTL uses no write capacity and has no extra charge.</li>
@@ -920,24 +1002,24 @@ aws dynamodb scan \
 
   <div class="qbox">
     <h2>4.5 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company runs a shopping site on DynamoDB. The product table gets the same reads again and again, and the company wants microsecond read latency with very few code changes. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Add a DynamoDB Accelerator (DAX) cluster in front of the table.</li>
-      <li><strong>B.</strong> Switch the table to on-demand mode.</li>
-      <li><strong>C.</strong> Add a global secondary index.</li>
-      <li><strong>D.</strong> Add Amazon S3 Transfer Acceleration.</li>
+      <li><strong>A.</strong> Add a global secondary index for the product lookups now.</li>
+      <li><strong>B.</strong> Add a DAX cluster in front of the table for the reads.</li>
+      <li><strong>C.</strong> Switch the product table to on-demand capacity mode.</li>
+      <li><strong>D.</strong> Add Amazon S3 Transfer Acceleration to the website.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> DAX is a DynamoDB-compatible in-memory cache that serves repeated reads in microseconds, and the application only changes its client and endpoint.</p>
+      <p><strong>Correct answer: B.</strong> DAX is a DynamoDB-compatible in-memory cache that serves repeated reads in microseconds, and the application only changes its client and endpoint.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>DAX is purpose-built for read-heavy DynamoDB tables.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>The capacity mode does not change the read latency.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>A GSI supports another query pattern, not faster repeated reads.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>A GSI supports another query pattern, not faster repeated reads.</td></tr>
+      <tr><td>B</td><td>Correct</td><td>DAX is purpose-built for read-heavy DynamoDB tables.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>The capacity mode does not change the read latency.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>S3 Transfer Acceleration is for S3 uploads.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -990,6 +1072,7 @@ aws dynamodb scan \
       <tr><td>Restore to</td><td>Any second inside the recovery period.</td><td>The time of the backup.</td></tr>
     </tbody>
   </table></div>
+  <p>Backup and restore work as follows:</p>
   <ul>
     <li>A restore always creates a <strong>new table</strong>.</li>
     <li>You can use <strong>AWS Backup</strong> to schedule backups and to copy them to another Region or account.</li>
@@ -997,6 +1080,7 @@ aws dynamodb scan \
   </ul>
 
   <h2>5.2 Export to S3 and Import From S3</h2>
+  <p>Export and import work as follows:</p>
   <ul>
     <li><strong>Export to S3</strong> writes the table data to Amazon S3 from a point in time, and it needs PITR to be on. It does not use read capacity. Use it for analytics with Athena, pipelines, and long-term storage.</li>
     <li><strong>Import from S3</strong> loads CSV, DynamoDB JSON, or Amazon Ion files into a <strong>new table</strong>. It does not use write capacity, and it cannot overwrite an existing table. Import errors are logged in Amazon CloudWatch Logs (lesson 274.2).</li>
@@ -1009,6 +1093,7 @@ aws dynamodb scan \
   </figure>
 
   <h2>5.3 Security</h2>
+  <p>Security works as follows:</p>
   <ul>
     <li><strong>Encryption at rest</strong> is always on, with AWS KMS keys. <strong>Encryption in transit</strong> uses HTTPS.</li>
     <li><strong>IAM policies</strong> control who can use a table, down to the item and attribute level with condition keys. Resource-based policies are available for tables and streams.</li>
@@ -1017,7 +1102,8 @@ aws dynamodb scan \
     <li>DynamoDB tables cannot be made public, because Block Public Access is always on.</li>
   </ul>
 
-  <h2>5.4 Private Access From a VPC</h2>
+  <h2>5.4 Private Access From Your Network</h2>
+  <p>Private access works as follows:</p>
   <ul>
     <li>DynamoDB is a public AWS service endpoint. By default, an EC2 instance or a Lambda function in a <strong>private subnet</strong> reaches it through a NAT gateway and the internet.</li>
     <li>A <strong>gateway VPC endpoint</strong> for DynamoDB adds a route to the route tables of your subnets, so the traffic to DynamoDB stays on the AWS network, with no NAT gateway, internet gateway, or public IP address needed.</li>
@@ -1027,6 +1113,7 @@ aws dynamodb scan \
   </ul>
 
   <h2>5.5 Fine-Grained Access Control</h2>
+  <p>Fine-grained access control works as follows:</p>
   <ul>
     <li>IAM policies can limit access not only to a table but to <strong>specific items and attributes</strong>, with IAM condition keys.</li>
     <li><strong>dynamodb:LeadingKeys</strong> limits a user to the items whose <strong>partition key</strong> matches a value, such as the user’s own ID. <strong>dynamodb:Attributes</strong> limits which attributes a user can read or write.</li>
@@ -1062,24 +1149,24 @@ aws dynamodb scan \
 
   <div class="qbox">
     <h2>5.7 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A DynamoDB table was changed by mistake 20 minutes ago. The company needs the table as it was 30 minutes ago, and it has point-in-time recovery turned on. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Restore the table to a point in time, which creates a new table.</li>
-      <li><strong>B.</strong> Restore the table over the existing one.</li>
-      <li><strong>C.</strong> Replay the DynamoDB stream from last week.</li>
-      <li><strong>D.</strong> Switch the table to on-demand mode.</li>
+      <li><strong>A.</strong> Restore the table over the existing table from last night.</li>
+      <li><strong>B.</strong> Replay the DynamoDB stream from last week into the table.</li>
+      <li><strong>C.</strong> Restore to a point in time, which creates a new table.</li>
+      <li><strong>D.</strong> Switch the table to on-demand mode to get data back.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> PITR restores to any second inside the recovery period, and it always creates a new table. The team then switches the application to it.</p>
+      <p><strong>Correct answer: C.</strong> PITR restores to any second inside the recovery period, and it always creates a new table. The team then switches the application to it.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>A point-in-time restore gives the table as of the chosen second.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>A restore never overwrites the existing table.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>A stream holds only 24 hours of changes and is not a backup.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>A restore never overwrites the existing table.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>A stream holds only 24 hours of changes and is not a backup.</td></tr>
+      <tr><td>C</td><td>Correct</td><td>A point-in-time restore gives the table as of the chosen second.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>The capacity mode does not recover data.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -1131,6 +1218,7 @@ aws dynamodb scan \
 
   <h2>6.1 What You Pay For</h2>
   <p><strong>Prices change often and differ by Region.</strong> Check the current rates on the <a href="https://aws.amazon.com/dynamodb/pricing/" target="_blank" rel="noopener">Amazon DynamoDB pricing</a> page, and estimate your own cost with the <a href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator</a>.</p>
+  <p>DynamoDB pricing has these parts:</p>
   <ul>
     <li><strong>Reads and writes:</strong> request units on demand, or the provisioned RCUs and WCUs.</li>
     <li><strong>Storage:</strong> a price per GB-month for the table data and the indexes. Standard-IA lowers it.</li>
@@ -1141,6 +1229,7 @@ aws dynamodb scan \
   </ul>
 
   <h2>6.2 Lowering the Cost</h2>
+  <p>You can lower the cost in these ways:</p>
   <ul>
     <li>Use <strong>provisioned capacity with auto scaling</strong> for steady traffic, and on-demand for spikes.</li>
     <li>Use reserved capacity for a steady provisioned workload, where it is available for your table class.</li>
@@ -1152,24 +1241,24 @@ aws dynamodb scan \
 
   <div class="qbox">
     <h2>6.3 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A DynamoDB table has steady, predictable traffic all day, and the company is paying on-demand prices. The company wants to lower the cost. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Switch the table to provisioned capacity mode with auto scaling.</li>
-      <li><strong>B.</strong> Keep on-demand mode and add DAX.</li>
-      <li><strong>C.</strong> Switch to Standard-IA for a table that is read all day.</li>
-      <li><strong>D.</strong> Turn on global tables.</li>
+      <li><strong>A.</strong> Keep on-demand mode, and add a DAX cluster to cache the reads.</li>
+      <li><strong>B.</strong> Switch to Standard-IA for a table that the shop reads all day.</li>
+      <li><strong>C.</strong> Turn on global tables to spread the requests over Regions.</li>
+      <li><strong>D.</strong> Switch the table to provisioned capacity with auto scaling.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> Provisioned capacity is cheaper per request for steady traffic, and auto scaling handles small changes.</p>
+      <p><strong>Correct answer: D.</strong> Provisioned capacity is cheaper per request for steady traffic, and auto scaling handles small changes.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>It lowers the cost for a steady workload.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>DAX adds a cost, and it helps only repeated reads.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>Standard-IA raises the request cost for a frequently read table.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>Global tables add replica and replicated write charges.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>DAX adds a cost, and it helps only repeated reads.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>Standard-IA raises the request cost for a frequently read table.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>Global tables add replica and replicated write charges.</td></tr>
+      <tr><td>D</td><td>Correct</td><td>It lowers the cost for a steady workload.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -1226,7 +1315,7 @@ aws dynamodb scan \
     </tbody>
   </table></div>
 
-  <h2>7.2 DAX Compared With ElastiCache</h2>
+  <h2>7.2 The Accelerator Compared With ElastiCache</h2>
   <div class="tw"><table>
     <thead><tr><th></th><th>DAX</th><th>ElastiCache</th></tr></thead>
     <tbody>
@@ -1238,6 +1327,7 @@ aws dynamodb scan \
   </table></div>
 
   <h2>7.3 DynamoDB in Serverless Architectures</h2>
+  <p>DynamoDB works in serverless architectures as follows:</p>
   <ul>
     <li>A serverless <strong>REST API</strong>: clients call Amazon API Gateway (lesson 273.2) over HTTPS, API Gateway invokes AWS Lambda, and Lambda reads and writes DynamoDB. Amazon Cognito authenticates the users, and a DAX cluster in front of the table adds a caching layer for read-heavy, static data.</li>
     <li><strong>Row-level security:</strong> Cognito identity pools can exchange a login token for temporary AWS credentials, and an IAM policy can restrict each user to their own items in a DynamoDB table.</li>
@@ -1296,6 +1386,7 @@ aws dynamodb scan \
   </table></div>
 
   <h3>7.5.3 Serverless Options</h3>
+  <p>These serverless options exist:</p>
   <ul>
     <li><strong>DynamoDB on-demand mode:</strong> no capacity to set, and you pay per request.</li>
     <li><strong>Aurora Serverless v2:</strong> capacity in ACUs follows the load, and a minimum of 0 ACUs lets an idle instance pause.</li>
@@ -1306,6 +1397,7 @@ aws dynamodb scan \
   </ul>
 
   <h3>7.5.4 Ways to Lower the Database Cost</h3>
+  <p>You can lower the database cost in these ways:</p>
   <ul>
     <li>Match the capacity mode to the traffic: <strong>provisioned</strong> for steady, <strong>on-demand or serverless</strong> for spiky or idle.</li>
     <li>Use <strong>Reserved Instances</strong> for a steady RDS or Aurora instance, and <strong>reserved capacity</strong> for a steady provisioned DynamoDB table.</li>
@@ -1317,7 +1409,8 @@ aws dynamodb scan \
     <li>Do not use a scan for reports. Export the data to S3 and query it with Athena.</li>
   </ul>
 
-  <h2>7.6 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
+  <h2>7.6 Exam Cheat Sheet and Decision Rules</h2>
+  <p>These rules help with questions on the AWS Certified Solutions Architect - Associate exam (SAA-C03).</p>
   <div class="tw"><table>
     <thead><tr><th>#</th><th>If the question says...</th><th>Answer</th></tr></thead>
     <tbody>
@@ -1368,29 +1461,29 @@ aws dynamodb scan \
 <section class="tab" id="tab8" role="tabpanel" aria-labelledby="b8">
   <h1 class="tabh">8. Knowledge Check</h1>
 
-  <p>Answer each question in your own words before you open the model answer. The questions were written for this course.</p>
+  <p>Answer each question in your own words before you open the model answer.</p>
 
   <details>
     <summary>Question 1: Explain how a DynamoDB table identifies an item, and the difference between Query and Scan.</summary>
-    <p><em>Maps to:</em> Objectives 1 and 2 (Comprehension).</p>
+    <p><em>Maps to:</em> Objectives 1 and 3 (Comprehension).</p>
     <p>Each item is identified by its primary key, which is a partition key alone or a partition key plus a sort key. DynamoDB uses the partition key to place the item. Query finds items by the partition key and optional sort key conditions, and reads only the matching partition. Scan reads every item in the table or index, even when you add a filter, so it is slow and costly on large tables.</p>
   </details>
 
   <details>
     <summary>Question 2: Compare provisioned and on-demand capacity modes, and say how many capacity units a strongly consistent read of a 10 KB item takes.</summary>
-    <p><em>Maps to:</em> Objective 3 (Analysis).</p>
+    <p><em>Maps to:</em> Objective 4 (Analysis).</p>
     <p>Provisioned mode needs you to set RCUs and WCUs, is cheaper for steady traffic, and can throttle on a spike. On-demand mode scales by itself, fits unpredictable traffic, and costs more per request. One RCU covers a strongly consistent read of up to 4 KB per second, so a 10 KB item takes 3 RCUs.</p>
   </details>
 
   <details>
     <summary>Question 3: Explain when to use a global secondary index and when to use a local secondary index.</summary>
-    <p><em>Maps to:</em> Objective 4 (Application).</p>
+    <p><em>Maps to:</em> Objective 5 (Application).</p>
     <p>A GSI has a different partition key, can be added at any time, has its own capacity, and offers eventually consistent reads. Use it for a new access pattern, such as lookups by product. An LSI keeps the table partition key with a different sort key, must be created with the table, uses the table capacity, and also supports strongly consistent reads.</p>
   </details>
 
   <details>
     <summary>Question 4: Describe DynamoDB global tables, DAX, Streams, and TTL, and what each one solves.</summary>
-    <p><em>Maps to:</em> Objective 5 (Comprehension).</p>
+    <p><em>Maps to:</em> Objective 2 (Comprehension).</p>
     <p>Global tables replicate a table across Regions with multi-active reads and writes, for low latency and Regional resilience. DAX is an in-memory cache that serves repeated eventually consistent reads in microseconds. Streams record item changes for 24 hours to trigger Lambda or other consumers. TTL deletes expired items in the background at no write cost.</p>
   </details>
 
@@ -1402,36 +1495,36 @@ aws dynamodb scan \
 
   <details>
     <summary>Question 6: Design the data layer for a global shopping site that needs millisecond reads, writes in three Regions, a cache for hot products, and low cost for old orders.</summary>
-    <p><em>Maps to:</em> Objective 7 (Synthesis).</p>
+    <p><em>Maps to:</em> Objective 8 (Synthesis).</p>
     <p>Use a DynamoDB global table with replicas in three Regions for active-active writes and local reads. Choose provisioned mode with auto scaling for the steady base and on-demand for a spiky table. Put a DAX cluster in front of the hot product reads. Move the old orders table to the Standard-IA class, use TTL for expired sessions, turn on PITR, and export history to S3 for analytics.</p>
   </details>
 
   <details>
     <summary>Question 7: Describe a serverless architecture with DynamoDB for a mobile app that needs authentication, fast repeated reads, and a welcome email for each new user.</summary>
-    <p><em>Maps to:</em> Objective 5 (Application).</p>
+    <p><em>Maps to:</em> Objective 2 (Application).</p>
     <p>The mobile client authenticates with Amazon Cognito and calls Amazon API Gateway over HTTPS. API Gateway invokes AWS Lambda, which reads and writes the DynamoDB table. A DAX cluster between Lambda and the table caches the repeated reads in microseconds. When a new user item is created, DynamoDB Streams invoke a second Lambda function, which has an IAM role and uses Amazon SES to send the welcome email. A global table can serve the same data in several Regions.</p>
   </details>
 
   <details>
     <summary>Question 8: Describe the data types and the naming rules of DynamoDB, and explain how you store a date.</summary>
-    <p><em>Maps to:</em> Objectives 1 and 2 (Comprehension).</p>
+    <p><em>Maps to:</em> Objectives 1 and 3 (Comprehension).</p>
     <p>DynamoDB has scalar types (number, string, binary, Boolean, and null), document types (list and map, nested up to 32 levels), and set types (string set, number set, and binary set, with unique values of one type and no empty sets). The key attributes must be a string, a number, or binary, and the other attributes are not defined in advance. Names are UTF-8 and case-sensitive. Table and index names are 3 to 255 characters and use only letters, digits, underscores, dashes, and dots. Attribute names should be short, because they count in the metering. DynamoDB has no native date type, so you store a date as an ISO 8601 string or as an epoch number, and you use epoch seconds for TTL.</p>
   </details>
   <details>
     <summary>Question 9: Compare a relational database such as Aurora with DynamoDB, and say when you choose each one.</summary>
-    <p><em>Maps to:</em> Objectives 1 and 2 (Analysis).</p>
+    <p><em>Maps to:</em> Objectives 1 and 3 (Analysis).</p>
     <p>A relational database such as Aurora has a defined schema, uses SQL with joins and ad hoc queries, supports ACID transactions, and scales up and by replicas, with a limit on the size. DynamoDB is schemaless apart from the primary key, is accessed by key with secondary indexes, scales out with no limit on the table size, and gives steady millisecond performance at any scale. Choose a relational database for joins, ad hoc queries, and complex transactions. Choose DynamoDB for web-scale workloads with known access patterns and a flexible schema.</p>
   </details>
 
   <details>
     <summary>Question 10: Choose cost-effective database services for three workloads: a spiky key-value workload, a steady relational workload that will run for three years, and an idle development database.</summary>
-    <p><em>Maps to:</em> Objective 8 (Evaluation).</p>
+    <p><em>Maps to:</em> Objective 7 (Evaluation).</p>
     <p>For the spiky key-value workload, use DynamoDB in on-demand capacity mode, because there is no idle capacity and you pay per request. For the steady relational workload, use RDS or Aurora with Reserved Instances, because a reservation lowers the price of an instance that runs all the time. For the idle development database, use Aurora Serverless v2 with a minimum of 0 ACUs, so that the instance pauses and does not bill for compute while it is idle. A cache such as DAX or ElastiCache can lower the capacity that the database needs.</p>
   </details>
 
   <details>
     <summary>Question 11: A flash sale causes throttling on one product key while the table has spare capacity, two shoppers sometimes buy the same last unit, and a Lambda function in a private subnet calls DynamoDB through a costly NAT gateway. Explain the cause and the fix of each problem.</summary>
-    <p><em>Maps to:</em> Objectives 2 and 6 (Analysis).</p>
+    <p><em>Maps to:</em> Objectives 3 and 6 (Analysis).</p>
     <p>The throttling is a hot partition: one partition key receives more than the partition limit of 3,000 read units or 1,000 write units per second, so extra table capacity does not help. Spread the load with a high-cardinality key or write sharding, and cache hot reads with DAX. The double sale is a lost update: use a conditional write with a version attribute, or a condition that stock is greater than zero, so only one write succeeds. The NAT cost is avoidable: add a gateway VPC endpoint for DynamoDB, which keeps the traffic private with no hourly charge.</p>
   </details>
 
@@ -1488,3 +1581,5 @@ aws dynamodb scan \
 <noscript><style>.pager{display:none}.tab{display:block !important;margin-bottom:40px}</style></noscript>
 </body>
 </html>
+
+</body></html>

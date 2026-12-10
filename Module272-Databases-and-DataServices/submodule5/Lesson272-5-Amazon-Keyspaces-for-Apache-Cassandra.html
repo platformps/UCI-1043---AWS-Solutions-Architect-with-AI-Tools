@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,7 +73,7 @@ p{margin:0 0 12px}
 ul,ol{margin:0 0 14px;padding-left:1.4rem}
 li{margin-bottom:6px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:1em}
 .tw{overflow-x:auto;margin:12px 0 18px;max-width:100%}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -140,7 +141,7 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .lab-box ul li{margin-bottom:10px}
 .lab-box ul li::before{content:"\2192\00a0 ";color:#8a1a1a;font-weight:700}
 .lab-box a.lab-link{color:#00a5a8;font-weight:700;text-decoration:underline}
-code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:1rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 </head>
 <body>
 <div class="wrap">
@@ -157,7 +158,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="true" aria-controls="tab0" id="b0">Overview and Objectives</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab1" id="b1">1. What Amazon Keyspaces Is</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab2" id="b2">2. Data Model and Consistency</button></li>
-      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab3" id="b3">3. Capacity, Availability, and TTL</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab3" id="b3">3. Capacity, Availability, and Expiry</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab4" id="b4">4. Backup and Security</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab5" id="b5">5. Keyspaces Pricing</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab6" id="b6">6. Comparison &amp; Scenarios</button></li>
@@ -183,7 +184,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p>AWS offers a purpose-built database service for each kind of data. This lesson covers Amazon Keyspaces (for Apache Cassandra), the serverless wide-column database.</p>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 920 340" role="img" aria-label="Map of AWS database services in six groups: relational, key-value and document, wide-column, in-memory, graph, and analytics and search. Amazon Keyspaces is highlighted in orange."><rect class="sv-box" x="10" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="10" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="155.0" y="35" text-anchor="middle">Relational</text><rect class="sv-boxg" x="30.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="89.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="89.0" y="114.0" text-anchor="middle">RDS</text><rect class="sv-boxg" x="162.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="221.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="221.0" y="114.0" text-anchor="middle">Aurora</text><rect class="sv-box" x="315" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="315" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="460.0" y="35" text-anchor="middle">Key-value and document</text><rect class="sv-boxg" x="335.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="394.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="394.0" y="114.0" text-anchor="middle">DynamoDB</text><rect class="sv-boxg" x="467.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="526.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="526.0" y="114.0" text-anchor="middle">DocumentDB</text><rect class="sv-box" x="620" y="10" width="290" height="150" rx="4"/><rect class="sv-boxw" x="620" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="765.0" y="35" text-anchor="middle">Wide-column</text><rect class="sv-boxw" x="706.0" y="68" width="118" height="76" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="765.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="765.0" y="114.0" text-anchor="middle">Keyspaces</text><rect class="sv-box" x="10" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="10" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="155.0" y="205" text-anchor="middle">In-memory</text><rect class="sv-boxg" x="96.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="155.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="155.0" y="284.0" text-anchor="middle">ElastiCache</text><rect class="sv-box" x="315" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="315" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="460.0" y="205" text-anchor="middle">Graph</text><rect class="sv-boxg" x="401.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="460.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="460.0" y="284.0" text-anchor="middle">Neptune</text><rect class="sv-box" x="620" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="620" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="765.0" y="205" text-anchor="middle">Analytics and search</text><rect class="sv-boxg" x="640.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="699.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="699.0" y="284.0" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="772.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="831.0" y="260.0" text-anchor="middle">Amazon</text><text class="sv-t" x="831.0" y="276.0" text-anchor="middle">OpenSearch</text><text class="sv-t" x="831.0" y="292.0" text-anchor="middle">Service</text><rect x="616" y="6" width="298" height="158" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
+    <svg viewBox="0 0 920 340" style="min-width:1133px" role="img" aria-label="Map of AWS database services in six groups: relational, key-value and document, wide-column, in-memory, graph, and analytics and search. Amazon Keyspaces is highlighted in orange."><rect class="sv-box" x="10" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="10" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="155.0" y="35" text-anchor="middle">Relational</text><rect class="sv-boxg" x="30.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="89.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="89.0" y="114.0" text-anchor="middle">RDS</text><rect class="sv-boxg" x="162.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="221.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="221.0" y="114.0" text-anchor="middle">Aurora</text><rect class="sv-box" x="315" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="315" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="460.0" y="35" text-anchor="middle">Key-value and document</text><rect class="sv-boxg" x="335.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="394.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="394.0" y="114.0" text-anchor="middle">DynamoDB</text><rect class="sv-boxg" x="467.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="526.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="526.0" y="114.0" text-anchor="middle">DocumentDB</text><rect class="sv-box" x="620" y="10" width="290" height="150" rx="4"/><rect class="sv-boxw" x="620" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="765.0" y="35" text-anchor="middle">Wide-column</text><rect class="sv-boxw" x="706.0" y="68" width="118" height="76" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="765.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="765.0" y="114.0" text-anchor="middle">Keyspaces</text><rect class="sv-box" x="10" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="10" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="155.0" y="205" text-anchor="middle">In-memory</text><rect class="sv-boxg" x="96.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="155.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="155.0" y="284.0" text-anchor="middle">ElastiCache</text><rect class="sv-box" x="315" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="315" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="460.0" y="205" text-anchor="middle">Graph</text><rect class="sv-boxg" x="401.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="460.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="460.0" y="284.0" text-anchor="middle">Neptune</text><rect class="sv-box" x="620" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="620" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="765.0" y="205" text-anchor="middle">Analytics and search</text><rect class="sv-boxg" x="640.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="699.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="699.0" y="284.0" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="772.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="831.0" y="260.0" text-anchor="middle">Amazon</text><text class="sv-t" x="831.0" y="276.0" text-anchor="middle">OpenSearch</text><text class="sv-t" x="831.0" y="292.0" text-anchor="middle">Service</text><rect x="616" y="6" width="298" height="158" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
     </div>
     <figcaption>Image 0a — AWS database services by type. Amazon Keyspaces, the topic of this lesson, is highlighted (Original diagram for this course.)</figcaption>
   </figure>
@@ -209,7 +210,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <ol class="toc" style="padding-left:1.4rem">
     <li><button type="button" class="linkbtn" data-go="1" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">What Amazon Keyspaces Is</button>.</li>
     <li><button type="button" class="linkbtn" data-go="2" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Data Model and Consistency</button>.</li>
-    <li><button type="button" class="linkbtn" data-go="3" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Capacity, Availability, and TTL</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="3" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Capacity, Availability, and Expiry</button>.</li>
     <li><button type="button" class="linkbtn" data-go="4" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Backup and Security</button>.</li>
     <li><button type="button" class="linkbtn" data-go="5" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Keyspaces Pricing</button>.</li>
     <li><button type="button" class="linkbtn" data-go="6" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Comparison &amp; Scenarios</button>.</li>
@@ -237,18 +238,47 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <div class="tw"><table>
     <thead><tr><th>Acronym</th><th>Meaning</th></tr></thead>
     <tbody>
+      <tr><td>AES</td><td>Advanced Encryption Standard</td></tr>
+      <tr><td>API</td><td>Application programming interface</td></tr>
       <tr><td>AWS</td><td>Amazon Web Services</td></tr>
-      <tr><td>CDC</td><td>Change data capture</td></tr><tr><td>CQL</td><td>Cassandra Query Language</td></tr>
-      <tr><td>DDL</td><td>Data definition language</td></tr><tr><td>DML</td><td>Data manipulation language</td></tr><tr><td>EC2</td><td>Amazon Elastic Compute Cloud</td></tr><tr><td>ECS</td><td>Amazon Elastic Container Service</td></tr><tr><td>ETL</td><td>Extract, transform, and load</td></tr><tr><td>IAM</td><td>AWS Identity and Access Management</td></tr>
+      <tr><td>CDC</td><td>Change data capture</td></tr>
+      <tr><td>CLI</td><td>Command Line Interface</td></tr>
+      <tr><td>CQL</td><td>Cassandra Query Language</td></tr>
+      <tr><td>DDL</td><td>Data definition language</td></tr>
+      <tr><td>DML</td><td>Data manipulation language</td></tr>
+      <tr><td>EC2</td><td>Amazon Elastic Compute Cloud</td></tr>
+      <tr><td>ECS</td><td>Amazon Elastic Container Service</td></tr>
+      <tr><td>ETL</td><td>Extract, transform, and load</td></tr>
+      <tr><td>GB</td><td>Gigabyte</td></tr>
+      <tr><td>HDFS</td><td>Hadoop Distributed File System</td></tr>
+      <tr><td>HTTPS</td><td>Hypertext Transfer Protocol Secure</td></tr>
+      <tr><td>IAM</td><td>AWS Identity and Access Management</td></tr>
+      <tr><td>IOPS</td><td>Input/output operations per second</td></tr>
       <tr><td>IoT</td><td>Internet of Things</td></tr>
-      <tr><td>KMS</td><td>AWS Key Management Service</td></tr><tr><td>MSK</td><td>Amazon Managed Streaming for Apache Kafka</td></tr><tr><td>PITR</td><td>Point-in-time recovery</td></tr>
+      <tr><td>JSON</td><td>JavaScript Object Notation</td></tr>
+      <tr><td>KB</td><td>Kilobyte</td></tr>
+      <tr><td>KMS</td><td>AWS Key Management Service</td></tr>
+      <tr><td>MB</td><td>Megabyte</td></tr>
+      <tr><td>MSK</td><td>Amazon Managed Streaming for Apache Kafka</td></tr>
+      <tr><td>PITR</td><td>Point-in-time recovery</td></tr>
       <tr><td>RCU</td><td>Read capacity unit</td></tr>
+      <tr><td>RDS</td><td>Amazon Relational Database Service</td></tr>
       <tr><td>RRU</td><td>Read request unit</td></tr>
+      <tr><td>S3</td><td>Amazon Simple Storage Service</td></tr>
       <tr><td>SAA-C03</td><td>The exam code for the AWS Certified Solutions Architect – Associate exam</td></tr>
-      <tr><td>SigV4</td><td>Signature Version 4</td></tr><tr><td>SSD</td><td>Solid state drive</td></tr><tr><td>STS</td><td>AWS Security Token Service</td></tr><tr><td>TCO</td><td>Total cost of ownership</td></tr><tr><td>TLS</td><td>Transport Layer Security</td></tr>
+      <tr><td>SDK</td><td>Software development kit</td></tr>
+      <tr><td>SigV4</td><td>Signature Version 4</td></tr>
+      <tr><td>SQL</td><td>Structured Query Language</td></tr>
+      <tr><td>SSD</td><td>Solid state drive</td></tr>
+      <tr><td>STS</td><td>AWS Security Token Service</td></tr>
+      <tr><td>TCO</td><td>Total cost of ownership</td></tr>
+      <tr><td>TCP</td><td>Transmission Control Protocol</td></tr>
+      <tr><td>TLS</td><td>Transport Layer Security</td></tr>
       <tr><td>TTL</td><td>Time to Live</td></tr>
-      <tr><td>VPC</td><td>Amazon Virtual Private Cloud</td></tr><tr><td>WCU</td><td>Write capacity unit</td></tr>
-      <tr><td>WRU</td><td>Write request unit</td></tr><tr><td>ZDM</td><td>Zero-downtime migration</td></tr>
+      <tr><td>VPC</td><td>Amazon Virtual Private Cloud</td></tr>
+      <tr><td>WCU</td><td>Write capacity unit</td></tr>
+      <tr><td>WRU</td><td>Write request unit</td></tr>
+      <tr><td>ZDM</td><td>Zero-downtime migration</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -263,6 +293,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>1.1 What Apache Cassandra Is</h2>
+  <p>These points describe Apache Cassandra:</p>
   <ul>
     <li><strong>Apache Cassandra</strong> is an open-source, distributed <strong>wide-column NoSQL</strong> database. It stores rows in tables, but each row is found by a partition key, and different rows can have different columns.</li>
     <li>It is built for very high write throughput, linear scaling, and no single point of failure.</li>
@@ -271,6 +302,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>1.2 What Amazon Keyspaces Is</h2>
+  <p>These points describe Amazon Keyspaces:</p>
   <ul>
     <li><strong>Amazon Keyspaces (for Apache Cassandra)</strong> is a scalable, highly available, <strong>managed, Cassandra-compatible</strong> database service.</li>
     <li>It is <strong>serverless</strong>: you do not provision, patch, or manage servers, and you do not install or maintain software.</li>
@@ -283,6 +315,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>1.3 When to Use It</h2>
+  <p>Use Keyspaces in these cases:</p>
   <ul>
     <li>An application that already uses Cassandra and CQL, and that should move to a managed service with few code changes.</li>
     <li>Large volumes of writes and reads by a known key: device and sensor data, telemetry, time-series data, messaging, and user activity.</li>
@@ -303,6 +336,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </table></div>
 
   <h2>1.5 How Keyspaces Appears to the Client</h2>
+  <p>Keyspaces appears to the client as follows:</p>
   <ul>
     <li>You connect through a <strong>public AWS service endpoint</strong> or through a private <strong>interface VPC endpoint</strong>, which uses AWS PrivateLink in your VPC.</li>
     <li>Through a public endpoint, Keyspaces appears to the client as a <strong>nine-node</strong> Apache Cassandra 3.11.2 cluster. Through an interface VPC endpoint, it appears as a <strong>three-node</strong> cluster.</li>
@@ -319,12 +353,14 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Hybrid (near real time)</td><td>Copy the data continuously with a short lag, then switch.</td><td>CQLReplicator, an open source utility from AWS that uses AWS Glue, or a CDC pipeline.</td><td>A short switch-over.</td></tr>
     </tbody>
   </table></div>
+  <p>Before you migrate, follow these points:</p>
   <ul>
     <li>Before you migrate, estimate the cost with the pricing calculator for Amazon Keyspaces (5.2), and check the functional differences (1.7).</li>
     <li>Keep the same data model: Keyspaces uses the same CQL tables, partition keys, and clustering columns.</li>
   </ul>
 
   <h2>1.7 Functional Differences and Limits</h2>
+  <p>These functional differences and limits apply:</p>
   <ul>
     <li>Keyspaces uses <strong>IAM</strong> for authentication and authorization, so it does not support the security configuration commands of Apache Cassandra, such as creating roles in CQL.</li>
     <li><strong>Lightweight transactions</strong> (compare-and-set on INSERT, UPDATE, and DELETE) are fully supported, with no performance penalty.</li>
@@ -336,24 +372,24 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.8 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company runs an Apache Cassandra cluster on EC2 for vehicle telemetry. It wants to stop managing the servers, and it wants to keep its CQL queries and Cassandra drivers. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Amazon Keyspaces (for Apache Cassandra).</li>
-      <li><strong>B.</strong> Amazon DocumentDB.</li>
-      <li><strong>C.</strong> Amazon RDS for MySQL.</li>
-      <li><strong>D.</strong> Amazon Neptune.</li>
+      <li><strong>A.</strong> Amazon DocumentDB, with MongoDB drivers and a document model.</li>
+      <li><strong>B.</strong> Amazon RDS for MySQL, with a relational schema for the data.</li>
+      <li><strong>C.</strong> Amazon Keyspaces (for Apache Cassandra), a managed database.</li>
+      <li><strong>D.</strong> Amazon Neptune, a graph database for connected readings.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> Keyspaces is a serverless, managed, Cassandra-compatible service that uses CQL and the Cassandra drivers.</p>
+      <p><strong>Correct answer: C.</strong> Keyspaces is a serverless, managed, Cassandra-compatible service that uses CQL and the Cassandra drivers.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>It keeps the Cassandra interface and removes the server management.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>DocumentDB is MongoDB-compatible.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>RDS for MySQL is relational and needs a new data model.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>DocumentDB is MongoDB-compatible.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>RDS for MySQL is relational and needs a new data model.</td></tr>
+      <tr><td>C</td><td>Correct</td><td>It keeps the Cassandra interface and removes the server management.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>Neptune is a graph database.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -407,6 +443,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>2.1 Keyspaces, Tables, and Keys</h2>
+  <p>Keyspaces, tables, and keys work as follows:</p>
   <ul>
     <li>A <strong>keyspace</strong> is a namespace that groups tables. A <strong>table</strong> holds the rows.</li>
     <li>The <strong>partition key</strong> decides where a row is stored, so queries by the partition key are fast.</li>
@@ -416,12 +453,12 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 900 330" role="img" aria-label="A keyspace named truck_fleet holds a table named truck_readings. The table has the partition key truck_id, the clustering column reading_time, and the regular columns speed and engine_temp. Three sample rows are shown: two for truck T-17 and one for truck T-42."><rect class="sv-boxw" x="300" y="8" width="300" height="40" rx="8"/><text class="sv-tb" x="450" y="33.0" text-anchor="middle">Keyspace: truck_fleet</text><line class="sv-line" x1="450" y1="48" x2="450" y2="66"/><rect class="sv-boxb" x="300" y="66" width="300" height="40" rx="8"/><text class="sv-tb" x="450" y="91.0" text-anchor="middle">Table: truck_readings</text><line class="sv-line" x1="450" y1="106" x2="450" y2="124"/><rect class="sv-boxb" x="20" y="124" width="200" height="50" rx="4"/><text class="sv-tb" x="120" y="146" text-anchor="middle">truck_id</text><text class="sv-tm" x="120" y="164" text-anchor="middle">partition key</text><rect class="sv-boxb" x="230" y="124" width="220" height="50" rx="4"/><text class="sv-tb" x="340" y="146" text-anchor="middle">reading_time</text><text class="sv-tm" x="340" y="164" text-anchor="middle">clustering column</text><rect class="sv-boxb" x="460" y="124" width="200" height="50" rx="4"/><text class="sv-tb" x="560" y="146" text-anchor="middle">speed</text><text class="sv-tm" x="560" y="164" text-anchor="middle">regular column</text><rect class="sv-boxb" x="670" y="124" width="210" height="50" rx="4"/><text class="sv-tb" x="775" y="146" text-anchor="middle">engine_temp</text><text class="sv-tm" x="775" y="164" text-anchor="middle">regular column</text><rect class="sv-boxg" x="20" y="184" width="200" height="34" rx="4"/><text class="sv-t" x="120" y="206" text-anchor="middle">T-17</text><rect class="sv-boxg" x="230" y="184" width="220" height="34" rx="4"/><text class="sv-t" x="340" y="206" text-anchor="middle">2026-10-21 09:00:00</text><rect class="sv-boxg" x="460" y="184" width="200" height="34" rx="4"/><text class="sv-t" x="560" y="206" text-anchor="middle">62</text><rect class="sv-boxg" x="670" y="184" width="210" height="34" rx="4"/><text class="sv-t" x="775" y="206" text-anchor="middle">88</text><rect class="sv-boxg" x="20" y="224" width="200" height="34" rx="4"/><text class="sv-t" x="120" y="246" text-anchor="middle">T-17</text><rect class="sv-boxg" x="230" y="224" width="220" height="34" rx="4"/><text class="sv-t" x="340" y="246" text-anchor="middle">2026-10-21 09:00:10</text><rect class="sv-boxg" x="460" y="224" width="200" height="34" rx="4"/><text class="sv-t" x="560" y="246" text-anchor="middle">64</text><rect class="sv-boxg" x="670" y="224" width="210" height="34" rx="4"/><text class="sv-t" x="775" y="246" text-anchor="middle">89</text><rect class="sv-boxg" x="20" y="264" width="200" height="34" rx="4"/><text class="sv-t" x="120" y="286" text-anchor="middle">T-42</text><rect class="sv-boxg" x="230" y="264" width="220" height="34" rx="4"/><text class="sv-t" x="340" y="286" text-anchor="middle">2026-10-21 09:00:00</text><rect class="sv-boxg" x="460" y="264" width="200" height="34" rx="4"/><text class="sv-t" x="560" y="286" text-anchor="middle">48</text><rect class="sv-boxg" x="670" y="264" width="210" height="34" rx="4"/><text class="sv-t" x="775" y="286" text-anchor="middle">91</text><text class="sv-tm" x="450" y="322" text-anchor="middle">Rows with the same partition key are stored together and sorted by the clustering column.</text></svg>
+    <svg viewBox="0 0 900 330" style="min-width:1108px" role="img" aria-label="A keyspace named truck_fleet holds a table named truck_readings. The table has the partition key truck_id, the clustering column reading_time, and the regular columns speed and engine_temp. Three sample rows are shown: two for truck T-17 and one for truck T-42."><rect class="sv-boxw" x="300" y="8" width="300" height="40" rx="8"/><text class="sv-tb" x="450" y="33.0" text-anchor="middle">Keyspace: truck_fleet</text><line class="sv-line" x1="450" y1="48" x2="450" y2="66"/><rect class="sv-boxb" x="300" y="66" width="300" height="40" rx="8"/><text class="sv-tb" x="450" y="91.0" text-anchor="middle">Table: truck_readings</text><line class="sv-line" x1="450" y1="106" x2="450" y2="124"/><rect class="sv-boxb" x="20" y="124" width="200" height="50" rx="4"/><text class="sv-tb" x="120" y="146" text-anchor="middle">truck_id</text><text class="sv-tm" x="120" y="164" text-anchor="middle">partition key</text><rect class="sv-boxb" x="230" y="124" width="220" height="50" rx="4"/><text class="sv-tb" x="340" y="146" text-anchor="middle">reading_time</text><text class="sv-tm" x="340" y="164" text-anchor="middle">clustering column</text><rect class="sv-boxb" x="460" y="124" width="200" height="50" rx="4"/><text class="sv-tb" x="560" y="146" text-anchor="middle">speed</text><text class="sv-tm" x="560" y="164" text-anchor="middle">regular column</text><rect class="sv-boxb" x="670" y="124" width="210" height="50" rx="4"/><text class="sv-tb" x="775" y="146" text-anchor="middle">engine_temp</text><text class="sv-tm" x="775" y="164" text-anchor="middle">regular column</text><rect class="sv-boxg" x="20" y="184" width="200" height="34" rx="4"/><text class="sv-t" x="120" y="206" text-anchor="middle">T-17</text><rect class="sv-boxg" x="230" y="184" width="220" height="34" rx="4"/><text class="sv-t" x="340" y="206" text-anchor="middle">2026-10-21 09:00:00</text><rect class="sv-boxg" x="460" y="184" width="200" height="34" rx="4"/><text class="sv-t" x="560" y="206" text-anchor="middle">62</text><rect class="sv-boxg" x="670" y="184" width="210" height="34" rx="4"/><text class="sv-t" x="775" y="206" text-anchor="middle">88</text><rect class="sv-boxg" x="20" y="224" width="200" height="34" rx="4"/><text class="sv-t" x="120" y="246" text-anchor="middle">T-17</text><rect class="sv-boxg" x="230" y="224" width="220" height="34" rx="4"/><text class="sv-t" x="340" y="246" text-anchor="middle">2026-10-21 09:00:10</text><rect class="sv-boxg" x="460" y="224" width="200" height="34" rx="4"/><text class="sv-t" x="560" y="246" text-anchor="middle">64</text><rect class="sv-boxg" x="670" y="224" width="210" height="34" rx="4"/><text class="sv-t" x="775" y="246" text-anchor="middle">89</text><rect class="sv-boxg" x="20" y="264" width="200" height="34" rx="4"/><text class="sv-t" x="120" y="286" text-anchor="middle">T-42</text><rect class="sv-boxg" x="230" y="264" width="220" height="34" rx="4"/><text class="sv-t" x="340" y="286" text-anchor="middle">2026-10-21 09:00:00</text><rect class="sv-boxg" x="460" y="264" width="200" height="34" rx="4"/><text class="sv-t" x="560" y="286" text-anchor="middle">48</text><rect class="sv-boxg" x="670" y="264" width="210" height="34" rx="4"/><text class="sv-t" x="775" y="286" text-anchor="middle">91</text><text class="sv-tm" x="450" y="322" text-anchor="middle">Rows with the same partition key are stored together and sorted by the clustering column.</text></svg>
     </div>
     <figcaption>Image 2a — A keyspace holds tables, and each table has a partition key, clustering columns, and regular columns (Original diagram for this course.)</figcaption>
   </figure>
 
-  <h2>2.2 CQL Example</h2>
+  <h2>2.2 Cassandra Query Language Example</h2>
   <pre style="overflow-x:auto;max-width:100%;background:var(--surface);padding:10px 12px;border-radius:8px"><code>CREATE TABLE truck_fleet.truck_readings (
   truck_id text,
   reading_time timestamp,
@@ -429,12 +466,14 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   engine_temp int,
   PRIMARY KEY (truck_id, reading_time)
 );</code></pre>
+  <p>Notice these points in the example:</p>
   <ul>
     <li>In <code>PRIMARY KEY (truck_id, reading_time)</code>, the first column is the partition key and the next column is the clustering column.</li>
     <li>A keyspace in one Region uses the <code>SingleRegionStrategy</code> replication setting.</li>
   </ul>
 
   <h2>2.3 Consistency</h2>
+  <p>Consistency works as follows:</p>
   <ul>
     <li>All writes use <strong>LOCAL_QUORUM</strong> consistency, for durability.</li>
     <li>Reads can use <strong>LOCAL_QUORUM</strong>, which is strongly consistent inside the Region, or <strong>LOCAL_ONE</strong> or <strong>ONE</strong>, which is eventually consistent and costs less.</li>
@@ -442,6 +481,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>2.4 Partition Key Design and Throttling</h2>
+  <p>Partition key design works as follows:</p>
   <ul>
     <li>Keyspaces spreads the data across storage partitions by the <strong>partition key</strong>, as Cassandra does. A single partition key value can handle only a limited amount of traffic.</li>
     <li>Choose a partition key with <strong>many distinct values</strong> that the requests use evenly, such as deviceId or userId, so the load spreads across partitions.</li>
@@ -461,13 +501,12 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>2.5 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A table must serve the query "all readings of one truck in a time range" with the lowest latency. Which key design meets the requirement?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Use truck_id as the partition key and reading_time as a clustering column.</li>
+      <li><strong>A.</strong> Use truck_id as the partition key, with reading_time as clustering.</li>
       <li><strong>B.</strong> Use reading_time as the partition key and no clustering column.</li>
-      <li><strong>C.</strong> Use speed as the partition key.</li>
-      <li><strong>D.</strong> Use a random value as the partition key.</li>
+      <li><strong>C.</strong> Use speed as the partition key, and truck_id as a clustering column.</li>
+      <li><strong>D.</strong> Use a random value as the partition key, to spread the load evenly.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -479,6 +518,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>B</td><td>Incorrect</td><td>A time as the partition key spreads one truck over many partitions and can create a hot partition for the current time.</td></tr>
       <tr><td>C</td><td>Incorrect</td><td>Speed does not identify a truck.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>A random key makes it impossible to find one truck without a scan.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -515,7 +555,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
 <!-- ============ TAB 3 ============ -->
 <section class="tab" id="tab3" role="tabpanel" aria-labelledby="b3">
-  <h1 class="tabh">3. Capacity, Availability, and TTL</h1>
+  <h1 class="tabh">3. Capacity, Availability, and Expiry</h1>
 
   <div class="problem">
     <h2>Problem Statement</h2>
@@ -531,11 +571,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Unit</td><td>Read request unit (RRU) and write request unit (WRU).</td><td>Read capacity unit (RCU) and write capacity unit (WCU).</td></tr>
     </tbody>
   </table></div>
+  <p>Capacity units work as follows:</p>
   <ul>
     <li>One RRU or RCU reads up to 4 KB of data at LOCAL_QUORUM consistency, or two reads at LOCAL_ONE consistency. One WRU or WCU writes up to 1 KB of data per row.</li>
   </ul>
 
   <h2>3.2 Availability and Durability</h2>
+  <p>Availability and durability work as follows:</p>
   <ul>
     <li>Keyspaces stores the data durably across multiple Availability Zones, with a <strong>replication factor of three</strong>.</li>
     <li><strong>Multi-Region replication</strong> gives fully managed, <strong>active-active</strong> replication across the Regions that you choose. It supports local reads and writes in every Region, and availability up to <strong>99.999 percent</strong>.</li>
@@ -545,7 +587,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>A multi-Region table needs its write capacity set to <strong>on-demand</strong> mode, or to <strong>provisioned</strong> mode with auto scaling.</li>
   </ul>
 
-  <h2>3.3 Time to Live (TTL)</h2>
+  <h2>3.3 Time to Live</h2>
+  <p>Time to Live works as follows:</p>
   <ul>
     <li><strong>TTL</strong> sets an expiry time on rows and on attributes, and Keyspaces deletes the data automatically after it expires.</li>
     <li>It is fully managed. It does not use your read and write capacity.</li>
@@ -553,6 +596,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>3.4 Capacity Examples</h2>
+  <p>These examples show the capacity calculation:</p>
   <ul>
     <li>Reading an 8 KB row takes <strong>2 RRUs</strong> at LOCAL_QUORUM consistency, and <strong>1 RRU</strong> at LOCAL_ONE consistency.</li>
     <li>Writing a 2 KB row takes <strong>2 WRUs</strong>, because one WRU covers up to 1 KB.</li>
@@ -560,6 +604,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>3.5 Change Data Capture and Client-Side Timestamps</h2>
+  <p>Change data capture and client-side timestamps work as follows:</p>
   <ul>
     <li><strong>Change data capture (CDC) streams</strong> record the row-level change events of a table in near real time.</li>
     <li><strong>Client-side timestamps</strong> are Cassandra-compatible timestamps that Keyspaces keeps for each cell. Use them to resolve conflicts and to let the client application decide the order of writes.</li>
@@ -567,24 +612,24 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>3.6 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company stores IoT readings in Amazon Keyspaces. Traffic is unpredictable, and the company does not want to plan capacity. It also wants the readings to delete themselves after 30 days. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Use on-demand capacity mode and a TTL on the rows.</li>
-      <li><strong>B.</strong> Use provisioned mode with a fixed capacity and delete the rows with a monthly script.</li>
-      <li><strong>C.</strong> Use a very large provisioned capacity all year.</li>
-      <li><strong>D.</strong> Store the readings in Amazon S3 only.</li>
+      <li><strong>A.</strong> Use provisioned mode with a fixed capacity, and a monthly delete script.</li>
+      <li><strong>B.</strong> Use a very large provisioned capacity all year, with no TTL.</li>
+      <li><strong>C.</strong> Store the readings in Amazon S3 as objects, with a lifecycle rule.</li>
+      <li><strong>D.</strong> Use on-demand capacity mode, and set a TTL of 30 days on the rows.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> On-demand mode needs no capacity planning, and TTL deletes expired rows automatically without using capacity.</p>
+      <p><strong>Correct answer: D.</strong> On-demand mode needs no capacity planning, and TTL deletes expired rows automatically without using capacity.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>It removes the capacity planning and the cleanup work.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>Fixed capacity can throttle on a spike, and a script is extra work.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>Over-provisioning wastes money.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>The application needs a Cassandra-compatible database.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>Fixed capacity can throttle on a spike, and a script is extra work.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>Over-provisioning wastes money.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>The application needs a Cassandra-compatible database, not objects in S3.</td></tr>
+      <tr><td>D</td><td>Correct</td><td>It removes the capacity planning and the cleanup work.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -628,6 +673,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>4.1 Backup and Recovery</h2>
+  <p>Backup and recovery work as follows:</p>
   <ul>
     <li><strong>Point-in-time recovery (PITR)</strong> gives continuous backups of the table. You can restore the table to <strong>any second in the preceding 35 days</strong>.</li>
     <li>PITR protects against accidental writes and deletes.</li>
@@ -639,6 +685,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>4.2 Security</h2>
+  <p>Security works as follows:</p>
   <ul>
     <li>Keyspaces <strong>encrypts all customer data at rest</strong> by default.</li>
     <li>Connections use <strong>TLS</strong>.</li>
@@ -647,6 +694,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>4.3 Authentication and Connections</h2>
+  <p>Connections are encrypted as follows:</p>
   <ul>
     <li>Keyspaces encrypts client connections in transit. The port and the protocol depend on how you access it:</li>
   </ul>
@@ -659,6 +707,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>AWS SDK</td><td>443</td><td>HTTPS</td></tr>
     </tbody>
   </table></div>
+  <p>These ports are used:</p>
   <ul>
     <li>Port <strong>9142</strong> applies to <strong>CQL connections</strong> through cqlsh and Cassandra drivers. For these TLS connections, Keyspaces uses certificates issued under Amazon Trust Services (Amazon Root CAs 1 to 4).</li>
     <li>Requests through the <strong>AWS CLI</strong> and the <strong>AWS SDKs</strong>, for example to create a table or to change its settings, use <strong>HTTPS</strong> on port <strong>443</strong>.</li>
@@ -683,6 +732,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </ul>
     </li>
   </ol>
+  <p>Access control works as follows:</p>
   <ul>
     <li>In both cases, <strong>IAM policies</strong> decide what each identity can do on which keyspaces and tables.</li>
     <li>IAM users have long-term credentials, which are a security risk. If you use service-specific credentials, give the IAM user only the permissions it needs, and remove the user when it is no longer needed.</li>
@@ -699,6 +749,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </table></div>
 
   <h2>4.4 Encryption</h2>
+  <p>Encryption at rest works as follows:</p>
   <ul>
     <li>All Amazon Keyspaces tables are <strong>encrypted at rest</strong>, with AES-256. Encryption <strong>cannot be disabled</strong>, and the whole table is encrypted: you cannot choose columns or rows.</li>
     <li>Server-side encryption is transparent, so applications do not need any changes.</li>
@@ -713,6 +764,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Charge</td><td>No separate KMS charge.</td><td>AWS KMS charges apply, and AWS KMS quotas apply.</td></tr>
     </tbody>
   </table></div>
+  <p>Customer managed keys work as follows:</p>
   <ul>
     <li>You can select a <strong>different customer managed key for each table</strong>. The key of a table also encrypts its metadata and its restorable backups.</li>
     <li>You can change the key of a table at any time, in the console or with the CQL <strong>ALTER TABLE</strong> statement. AWS designs the key change to cause no application downtime or service degradation.</li>
@@ -722,6 +774,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>4.5 Monitoring and Auditing</h2>
+  <p>Monitoring and auditing work as follows:</p>
   <ul>
     <li><strong>Amazon CloudWatch</strong> collects Keyspaces metrics, such as consumed read and write capacity, throttled requests, and latency. Create alarms, for example on throttling.</li>
     <li><strong>AWS CloudTrail</strong> records the API calls and the schema changes (DDL) on Keyspaces, such as creating or deleting a table. You can also log data operations (DML) as CloudTrail data events for chosen tables, to audit who read or changed data.</li>
@@ -730,24 +783,24 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>4.6 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A deployment wrote incorrect values into an Amazon Keyspaces table for one hour. Point-in-time recovery was on. The company wants the table as it was before the deployment. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Restore the table to a point in time before the deployment.</li>
-      <li><strong>B.</strong> Delete the keyspace and recreate it.</li>
-      <li><strong>C.</strong> Switch the table to provisioned mode.</li>
-      <li><strong>D.</strong> Turn on TTL for one hour.</li>
+      <li><strong>A.</strong> Delete the keyspace and recreate it from the application code.</li>
+      <li><strong>B.</strong> Restore the table to a point in time before the deployment.</li>
+      <li><strong>C.</strong> Switch the table to provisioned mode to recover the data.</li>
+      <li><strong>D.</strong> Turn on TTL for one hour to remove the incorrect values.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> PITR restores the table to any second in the last 35 days, so the team can recover the state before the deployment.</p>
+      <p><strong>Correct answer: B.</strong> PITR restores the table to any second in the last 35 days, so the team can recover the state before the deployment.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>PITR returns the table to the chosen second.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>Recreating the keyspace loses the data.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>Recreating the keyspace loses the data.</td></tr>
+      <tr><td>B</td><td>Correct</td><td>PITR returns the table to the chosen second.</td></tr>
       <tr><td>C</td><td>Incorrect</td><td>The capacity mode does not recover data.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>TTL deletes data and does not recover it.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -755,7 +808,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
     <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 920 534" role="img" aria-label="Layers of protection for Amazon Keyspaces, from Client application to Keyspaces table: Connection: TLS: port 9142 for cqlsh and Cassandra drivers, port 443 (HTTPS) for the AWS CLI and SDKs; Authentication: IAM: service-specific credentials, or IAM credentials with the SigV4 plugin; Access: IAM manages access to the tables and the data; Encryption at rest: All tables are encrypted with AES-256, and this cannot be turned off; Monitoring and auditing: CloudWatch for performance and capacity, CloudTrail for who did what and when."><defs><marker id="ar2725" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="310" y="10" width="300" height="40" rx="6"/><text class="sv-tb" x="460" y="35" text-anchor="middle">Client application</text><line class="sv-line" x1="460" y1="50" x2="460" y2="70" marker-end="url(#ar2725)"/><rect class="sv-box" x="60" y="74" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="98">Connection</text><text class="sv-t" x="76" y="118">TLS: port 9142 for cqlsh and Cassandra drivers, port 443 (HTTPS) for the AWS CLI and SDKs</text><line class="sv-line" x1="460" y1="132" x2="460" y2="152" marker-end="url(#ar2725)"/><rect class="sv-box" x="60" y="156" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="180">Authentication</text><text class="sv-t" x="76" y="200">IAM: service-specific credentials, or IAM credentials with the SigV4 plugin</text><line class="sv-line" x1="460" y1="214" x2="460" y2="234" marker-end="url(#ar2725)"/><rect class="sv-box" x="60" y="238" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="262">Access</text><text class="sv-t" x="76" y="282">IAM manages access to the tables and the data</text><line class="sv-line" x1="460" y1="296" x2="460" y2="316" marker-end="url(#ar2725)"/><rect class="sv-box" x="60" y="320" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="344">Encryption at rest</text><text class="sv-t" x="76" y="364">All tables are encrypted with AES-256, and this cannot be turned off</text><line class="sv-line" x1="460" y1="378" x2="460" y2="398" marker-end="url(#ar2725)"/><rect class="sv-box" x="60" y="402" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="426">Monitoring and auditing</text><text class="sv-t" x="76" y="446">CloudWatch for performance and capacity, CloudTrail for who did what and when</text><line class="sv-line" x1="460" y1="460" x2="460" y2="480" marker-end="url(#ar2725)"/><rect class="sv-boxg" x="310" y="484" width="300" height="40" rx="6"/><text class="sv-tb" x="460" y="509" text-anchor="middle">Keyspaces table</text></svg>
+    <svg viewBox="0 0 920 534" style="min-width:1133px" role="img" aria-label="Layers of protection for Amazon Keyspaces, from Client application to Keyspaces table: Connection: TLS: port 9142 for cqlsh and Cassandra drivers, port 443 (HTTPS) for the AWS CLI and SDKs; Authentication: IAM: service-specific credentials, or IAM credentials with the SigV4 plugin; Access: IAM manages access to the tables and the data; Encryption at rest: All tables are encrypted with AES-256, and this cannot be turned off; Monitoring and auditing: CloudWatch for performance and capacity, CloudTrail for who did what and when."><defs><marker id="ar2725" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="310" y="10" width="300" height="40" rx="6"/><text class="sv-tb" x="460" y="35" text-anchor="middle">Client application</text><line class="sv-line" x1="460" y1="50" x2="460" y2="70" marker-end="url(#ar2725)"/><rect class="sv-box" x="60" y="74" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="98">Connection</text><text class="sv-t" x="76" y="118">TLS: port 9142 for cqlsh and Cassandra drivers, port 443 (HTTPS) for the AWS CLI and SDKs</text><line class="sv-line" x1="460" y1="132" x2="460" y2="152" marker-end="url(#ar2725)"/><rect class="sv-box" x="60" y="156" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="180">Authentication</text><text class="sv-t" x="76" y="200">IAM: service-specific credentials, or IAM credentials with the SigV4 plugin</text><line class="sv-line" x1="460" y1="214" x2="460" y2="234" marker-end="url(#ar2725)"/><rect class="sv-box" x="60" y="238" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="262">Access</text><text class="sv-t" x="76" y="282">IAM manages access to the tables and the data</text><line class="sv-line" x1="460" y1="296" x2="460" y2="316" marker-end="url(#ar2725)"/><rect class="sv-box" x="60" y="320" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="344">Encryption at rest</text><text class="sv-t" x="76" y="364">All tables are encrypted with AES-256, and this cannot be turned off</text><line class="sv-line" x1="460" y1="378" x2="460" y2="398" marker-end="url(#ar2725)"/><rect class="sv-box" x="60" y="402" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="426">Monitoring and auditing</text><text class="sv-t" x="76" y="446">CloudWatch for performance and capacity, CloudTrail for who did what and when</text><line class="sv-line" x1="460" y1="460" x2="460" y2="480" marker-end="url(#ar2725)"/><rect class="sv-boxg" x="310" y="484" width="300" height="40" rx="6"/><text class="sv-tb" x="460" y="509" text-anchor="middle">Keyspaces table</text></svg>
     </div>
     <figcaption>Image 4a &mdash; Layers of protection for Amazon Keyspaces. (Original diagram for this course.)</figcaption>
   </figure>
@@ -809,6 +862,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>5.1 What You Pay For</h2>
   <p><strong>Prices change often and differ by Region.</strong> Check the current rates on the <a href="https://aws.amazon.com/keyspaces/pricing/" target="_blank" rel="noopener">Amazon Keyspaces pricing</a> page, and estimate your own cost with the <a href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator</a>.</p>
+  <p>Keyspaces pricing has these parts:</p>
   <ul>
     <li><strong>Reads and writes:</strong> per request in on-demand mode, or per capacity unit in provisioned mode.</li>
     <li><strong>Storage:</strong> a price per GB-month for the stored data.</li>
@@ -818,6 +872,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>5.2 Lowering the Cost</h2>
+  <p>You can lower the cost in these ways:</p>
   <ul>
     <li>Use provisioned mode with auto scaling for steady traffic, and on-demand mode for spikes.</li>
     <li>Use TTL to keep the stored data small.</li>
@@ -827,7 +882,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
     <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 920 336" role="img" aria-label="Two columns for Amazon Keyspaces. What you pay for: Reads and writes: per request or per capacity unit; Storage, per GB-month of stored data; Point-in-time recovery, by the table size; Multi-Region replication: writes to every replica Region; TTL deletes, which use no read or write capacity. How to lower the cost: Provisioned mode with auto scaling for steady traffic; TTL to keep the stored data small; Eventually consistent reads (LOCAL_ONE) where allowed; Pricing calculator to estimate the cost of a move."><defs><marker id="ar2725" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="10" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="220.0" y="35" text-anchor="middle">What you pay for</text><rect class="sv-boxg" x="490" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="700.0" y="35" text-anchor="middle">How to lower the cost</text><rect class="sv-box" x="10" y="58" width="420" height="52" rx="6"/><text class="sv-t" x="220.0" y="81.0" text-anchor="middle">Reads and writes: per request or per capacity</text><text class="sv-t" x="220.0" y="97.0" text-anchor="middle">unit</text><rect class="sv-boxg" x="490" y="58" width="420" height="52" rx="6"/><text class="sv-t" x="700.0" y="81.0" text-anchor="middle">Provisioned mode with auto scaling for steady</text><text class="sv-t" x="700.0" y="97.0" text-anchor="middle">traffic</text><rect class="sv-box" x="10" y="120" width="420" height="34" rx="6"/><text class="sv-t" x="220.0" y="142.0" text-anchor="middle">Storage, per GB-month of stored data</text><rect class="sv-boxg" x="490" y="120" width="420" height="34" rx="6"/><text class="sv-t" x="700.0" y="142.0" text-anchor="middle">TTL to keep the stored data small</text><rect class="sv-box" x="10" y="164" width="420" height="52" rx="6"/><text class="sv-t" x="220.0" y="195.0" text-anchor="middle">Point-in-time recovery, by the table size</text><rect class="sv-boxg" x="490" y="164" width="420" height="52" rx="6"/><text class="sv-t" x="700.0" y="187.0" text-anchor="middle">Eventually consistent reads (LOCAL_ONE) where</text><text class="sv-t" x="700.0" y="203.0" text-anchor="middle">allowed</text><rect class="sv-box" x="10" y="226" width="420" height="52" rx="6"/><text class="sv-t" x="220.0" y="249.0" text-anchor="middle">Multi-Region replication: writes to every</text><text class="sv-t" x="220.0" y="265.0" text-anchor="middle">replica Region</text><rect class="sv-boxg" x="490" y="226" width="420" height="52" rx="6"/><text class="sv-t" x="700.0" y="249.0" text-anchor="middle">Pricing calculator to estimate the cost of a</text><text class="sv-t" x="700.0" y="265.0" text-anchor="middle">move</text><rect class="sv-box" x="10" y="288" width="420" height="34" rx="6"/><text class="sv-t" x="220.0" y="310.0" text-anchor="middle">TTL deletes, which use no read or write capacity</text><line class="sv-line" x1="436" y1="168" x2="482" y2="168" marker-end="url(#ar2725)"/></svg>
+    <svg viewBox="0 0 920 336" style="min-width:1133px" role="img" aria-label="Two columns for Amazon Keyspaces. What you pay for: Reads and writes: per request or per capacity unit; Storage, per GB-month of stored data; Point-in-time recovery, by the table size; Multi-Region replication: writes to every replica Region; TTL deletes, which use no read or write capacity. How to lower the cost: Provisioned mode with auto scaling for steady traffic; TTL to keep the stored data small; Eventually consistent reads (LOCAL_ONE) where allowed; Pricing calculator to estimate the cost of a move."><defs><marker id="ar2725" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="10" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="220.0" y="35" text-anchor="middle">What you pay for</text><rect class="sv-boxg" x="490" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="700.0" y="35" text-anchor="middle">How to lower the cost</text><rect class="sv-box" x="10" y="58" width="420" height="52" rx="6"/><text class="sv-t" x="220.0" y="81.0" text-anchor="middle">Reads and writes: per request or per capacity</text><text class="sv-t" x="220.0" y="97.0" text-anchor="middle">unit</text><rect class="sv-boxg" x="490" y="58" width="420" height="52" rx="6"/><text class="sv-t" x="700.0" y="81.0" text-anchor="middle">Provisioned mode with auto scaling for steady</text><text class="sv-t" x="700.0" y="97.0" text-anchor="middle">traffic</text><rect class="sv-box" x="10" y="120" width="420" height="34" rx="6"/><text class="sv-t" x="220.0" y="142.0" text-anchor="middle">Storage, per GB-month of stored data</text><rect class="sv-boxg" x="490" y="120" width="420" height="34" rx="6"/><text class="sv-t" x="700.0" y="142.0" text-anchor="middle">TTL to keep the stored data small</text><rect class="sv-box" x="10" y="164" width="420" height="52" rx="6"/><text class="sv-t" x="220.0" y="195.0" text-anchor="middle">Point-in-time recovery, by the table size</text><rect class="sv-boxg" x="490" y="164" width="420" height="52" rx="6"/><text class="sv-t" x="700.0" y="187.0" text-anchor="middle">Eventually consistent reads (LOCAL_ONE) where</text><text class="sv-t" x="700.0" y="203.0" text-anchor="middle">allowed</text><rect class="sv-box" x="10" y="226" width="420" height="52" rx="6"/><text class="sv-t" x="220.0" y="249.0" text-anchor="middle">Multi-Region replication: writes to every</text><text class="sv-t" x="220.0" y="265.0" text-anchor="middle">replica Region</text><rect class="sv-boxg" x="490" y="226" width="420" height="52" rx="6"/><text class="sv-t" x="700.0" y="249.0" text-anchor="middle">Pricing calculator to estimate the cost of a</text><text class="sv-t" x="700.0" y="265.0" text-anchor="middle">move</text><rect class="sv-box" x="10" y="288" width="420" height="34" rx="6"/><text class="sv-t" x="220.0" y="310.0" text-anchor="middle">TTL deletes, which use no read or write capacity</text><line class="sv-line" x1="436" y1="168" x2="482" y2="168" marker-end="url(#ar2725)"/></svg>
     </div>
     <figcaption>Image 5a &mdash; What you pay for with Amazon Keyspaces, and how to lower the cost. (Original diagram for this course.)</figcaption>
   </figure>
@@ -873,7 +928,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     </tbody>
   </table></div>
 
-  <h2>6.2 Running Cassandra Yourself on EC2</h2>
+  <h2>6.2 Running Cassandra Yourself on Servers</h2>
   <p>If a team runs Apache Cassandra itself on Amazon EC2, it manages the instances, the placement, the storage, and the repairs. The following points apply:</p>
   <ul>
     <li>Use a <strong>partition placement group</strong>. It spreads the instances across logical partitions, and instances in one partition do not share racks with instances in the other partitions, so a partition failure does not affect the other partitions. It suits large distributed and replicated workloads such as HDFS, HBase, <strong>Cassandra</strong>, and Kafka.</li>
@@ -911,7 +966,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 8">
         <p class="stitle" role="heading" aria-level="3">The Situation</p>
         <div class="sbody">
-        <p>These figures are invented for this scenario.</p>
+        <p>These figures are invented for this scenario:</p>
         <ul>
           <li>FlashCart’s warehouse scanners and sensors send about 50,000 readings per minute to a self-managed Apache Cassandra cluster of nine EC2 instances in one Region.</li>
           <li>A two-person platform team spends several days each month on repairs, upgrades, and replacing failed nodes.</li>
@@ -941,7 +996,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 8">
         <p class="stitle" role="heading" aria-level="3">Step 1: Plan an Online Migration</p>
         <div class="sbody">
-        <ul>
+        <p>Plan the online migration as follows:</p>
+  <ul>
           <li>Check the functional differences first, such as the <strong>1 MB</strong> maximum row size, and estimate the cost with the pricing calculator for Amazon Keyspaces.</li>
           <li>Create the keyspace and the tables in Keyspaces with the same CQL schema.</li>
           <li>Deploy the <strong>ZDM Dual Write Proxy</strong>, so new writes go to both Cassandra and Keyspaces without changing the application.</li>
@@ -953,7 +1009,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 8">
         <p class="stitle" role="heading" aria-level="3">Step 2: Keep a Good Data Model</p>
         <div class="sbody">
-        <ul>
+        <p>The data model follows these points:</p>
+  <ul>
           <li>The partition key is <strong>(device_id, reading_date)</strong>, so the writes spread across many partitions and each partition holds one device for one day.</li>
           <li>The clustering column <strong>reading_time</strong> sorts the readings, newest first.</li>
           <li>A default <strong>TTL</strong> of 90 days removes old readings automatically.</li>
@@ -969,7 +1026,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 8">
         <p class="stitle" role="heading" aria-level="3">Step 3: Choose Capacity and Consistency</p>
         <div class="sbody">
-        <ul>
+        <p>Capacity and consistency follow these points:</p>
+  <ul>
           <li>Start in <strong>on-demand</strong> mode, because the real traffic pattern after the move is not known yet.</li>
           <li>After a few weeks of steady traffic, switch to <strong>provisioned</strong> capacity with <strong>auto scaling</strong> to lower the cost.</li>
           <li>Writes use <strong>LOCAL_QUORUM</strong>, the only write consistency level.</li>
@@ -988,7 +1046,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
             <tr><td>Administrators creating tables and changing settings</td><td>AWS CLI and SDKs with their IAM roles</td><td>443, HTTPS</td></tr>
           </tbody>
         </table></div>
-        <ul>
+        <p>Security follows these points:</p>
+  <ul>
           <li>Each table uses a <strong>customer managed KMS key</strong>. The team protects the key, because a disabled key stops all reads and writes.</li>
           <li><strong>CloudTrail</strong> records schema changes, and data events for the readings table.</li>
           <li>An <strong>interface VPC endpoint</strong> keeps the traffic from the VPC private.</li>
@@ -998,7 +1057,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 7 of 8">
         <p class="stitle" role="heading" aria-level="3">Step 5: Plan for Failures</p>
         <div class="sbody">
-        <ul>
+        <p>Availability and recovery follow these points:</p>
+  <ul>
           <li>Keyspaces replicates every write three times across Availability Zones, so the loss of a zone does not stop the service.</li>
           <li><strong>PITR</strong> is turned on, so the team can restore a table, or a table deleted by mistake, to any second in the last 35 days.</li>
           <li>For a Regional failure, the team can later add a <strong>multi-Region keyspace</strong> and point the application to a healthy Region.</li>
@@ -1009,7 +1069,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 8 of 8">
         <p class="stitle" role="heading" aria-level="3">The Outcome and the Exam Keywords</p>
         <div class="sbody">
-        <ul>
+        <p>The result follows these points:</p>
+  <ul>
           <li>The team moved with no downtime and no longer manages nodes, repairs, or upgrades.</li>
           <li>The application kept its CQL code, and only the driver configuration changed: the endpoint, TLS, and the SigV4 plugin.</li>
         </ul>
@@ -1044,7 +1105,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   })();
   </script>
 
-  <h2>6.4 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
+  <h2>6.4 Exam Cheat Sheet and Decision Rules</h2>
+  <p>These rules help with questions on the AWS Certified Solutions Architect - Associate exam (SAA-C03).</p>
   <div class="tw"><table>
     <thead><tr><th>#</th><th>If the question says...</th><th>Answer</th></tr></thead>
     <tbody>
@@ -1104,7 +1166,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 <section class="tab" id="tab8" role="tabpanel" aria-labelledby="b8">
   <h1 class="tabh">8. Knowledge Check</h1>
 
-  <p>Answer each question in your own words before you open the model answer. The questions were written for this course.</p>
+  <p>Answer each question in your own words before you open the model answer.</p>
 
   <details>
     <summary>Question 1: Explain what Amazon Keyspaces is and when you choose it.</summary>
@@ -1207,3 +1269,5 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 <noscript><style>.pager{display:none}.tab{display:block !important;margin-bottom:40px}</style></noscript>
 </body>
 </html>
+
+</body></html>

@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,7 +73,7 @@ p{margin:0 0 12px}
 ul,ol{margin:0 0 14px;padding-left:1.4rem}
 li{margin-bottom:6px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:1em}
 .tw{overflow-x:auto;margin:12px 0 18px;max-width:100%}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -140,7 +141,7 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .lab-box ul li{margin-bottom:10px}
 .lab-box ul li::before{content:"\2192\00a0 ";color:#8a1a1a;font-weight:700}
 .lab-box a.lab-link{color:#00a5a8;font-weight:700;text-decoration:underline}
-code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:1rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 </head>
 <body>
 <div class="wrap">
@@ -155,7 +156,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <nav aria-label="Lesson navigation">
     <ul id="tablist" role="tablist" aria-orientation="vertical">
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="true" aria-controls="tab0" id="b0">Overview and Objectives</button></li>
-      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab1" id="b1">1. What Amazon DocumentDB Is</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab1" id="b1">1. Overview of Amazon DocumentDB</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab2" id="b2">2. Cluster Architecture and Failover</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab3" id="b3">3. Scaling Options</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab4" id="b4">4. Security, Backup, and Migration</button></li>
@@ -182,7 +183,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p>AWS offers a purpose-built database service for each kind of data. This lesson covers Amazon DocumentDB, the managed document database with MongoDB compatibility.</p>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 920 340" role="img" aria-label="Map of AWS database services in six groups: relational, key-value and document, wide-column, in-memory, graph, and analytics and search. Amazon DocumentDB is highlighted in orange."><rect class="sv-box" x="10" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="10" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="155.0" y="35" text-anchor="middle">Relational</text><rect class="sv-boxg" x="30.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="89.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="89.0" y="114.0" text-anchor="middle">RDS</text><rect class="sv-boxg" x="162.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="221.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="221.0" y="114.0" text-anchor="middle">Aurora</text><rect class="sv-box" x="315" y="10" width="290" height="150" rx="4"/><rect class="sv-boxw" x="315" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="460.0" y="35" text-anchor="middle">Key-value and document</text><rect class="sv-boxg" x="335.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="394.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="394.0" y="114.0" text-anchor="middle">DynamoDB</text><rect class="sv-boxw" x="467.0" y="68" width="118" height="76" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="526.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="526.0" y="114.0" text-anchor="middle">DocumentDB</text><rect class="sv-box" x="620" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="620" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="765.0" y="35" text-anchor="middle">Wide-column</text><rect class="sv-boxg" x="706.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="765.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="765.0" y="114.0" text-anchor="middle">Keyspaces</text><rect class="sv-box" x="10" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="10" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="155.0" y="205" text-anchor="middle">In-memory</text><rect class="sv-boxg" x="96.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="155.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="155.0" y="284.0" text-anchor="middle">ElastiCache</text><rect class="sv-box" x="315" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="315" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="460.0" y="205" text-anchor="middle">Graph</text><rect class="sv-boxg" x="401.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="460.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="460.0" y="284.0" text-anchor="middle">Neptune</text><rect class="sv-box" x="620" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="620" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="765.0" y="205" text-anchor="middle">Analytics and search</text><rect class="sv-boxg" x="640.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="699.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="699.0" y="284.0" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="772.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="831.0" y="260.0" text-anchor="middle">Amazon</text><text class="sv-t" x="831.0" y="276.0" text-anchor="middle">OpenSearch</text><text class="sv-t" x="831.0" y="292.0" text-anchor="middle">Service</text><rect x="311" y="6" width="298" height="158" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
+    <svg viewBox="0 0 920 340" style="min-width:1133px" role="img" aria-label="Map of AWS database services in six groups: relational, key-value and document, wide-column, in-memory, graph, and analytics and search. Amazon DocumentDB is highlighted in orange."><rect class="sv-box" x="10" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="10" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="155.0" y="35" text-anchor="middle">Relational</text><rect class="sv-boxg" x="30.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="89.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="89.0" y="114.0" text-anchor="middle">RDS</text><rect class="sv-boxg" x="162.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="221.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="221.0" y="114.0" text-anchor="middle">Aurora</text><rect class="sv-box" x="315" y="10" width="290" height="150" rx="4"/><rect class="sv-boxw" x="315" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="460.0" y="35" text-anchor="middle">Key-value and document</text><rect class="sv-boxg" x="335.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="394.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="394.0" y="114.0" text-anchor="middle">DynamoDB</text><rect class="sv-boxw" x="467.0" y="68" width="118" height="76" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="526.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="526.0" y="114.0" text-anchor="middle">DocumentDB</text><rect class="sv-box" x="620" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="620" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="765.0" y="35" text-anchor="middle">Wide-column</text><rect class="sv-boxg" x="706.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="765.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="765.0" y="114.0" text-anchor="middle">Keyspaces</text><rect class="sv-box" x="10" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="10" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="155.0" y="205" text-anchor="middle">In-memory</text><rect class="sv-boxg" x="96.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="155.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="155.0" y="284.0" text-anchor="middle">ElastiCache</text><rect class="sv-box" x="315" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="315" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="460.0" y="205" text-anchor="middle">Graph</text><rect class="sv-boxg" x="401.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="460.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="460.0" y="284.0" text-anchor="middle">Neptune</text><rect class="sv-box" x="620" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="620" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="765.0" y="205" text-anchor="middle">Analytics and search</text><rect class="sv-boxg" x="640.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="699.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="699.0" y="284.0" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="772.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="831.0" y="260.0" text-anchor="middle">Amazon</text><text class="sv-t" x="831.0" y="276.0" text-anchor="middle">OpenSearch</text><text class="sv-t" x="831.0" y="292.0" text-anchor="middle">Service</text><rect x="311" y="6" width="298" height="158" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
     </div>
     <figcaption>Image 0a — AWS database services by type. Amazon DocumentDB, the topic of this lesson, is highlighted (Original diagram for this course.)</figcaption>
   </figure>
@@ -205,7 +206,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <h2>Table of Contents</h2>
   <p>The lesson tabs are:</p>
   <ol class="toc" style="padding-left:1.4rem">
-    <li><button type="button" class="linkbtn" data-go="1" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">What Amazon DocumentDB Is</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="1" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Overview of Amazon DocumentDB</button>.</li>
     <li><button type="button" class="linkbtn" data-go="2" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Cluster Architecture and Failover</button>.</li>
     <li><button type="button" class="linkbtn" data-go="3" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Scaling Options</button>.</li>
     <li><button type="button" class="linkbtn" data-go="4" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Security, Backup, and Migration</button>.</li>
@@ -225,8 +226,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>Define a document database, and explain what Amazon DocumentDB offers.</li>
     <li>Explain MongoDB compatibility and its limits.</li>
     <li>Describe the DocumentDB cluster, its storage, its endpoints, and its failover.</li>
-    <li>Compare replicas, elastic clusters, Serverless, and global clusters.</li>
     <li>Describe how to secure, back up, and migrate a DocumentDB database.</li>
+    <li>Compare replicas, elastic clusters, Serverless, and global clusters.</li>
     <li>Design a document data solution, and choose between DocumentDB and DynamoDB for a given requirement.</li>
   </ol>
 
@@ -234,17 +235,30 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <div class="tw"><table>
     <thead><tr><th>Acronym</th><th>Meaning</th></tr></thead>
     <tbody>
-      <tr><td>ACID</td><td>Atomicity, consistency, isolation, and durability</td></tr><tr><td>API</td><td>Application programming interface</td></tr>
+      <tr><td>ACID</td><td>Atomicity, consistency, isolation, and durability</td></tr>
+      <tr><td>API</td><td>Application programming interface</td></tr>
       <tr><td>AWS</td><td>Amazon Web Services</td></tr>
+      <tr><td>CQL</td><td>Cassandra Query Language</td></tr>
+      <tr><td>CSV</td><td>Comma-separated values</td></tr>
       <tr><td>DMS</td><td>AWS Database Migration Service</td></tr>
+      <tr><td>EBS</td><td>Amazon Elastic Block Store</td></tr>
       <tr><td>EC2</td><td>Amazon Elastic Compute Cloud</td></tr>
+      <tr><td>EMR</td><td>Amazon EMR (Elastic MapReduce)</td></tr>
+      <tr><td>GB</td><td>Gigabyte</td></tr>
       <tr><td>IAM</td><td>AWS Identity and Access Management</td></tr>
+      <tr><td>IOPS</td><td>Input/output operations per second</td></tr>
       <tr><td>JSON</td><td>JavaScript Object Notation</td></tr>
       <tr><td>KMS</td><td>AWS Key Management Service</td></tr>
+      <tr><td>OLAP</td><td>Online analytical processing</td></tr>
+      <tr><td>OLTP</td><td>Online transaction processing</td></tr>
       <tr><td>PiB</td><td>Pebibyte</td></tr>
+      <tr><td>RDS</td><td>Amazon Relational Database Service</td></tr>
+      <tr><td>S3</td><td>Amazon Simple Storage Service</td></tr>
       <tr><td>SAA-C03</td><td>The exam code for the AWS Certified Solutions Architect – Associate exam</td></tr>
-      <tr><td>TLS</td><td>Transport Layer Security</td></tr>
+      <tr><td>SSD</td><td>Solid-state drive</td></tr>
+      <tr><td>TCP</td><td>Transmission Control Protocol</td></tr>
       <tr><td>TiB</td><td>Tebibyte</td></tr>
+      <tr><td>TLS</td><td>Transport Layer Security</td></tr>
       <tr><td>VPC</td><td>Amazon Virtual Private Cloud</td></tr>
     </tbody>
   </table></div>
@@ -252,14 +266,15 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
 <!-- ============ TAB 1 ============ -->
 <section class="tab" id="tab1" role="tabpanel" aria-labelledby="b1">
-  <h1 class="tabh">1. What Amazon DocumentDB Is</h1>
+  <h1 class="tabh">1. Overview of Amazon DocumentDB</h1>
 
   <div class="problem">
     <h2>Problem Statement</h2>
     <p>The FlashCart product catalog is stored in many relational tables: products, specifications, reviews, and images. Every product page needs four joins, and every new product type means a schema change. The team already has application code and drivers for MongoDB, and it wants a managed database that stores a product as one JSON document and keeps that code.</p>
   </div>
 
-  <h2>1.1 What a Document Database Is</h2>
+  <h2>1.1 Introduction to Document Databases</h2>
+  <p>These points describe a document database:</p>
   <ul>
     <li>A <strong>document database</strong> stores data as <strong>JSON-like documents</strong>: nested key-value structures that can hold maps, lists, and other documents.</li>
     <li>Each document can have its own fields, so there is no fixed schema to change when a product type changes.</li>
@@ -268,7 +283,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 900 270" role="img" aria-label="Two panels. In the relational model a product page needs joins across a products table, a specifications table, a reviews table, and an images table. In the document model one JSON document holds the product, its specifications, its reviews, and its images, so the whole page is read in one request."><defs><marker id="dd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-dash" x="10" y="10" width="400" height="250" rx="10"/><text class="sv-tb" x="210" y="34" text-anchor="middle">Relational model: rows in several tables</text><rect class="sv-boxb" x="25" y="54" width="170" height="44" rx="8"/><text class="sv-t" x="110" y="81.0" text-anchor="middle">Products table</text><rect class="sv-boxb" x="225" y="54" width="170" height="44" rx="8"/><text class="sv-t" x="310" y="81.0" text-anchor="middle">Specifications table</text><rect class="sv-boxb" x="25" y="118" width="170" height="44" rx="8"/><text class="sv-t" x="110" y="145.0" text-anchor="middle">Reviews table</text><rect class="sv-boxb" x="225" y="118" width="170" height="44" rx="8"/><text class="sv-t" x="310" y="145.0" text-anchor="middle">Images table</text><rect class="sv-box" x="30" y="190" width="360" height="50" rx="8"/><text class="sv-t" x="210" y="220.0" text-anchor="middle">A page needs joins across four tables</text><rect class="sv-dash" x="490" y="10" width="400" height="250" rx="10"/><text class="sv-tb" x="690" y="34" text-anchor="middle">Document model: one JSON document</text><text class="sv-t" x="510" y="70" text-anchor="start">{ "ProductId": "12345",</text><text class="sv-t" x="510" y="98" text-anchor="start">  "Category": "Mobile Phones",</text><text class="sv-t" x="510" y="126" text-anchor="start">  "Specifications": { "Screen": "6.5 in", "RAM": "8 GB" },</text><text class="sv-t" x="510" y="154" text-anchor="start">  "Reviews": [ { "Stars": 5 }, { "Stars": 4 } ],</text><text class="sv-t" x="510" y="182" text-anchor="start">  "Images": [ "front.jpg", "back.jpg" ] }</text><rect class="sv-boxg" x="510" y="214" width="360" height="36" rx="8"/><text class="sv-t" x="690" y="237.0" text-anchor="middle">The whole page is read in one request</text></svg>
+    <svg viewBox="0 0 900 270" style="min-width:1108px" role="img" aria-label="Two panels. In the relational model a product page needs joins across a products table, a specifications table, a reviews table, and an images table. In the document model one JSON document holds the product, its specifications, its reviews, and its images, so the whole page is read in one request."><defs><marker id="dd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-dash" x="10" y="10" width="400" height="250" rx="10"/><text class="sv-tb" x="210" y="34" text-anchor="middle">Relational model: rows in several tables</text><rect class="sv-boxb" x="25" y="54" width="170" height="44" rx="8"/><text class="sv-t" x="110" y="81.0" text-anchor="middle">Products table</text><rect class="sv-boxb" x="225" y="54" width="170" height="44" rx="8"/><text class="sv-t" x="310" y="81.0" text-anchor="middle">Specifications table</text><rect class="sv-boxb" x="25" y="118" width="170" height="44" rx="8"/><text class="sv-t" x="110" y="145.0" text-anchor="middle">Reviews table</text><rect class="sv-boxb" x="225" y="118" width="170" height="44" rx="8"/><text class="sv-t" x="310" y="145.0" text-anchor="middle">Images table</text><rect class="sv-box" x="30" y="190" width="360" height="50" rx="8"/><text class="sv-t" x="210" y="220.0" text-anchor="middle">A page needs joins across four tables</text><rect class="sv-dash" x="490" y="10" width="400" height="250" rx="10"/><text class="sv-tb" x="690" y="34" text-anchor="middle">Document model: one JSON document</text><text class="sv-t" x="510" y="70" text-anchor="start">{ "ProductId": "12345",</text><text class="sv-t" x="510" y="98" text-anchor="start">  "Category": "Mobile Phones",</text><text class="sv-t" x="510" y="126" text-anchor="start">  "Specifications": { "Screen": "6.5 in", "RAM": "8 GB" },</text><text class="sv-t" x="510" y="154" text-anchor="start">  "Reviews": [ { "Stars": 5 }, { "Stars": 4 } ],</text><text class="sv-t" x="510" y="182" text-anchor="start">  "Images": [ "front.jpg", "back.jpg" ] }</text><rect class="sv-boxg" x="510" y="214" width="360" height="36" rx="8"/><text class="sv-t" x="690" y="237.0" text-anchor="middle">The whole page is read in one request</text></svg>
     </div>
     <figcaption>Image 1a — A relational model spreads a product over several tables, and a document model keeps it in one document (Original diagram for this course.)</figcaption>
   </figure>
@@ -290,7 +305,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   "Price": 699.99
 }</code></pre>
 
-  <h2>1.2 What Amazon DocumentDB Is</h2>
+  <h2>1.2 Overview of Amazon DocumentDB</h2>
+  <p>These points describe Amazon DocumentDB:</p>
   <ul>
     <li><strong>Amazon DocumentDB (with MongoDB compatibility)</strong> is a fast, reliable, fully managed document database that stores, queries, and indexes JSON data.</li>
     <li>It is the AWS implementation of a MongoDB-compatible database, in the way that Aurora is the AWS implementation of MySQL and PostgreSQL. It has similar deployment concepts to Aurora.</li>
@@ -305,11 +321,12 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </figure>
 
   <h2>1.3 MongoDB Compatibility</h2>
+  <p>MongoDB compatibility works as follows:</p>
   <ul>
     <li>DocumentDB supports the MongoDB APIs through the <strong>MongoDB wire protocol</strong>, so you use MongoDB drivers and tools with it.</li>
     <li>It is compatible with MongoDB <strong>4.0</strong>, <strong>5.0</strong>, and <strong>8.0</strong>. The 8.0 version works with MongoDB drivers for API versions 6.0, 7.0, and 8.0.</li>
     <li>DocumentDB is <strong>not MongoDB</strong>. It does not support every MongoDB feature, so check the supported APIs before you migrate.</li>
-    <li>Some newer capabilities, such as Serverless on 5.0, are not yet available in version 8.0, so check the version for each feature.</li>
+    <li>Features and limits depend on the engine version, so check the version for each feature. For example, Serverless is available on versions 5.0 and 8.0, and a cluster on version 8.0 or later can grow to 256 TiB.</li>
   </ul>
 
   <h2>1.4 Relational or Document?</h2>
@@ -321,6 +338,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>What is the example?</td><td>A flight booking system, and banking.</td><td>A user profile, a content item, and an e-commerce product catalog.</td></tr>
     </tbody>
   </table></div>
+  <p>Remember this example of a catalog:</p>
   <ul>
     <li>An e-commerce product catalog can run on DocumentDB or on DynamoDB. The keywords decide: MongoDB drivers and rich document queries point to DocumentDB, and serverless key-value access at any scale points to DynamoDB.</li>
   </ul>
@@ -332,24 +350,24 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.5 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company stores product data as JSON documents in a self-managed MongoDB cluster. It wants a managed AWS database that keeps its MongoDB drivers and code, and handles the patching, backups, and replication. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Amazon DocumentDB (with MongoDB compatibility).</li>
-      <li><strong>B.</strong> Amazon RDS for MySQL.</li>
-      <li><strong>C.</strong> Amazon Redshift (lesson 272.8).</li>
-      <li><strong>D.</strong> Amazon ElastiCache for Valkey.</li>
+      <li><strong>A.</strong> Amazon RDS for MySQL with a table for each document type.</li>
+      <li><strong>B.</strong> Amazon Redshift (lesson 272.8) with an extract of the data.</li>
+      <li><strong>C.</strong> Amazon DocumentDB with MongoDB compatibility, fully managed.</li>
+      <li><strong>D.</strong> Amazon ElastiCache for Valkey as the primary document database.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> DocumentDB stores JSON documents, supports the MongoDB APIs and drivers, and is fully managed with automatic replication across three Availability Zones.</p>
+      <p><strong>Correct answer: C.</strong> DocumentDB stores JSON documents, supports the MongoDB APIs and drivers, and is fully managed with automatic replication across three Availability Zones.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>It is the managed, MongoDB-compatible document database.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>RDS for MySQL is relational and needs a schema and new code.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>Redshift is a data warehouse for analytics.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>RDS for MySQL is relational and needs a schema and new code.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>Redshift is a data warehouse for analytics.</td></tr>
+      <tr><td>C</td><td>Correct</td><td>It is the managed, MongoDB-compatible document database.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>ElastiCache is an in-memory cache, not the system of record for documents.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -393,6 +411,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>2.1 The Cluster</h2>
+  <p>An instance-based cluster works as follows:</p>
   <ul>
     <li>An instance-based <strong>DocumentDB cluster</strong> has one <strong>primary instance</strong> and up to <strong>15 replica instances</strong>. A cluster has <strong>0 to 16 instances</strong> and exactly <strong>one cluster volume</strong>.</li>
     <li>The instances run <strong>only in an Amazon VPC</strong>. You create the cluster first, and then you create the instances in it.</li>
@@ -402,16 +421,17 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 900 320" role="img" aria-label="Diagram of a DocumentDB cluster. The cluster endpoint sends writes to the primary instance in Availability Zone A, and the reader endpoint sends reads to the replica instances in Availability Zones B and C. All instances use one cluster volume that keeps six copies of the data in three Availability Zones and grows in 10 GiB steps up to 128 TiB."><defs><marker id="dc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="110" y="8" width="230" height="40" rx="8"/><text class="sv-t" x="225" y="33.0" text-anchor="middle">Cluster endpoint (writes)</text><rect class="sv-boxb" x="560" y="8" width="230" height="40" rx="8"/><text class="sv-t" x="675" y="33.0" text-anchor="middle">Reader endpoint (reads)</text><rect class="sv-dash" x="15" y="68" width="280" height="110" rx="8"/><text class="sv-tm" x="155" y="88" text-anchor="middle">Availability Zone A</text><rect class="sv-boxw" x="70" y="102" width="170" height="54" rx="8"/><text class="sv-tb" x="155" y="134.0" text-anchor="middle">Primary instance</text><rect class="sv-dash" x="310" y="68" width="280" height="110" rx="8"/><text class="sv-tm" x="450" y="88" text-anchor="middle">Availability Zone B</text><rect class="sv-boxg" x="365" y="102" width="170" height="54" rx="8"/><text class="sv-tb" x="450" y="134.0" text-anchor="middle">Replica instance</text><rect class="sv-dash" x="605" y="68" width="280" height="110" rx="8"/><text class="sv-tm" x="745" y="88" text-anchor="middle">Availability Zone C</text><rect class="sv-boxg" x="660" y="102" width="170" height="54" rx="8"/><text class="sv-tb" x="745" y="134.0" text-anchor="middle">Replica instance</text><line class="sv-line" x1="190" y1="48" x2="175" y2="100" marker-end="url(#dc1)"/><line class="sv-line" x1="640" y1="48" x2="470" y2="100" marker-end="url(#dc1)"/><line class="sv-line" x1="700" y1="48" x2="725" y2="100" marker-end="url(#dc1)"/><rect class="sv-boxb" x="20" y="214" width="860" height="90" rx="10"/><text class="sv-tb" x="450" y="240" text-anchor="middle">Cluster volume: 6 copies in 3 Availability Zones, grows in 10 GiB steps up to 128 TiB</text><rect class="sv-boxg" x="40" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="90" y="276" text-anchor="middle">data copy</text><rect class="sv-boxg" x="184" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="234" y="276" text-anchor="middle">data copy</text><rect class="sv-boxg" x="328" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="378" y="276" text-anchor="middle">data copy</text><rect class="sv-boxg" x="472" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="522" y="276" text-anchor="middle">data copy</text><rect class="sv-boxg" x="616" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="666" y="276" text-anchor="middle">data copy</text><rect class="sv-boxg" x="760" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="810" y="276" text-anchor="middle">data copy</text><line class="sv-line" x1="155" y1="178" x2="155" y2="212" marker-end="url(#dc1)"/><line class="sv-line" x1="450" y1="178" x2="450" y2="212" marker-end="url(#dc1)"/><line class="sv-line" x1="745" y1="178" x2="745" y2="212" marker-end="url(#dc1)"/></svg>
+    <svg viewBox="0 0 900 320" style="min-width:1108px" role="img" aria-label="Diagram of a DocumentDB cluster. The cluster endpoint sends writes to the primary instance in Availability Zone A, and the reader endpoint sends reads to the replica instances in Availability Zones B and C. All instances use one cluster volume that keeps six copies of the data in three Availability Zones and grows in 10 GiB steps up to 128 TiB."><defs><marker id="dc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="110" y="8" width="230" height="40" rx="8"/><text class="sv-t" x="225" y="33.0" text-anchor="middle">Cluster endpoint (writes)</text><rect class="sv-boxb" x="560" y="8" width="230" height="40" rx="8"/><text class="sv-t" x="675" y="33.0" text-anchor="middle">Reader endpoint (reads)</text><rect class="sv-dash" x="15" y="68" width="280" height="110" rx="8"/><text class="sv-tm" x="155" y="88" text-anchor="middle">Availability Zone A</text><rect class="sv-boxw" x="70" y="102" width="170" height="54" rx="8"/><text class="sv-tb" x="155" y="134.0" text-anchor="middle">Primary instance</text><rect class="sv-dash" x="310" y="68" width="280" height="110" rx="8"/><text class="sv-tm" x="450" y="88" text-anchor="middle">Availability Zone B</text><rect class="sv-boxg" x="365" y="102" width="170" height="54" rx="8"/><text class="sv-tb" x="450" y="134.0" text-anchor="middle">Replica instance</text><rect class="sv-dash" x="605" y="68" width="280" height="110" rx="8"/><text class="sv-tm" x="745" y="88" text-anchor="middle">Availability Zone C</text><rect class="sv-boxg" x="660" y="102" width="170" height="54" rx="8"/><text class="sv-tb" x="745" y="134.0" text-anchor="middle">Replica instance</text><line class="sv-line" x1="190" y1="48" x2="175" y2="100" marker-end="url(#dc1)"/><line class="sv-line" x1="640" y1="48" x2="470" y2="100" marker-end="url(#dc1)"/><line class="sv-line" x1="700" y1="48" x2="725" y2="100" marker-end="url(#dc1)"/><rect class="sv-boxb" x="20" y="214" width="860" height="90" rx="10"/><text class="sv-tb" x="450" y="240" text-anchor="middle">Cluster volume: 6 copies in 3 Availability Zones, grows in 10 GiB steps up to 128 TiB</text><rect class="sv-boxg" x="40" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="90" y="276" text-anchor="middle">data copy</text><rect class="sv-boxg" x="184" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="234" y="276" text-anchor="middle">data copy</text><rect class="sv-boxg" x="328" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="378" y="276" text-anchor="middle">data copy</text><rect class="sv-boxg" x="472" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="522" y="276" text-anchor="middle">data copy</text><rect class="sv-boxg" x="616" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="666" y="276" text-anchor="middle">data copy</text><rect class="sv-boxg" x="760" y="256" width="100" height="30" rx="6"/><text class="sv-t" x="810" y="276" text-anchor="middle">data copy</text><line class="sv-line" x1="155" y1="178" x2="155" y2="212" marker-end="url(#dc1)"/><line class="sv-line" x1="450" y1="178" x2="450" y2="212" marker-end="url(#dc1)"/><line class="sv-line" x1="745" y1="178" x2="745" y2="212" marker-end="url(#dc1)"/></svg>
     </div>
     <figcaption>Image 2a — A DocumentDB cluster has one primary, up to 15 replicas, and one shared cluster volume (Original diagram for this course.)</figcaption>
   </figure>
 
   <h2>2.2 Storage</h2>
+  <p>The storage layer works as follows:</p>
   <ul>
     <li>The volume spans <strong>three Availability Zones</strong>, with <strong>two copies</strong> of the data in each zone.</li>
     <li>The storage handles the loss of up to <strong>two copies</strong> without losing write availability, and up to <strong>three copies</strong> without losing read availability.</li>
-    <li>It grows automatically in <strong>10 GiB</strong> steps, up to <strong>128 TiB</strong> for an instance-based cluster.</li>
+    <li>It grows automatically in <strong>10 GiB</strong> steps, up to <strong>128 TiB</strong> for an instance-based cluster on version 5.0, and up to <strong>256 TiB</strong> on version 8.0 and later.</li>
     <li>Recovery does not replay long redo logs, so an instance restart usually takes <strong>30 seconds or less</strong>.</li>
   </ul>
 
@@ -424,6 +444,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Instance endpoint</td><td>One specific instance.</td></tr>
     </tbody>
   </table></div>
+  <p>Failover works as follows:</p>
   <ul>
     <li>DocumentDB monitors the cluster. If the primary fails, it <strong>fails over</strong> to one of up to 15 replicas in the three Availability Zones, typically in <strong>under 30 seconds</strong>.</li>
     <li>The cluster endpoint then points to the new primary.</li>
@@ -434,13 +455,12 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>2.4 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company runs a DocumentDB cluster with one primary instance in a single Availability Zone and no replicas. The company wants the database to fail over automatically if the instance or the zone fails. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Add at least one replica instance in another Availability Zone.</li>
-      <li><strong>B.</strong> Increase the size of the primary instance.</li>
-      <li><strong>C.</strong> Turn off automated backups.</li>
-      <li><strong>D.</strong> Create a second cluster by hand every night.</li>
+      <li><strong>A.</strong> Add a replica instance in a different Availability Zone now.</li>
+      <li><strong>B.</strong> Increase the size of the primary instance in the same zone.</li>
+      <li><strong>C.</strong> Turn off automated backups to reduce the load on the cluster.</li>
+      <li><strong>D.</strong> Create a second cluster by hand every night for recovery.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -452,6 +472,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>B</td><td>Incorrect</td><td>A larger instance does not protect against a failure.</td></tr>
       <tr><td>C</td><td>Incorrect</td><td>Backups help recovery, but they do not provide failover.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>A manual nightly cluster is not automatic failover.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -474,7 +495,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <h4>SAA-C03 Keyword Triggers</h4>
     <p><strong>Trigger 1:</strong> "MongoDB-compatible database with automatic failover to a replica"<br>→ DocumentDB with replicas in several zones</p>
     <p><strong>Trigger 2:</strong> "Scale reads of a DocumentDB cluster"<br>→ Add replica instances</p>
-    <p><strong>Trigger 3:</strong> "Storage that grows to 128 TiB"<br>→ The DocumentDB cluster volume</p>
+    <p><strong>Trigger 3:</strong> "Storage that grows to 128 TiB, or 256 TiB on version 8.0"<br>→ The DocumentDB cluster volume</p>
   </div>
   <div class="res">
     <h2>2.5 Useful Resources</h2>
@@ -501,12 +522,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Replica instances</td><td>Up to 15 replicas that share the cluster volume.</td><td>More read throughput.</td></tr>
       <tr><td>Larger instance class</td><td>A bigger primary.</td><td>More write capacity in an instance-based cluster.</td></tr>
       <tr><td>Elastic clusters</td><td>A sharded cluster that scales reads and writes. Storage grows up to 4 PiB.</td><td>Millions of reads and writes per second.</td></tr>
-      <tr><td>Serverless</td><td>Capacity adjusts to the workload. Available on version 5.0.</td><td>Variable or unpredictable workloads.</td></tr>
+      <tr><td>Serverless</td><td>Capacity adjusts to the workload. Available on versions 5.0 and 8.0.</td><td>Variable or unpredictable workloads.</td></tr>
       <tr><td>Global clusters</td><td>A primary cluster with secondary clusters in other Regions.</td><td>Disaster recovery from a Regional outage, and low-latency reads around the world.</td></tr>
     </tbody>
   </table></div>
 
   <h2>3.2 Storage Configurations</h2>
+  <p>Storage configurations work as follows:</p>
   <ul>
     <li>Version 5.0 instance-based clusters offer <strong>standard</strong> storage and <strong>I/O-optimized</strong> storage.</li>
     <li>I/O-optimized storage removes the charge for I/O requests, and it suits workloads with a high I/O cost.</li>
@@ -514,24 +536,24 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>3.3 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company stores a very large catalog in DocumentDB. Both the read and the write load are growing past what one primary instance can handle, and the company needs horizontal scaling of the writes. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Use an Amazon DocumentDB elastic cluster.</li>
-      <li><strong>B.</strong> Add more replica instances.</li>
-      <li><strong>C.</strong> Move the data to Amazon S3.</li>
-      <li><strong>D.</strong> Turn on I/O-optimized storage.</li>
+      <li><strong>A.</strong> Add more replica instances to the cluster for the writes.</li>
+      <li><strong>B.</strong> Move the data to Amazon S3, and query it from there.</li>
+      <li><strong>C.</strong> Turn on I/O-optimized storage for the whole cluster.</li>
+      <li><strong>D.</strong> Use an Amazon DocumentDB elastic cluster with shards.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> An elastic cluster uses sharding, so both reads and writes scale horizontally. Replicas scale only the reads.</p>
+      <p><strong>Correct answer: D.</strong> An elastic cluster uses sharding, so both reads and writes scale horizontally. Replicas scale only the reads.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>Elastic clusters scale writes and reads and store up to 4 PiB.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>Replicas do not add write capacity.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>S3 is object storage and does not serve document queries.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>I/O-optimized storage changes the I/O pricing, not the write scaling.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>Replicas do not add write capacity.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>S3 is object storage and does not serve document queries.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>I/O-optimized storage changes the I/O pricing, not the write scaling.</td></tr>
+      <tr><td>D</td><td>Correct</td><td>Elastic clusters scale writes and reads and store up to 4 PiB.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -543,7 +565,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <ul>
       <li><strong>Replicas scale reads</strong>. <strong>Elastic clusters scale writes</strong> with sharding.</li>
       <li><strong>Global clusters</strong> serve Regional disaster recovery and global reads.</li>
-      <li>Check the <strong>engine version</strong> for each feature: Serverless is on 5.0.</li>
+      <li>Check the <strong>engine version</strong> for each feature: Serverless is on 5.0 and 8.0.</li>
     </ul>
   </div>
   <div class="callout tip">
@@ -575,6 +597,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>4.1 Security</h2>
+  <p>Security works as follows:</p>
   <ul>
     <li><strong>Encryption at rest</strong> uses AWS KMS keys. It covers the storage, the automated backups, the snapshots, and the replicas of the cluster.</li>
     <li><strong>Encryption in transit</strong> uses TLS.</li>
@@ -583,6 +606,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>4.2 Backup and Restore</h2>
+  <p>Backup and restore work as follows:</p>
   <ul>
     <li><strong>Automated backups</strong> are continuous and allow <strong>point-in-time recovery</strong>. You can restore the cluster to any second during the retention period, up to the last 5 minutes.</li>
     <li>You can set the automatic backup retention period up to <strong>35 days</strong>. DocumentDB stores the automated backups in Amazon S3, which is designed for 99.999999999 percent durability.</li>
@@ -597,8 +621,10 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </figure>
 
   <h2>4.3 Migrating From MongoDB</h2>
+  <p>Migration works as follows:</p>
   <ul>
     <li><strong>AWS Database Migration Service (AWS DMS)</strong> can migrate from a MongoDB replica set or a sharded cluster to Amazon DocumentDB, with ongoing replication to keep the downtime short.</li>
+    <li>For an existing DocumentDB cluster, an <strong>in-place major version upgrade</strong> can move it from version 3.6 or 4.0 directly to version 8.0, and it keeps the data, the configuration, and the cluster settings.</li>
     <li>Check the list of supported MongoDB APIs, operations, and data types before you migrate, because DocumentDB does not support every MongoDB feature.</li>
     <li>Applications keep the MongoDB drivers. They change the connection string and the TLS settings.</li>
     <li>In AWS DMS, a MongoDB database is a supported source and DocumentDB is a supported target. DocumentDB can also be a source, for example to move data to another store.</li>
@@ -628,24 +654,24 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>4.5 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company must move a self-managed MongoDB replica set to AWS with minimal downtime and keep its MongoDB drivers. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Use AWS DMS to migrate to Amazon DocumentDB with ongoing replication.</li>
-      <li><strong>B.</strong> Export the data to CSV files and import them into Amazon RDS.</li>
-      <li><strong>C.</strong> Rewrite the application for Amazon DynamoDB.</li>
-      <li><strong>D.</strong> Copy the data files to Amazon S3 and query them with Athena (lesson 272.11).</li>
+      <li><strong>A.</strong> Export the data to CSV files and import them into Amazon RDS.</li>
+      <li><strong>B.</strong> Use AWS DMS to migrate to DocumentDB with ongoing replication.</li>
+      <li><strong>C.</strong> Rewrite the application to use Amazon DynamoDB instead.</li>
+      <li><strong>D.</strong> Copy the data files to S3, and query them with Athena (lesson 272.11).</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> AWS DMS migrates MongoDB data to DocumentDB and replicates changes, so the cut-over is short, and the application keeps its drivers.</p>
+      <p><strong>Correct answer: B.</strong> AWS DMS migrates MongoDB data to DocumentDB and replicates changes, so the cut-over is short, and the application keeps its drivers.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>DMS with ongoing replication is the managed migration path.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>A CSV import into a relational database changes the data model and the code.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>A CSV import into a relational database changes the data model and the code.</td></tr>
+      <tr><td>B</td><td>Correct</td><td>DMS with ongoing replication is the managed migration path.</td></tr>
       <tr><td>C</td><td>Incorrect</td><td>A rewrite for DynamoDB takes much more work.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>Athena queries files, and it does not replace the database.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -689,6 +715,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>5.1 What You Pay For</h2>
   <p><strong>Prices change often and differ by Region.</strong> Check the current rates on the <a href="https://aws.amazon.com/documentdb/pricing/" target="_blank" rel="noopener">Amazon DocumentDB pricing</a> page, and estimate your own cost with the <a href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator</a>.</p>
+  <p>DocumentDB pricing has these parts:</p>
   <ul>
     <li><strong>Instances:</strong> instance hours for each primary and replica, or capacity units for Serverless.</li>
     <li><strong>Storage:</strong> a price per GB-month for the storage that you use.</li>
@@ -698,6 +725,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>5.2 Lowering the Cost</h2>
+  <p>You can lower the cost in these ways:</p>
   <ul>
     <li>Use only the number of replicas that you need for reads and availability.</li>
     <li>Choose I/O-optimized storage for a high-I/O workload, and standard storage otherwise.</li>
@@ -707,24 +735,24 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>5.3 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A DocumentDB workload has a very high number of I/O requests, and the I/O charges are a large part of the bill. The company wants a more predictable cost. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Switch the cluster to I/O-optimized storage.</li>
-      <li><strong>B.</strong> Add more replicas.</li>
-      <li><strong>C.</strong> Switch to a smaller instance class.</li>
-      <li><strong>D.</strong> Turn off encryption.</li>
+      <li><strong>A.</strong> Add more replicas to spread the I/O across instances.</li>
+      <li><strong>B.</strong> Switch to a smaller instance class to lower the cost.</li>
+      <li><strong>C.</strong> Switch the cluster to I/O-optimized storage today.</li>
+      <li><strong>D.</strong> Turn off encryption to remove the extra I/O work.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> I/O-optimized storage has no charge for I/O requests, so a high-I/O workload gets a predictable bill.</p>
+      <p><strong>Correct answer: C.</strong> I/O-optimized storage has no charge for I/O requests, so a high-I/O workload gets a predictable bill.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>It removes the I/O request charge.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>Replicas add instance cost.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>A smaller instance can slow the workload and does not remove the I/O charge.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>Replicas add instance cost.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>A smaller instance can slow the workload and does not remove the I/O charge.</td></tr>
+      <tr><td>C</td><td>Correct</td><td>It removes the I/O request charge.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>Encryption does not change the I/O charge, and the data must stay protected.</td></tr>
+
     </tbody>
   </table></div>
     </details>
@@ -732,7 +760,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
     <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 920 318" role="img" aria-label="Two columns for Amazon DocumentDB. What you pay for: Instances: hours for the primary and each replica; Storage, per GB-month that you use; I/O requests, with standard storage; Backup storage beyond the included amount; Data transfer, such as a global cluster. How to lower the cost: Only the replicas that you need; I/O-optimized storage for a high-I/O workload; Serverless for variable or intermittent workloads; Delete old snapshots."><defs><marker id="ar2724" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="10" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="220.0" y="35" text-anchor="middle">What you pay for</text><rect class="sv-boxg" x="490" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="700.0" y="35" text-anchor="middle">How to lower the cost</text><rect class="sv-box" x="10" y="58" width="420" height="52" rx="6"/><text class="sv-t" x="220.0" y="81.0" text-anchor="middle">Instances: hours for the primary and each</text><text class="sv-t" x="220.0" y="97.0" text-anchor="middle">replica</text><rect class="sv-boxg" x="490" y="58" width="420" height="52" rx="6"/><text class="sv-t" x="700.0" y="89.0" text-anchor="middle">Only the replicas that you need</text><rect class="sv-box" x="10" y="120" width="420" height="34" rx="6"/><text class="sv-t" x="220.0" y="142.0" text-anchor="middle">Storage, per GB-month that you use</text><rect class="sv-boxg" x="490" y="120" width="420" height="34" rx="6"/><text class="sv-t" x="700.0" y="142.0" text-anchor="middle">I/O-optimized storage for a high-I/O workload</text><rect class="sv-box" x="10" y="164" width="420" height="52" rx="6"/><text class="sv-t" x="220.0" y="195.0" text-anchor="middle">I/O requests, with standard storage</text><rect class="sv-boxg" x="490" y="164" width="420" height="52" rx="6"/><text class="sv-t" x="700.0" y="187.0" text-anchor="middle">Serverless for variable or intermittent</text><text class="sv-t" x="700.0" y="203.0" text-anchor="middle">workloads</text><rect class="sv-box" x="10" y="226" width="420" height="34" rx="6"/><text class="sv-t" x="220.0" y="248.0" text-anchor="middle">Backup storage beyond the included amount</text><rect class="sv-boxg" x="490" y="226" width="420" height="34" rx="6"/><text class="sv-t" x="700.0" y="248.0" text-anchor="middle">Delete old snapshots</text><rect class="sv-box" x="10" y="270" width="420" height="34" rx="6"/><text class="sv-t" x="220.0" y="292.0" text-anchor="middle">Data transfer, such as a global cluster</text><line class="sv-line" x1="436" y1="159" x2="482" y2="159" marker-end="url(#ar2724)"/></svg>
+    <svg viewBox="0 0 920 318" style="min-width:1133px" role="img" aria-label="Two columns for Amazon DocumentDB. What you pay for: Instances: hours for the primary and each replica; Storage, per GB-month that you use; I/O requests, with standard storage; Backup storage beyond the included amount; Data transfer, such as a global cluster. How to lower the cost: Only the replicas that you need; I/O-optimized storage for a high-I/O workload; Serverless for variable or intermittent workloads; Delete old snapshots."><defs><marker id="ar2724" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="10" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="220.0" y="35" text-anchor="middle">What you pay for</text><rect class="sv-boxg" x="490" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="700.0" y="35" text-anchor="middle">How to lower the cost</text><rect class="sv-box" x="10" y="58" width="420" height="52" rx="6"/><text class="sv-t" x="220.0" y="81.0" text-anchor="middle">Instances: hours for the primary and each</text><text class="sv-t" x="220.0" y="97.0" text-anchor="middle">replica</text><rect class="sv-boxg" x="490" y="58" width="420" height="52" rx="6"/><text class="sv-t" x="700.0" y="89.0" text-anchor="middle">Only the replicas that you need</text><rect class="sv-box" x="10" y="120" width="420" height="34" rx="6"/><text class="sv-t" x="220.0" y="142.0" text-anchor="middle">Storage, per GB-month that you use</text><rect class="sv-boxg" x="490" y="120" width="420" height="34" rx="6"/><text class="sv-t" x="700.0" y="142.0" text-anchor="middle">I/O-optimized storage for a high-I/O workload</text><rect class="sv-box" x="10" y="164" width="420" height="52" rx="6"/><text class="sv-t" x="220.0" y="195.0" text-anchor="middle">I/O requests, with standard storage</text><rect class="sv-boxg" x="490" y="164" width="420" height="52" rx="6"/><text class="sv-t" x="700.0" y="187.0" text-anchor="middle">Serverless for variable or intermittent</text><text class="sv-t" x="700.0" y="203.0" text-anchor="middle">workloads</text><rect class="sv-box" x="10" y="226" width="420" height="34" rx="6"/><text class="sv-t" x="220.0" y="248.0" text-anchor="middle">Backup storage beyond the included amount</text><rect class="sv-boxg" x="490" y="226" width="420" height="34" rx="6"/><text class="sv-t" x="700.0" y="248.0" text-anchor="middle">Delete old snapshots</text><rect class="sv-box" x="10" y="270" width="420" height="34" rx="6"/><text class="sv-t" x="220.0" y="292.0" text-anchor="middle">Data transfer, such as a global cluster</text><line class="sv-line" x1="436" y1="159" x2="482" y2="159" marker-end="url(#ar2724)"/></svg>
     </div>
     <figcaption>Image 5a &mdash; What you pay for with Amazon DocumentDB, and how to lower the cost. (Original diagram for this course.)</figcaption>
   </figure>
@@ -779,6 +807,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     </tbody>
   </table></div>
 
+  <p>Remember this point about running MongoDB yourself:</p>
   <ul>
     <li>If you run MongoDB yourself on EC2, the data sits on EBS volumes. For critical business workloads such as MongoDB, use Provisioned IOPS SSD volumes (io1 or io2 Block Express) for consistent I/O.</li>
   </ul>
@@ -799,7 +828,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     </tbody>
   </table></div>
 
-  <h2>6.3 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
+  <h2>6.3 Exam Cheat Sheet and Decision Rules</h2>
+  <p>These rules help with questions on the AWS Certified Solutions Architect - Associate exam (SAA-C03).</p>
   <div class="tw"><table>
     <thead><tr><th>#</th><th>If the question says...</th><th>Answer</th></tr></thead>
     <tbody>
@@ -812,7 +842,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>7</td><td>Scale document writes horizontally</td><td>Elastic clusters</td></tr>
       <tr><td>8</td><td>Disaster recovery in another Region</td><td>A global cluster</td></tr>
       <tr><td>9</td><td>Migrate MongoDB with little downtime</td><td>AWS DMS</td></tr>
-      <tr><td>10</td><td>Storage grows to 128 TiB with 6 copies in 3 zones</td><td>The DocumentDB cluster volume</td></tr>
+      <tr><td>10</td><td>Storage grows to 128 TiB (256 TiB on version 8.0) with 6 copies in 3 zones</td><td>The DocumentDB cluster volume</td></tr>
       <tr><td>11</td><td>Lower a high I/O bill</td><td>I/O-optimized storage</td></tr>
       <tr><td>12</td><td>Manage DocumentDB backups with a central plan, with other services</td><td>AWS Backup</td></tr>
       <tr><td>13</td><td>Transactions across several documents</td><td>DocumentDB ACID transactions</td></tr>
@@ -825,7 +855,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p>This lesson covered the following points:</p>
   <ul>
     <li>A document database stores JSON documents with a flexible shape. Amazon DocumentDB is the managed, MongoDB-compatible service. It is compatible with MongoDB 4.0, 5.0, and 8.0, and it is not MongoDB.</li>
-    <li>The cluster has one primary and up to 15 replicas on a shared volume that keeps 6 copies in 3 zones and grows to 128 TiB. Failover typically takes under 30 seconds.</li>
+    <li>The cluster has one primary and up to 15 replicas on a shared volume that keeps 6 copies in 3 zones and grows to 128 TiB, or 256 TiB on version 8.0. Failover typically takes under 30 seconds.</li>
     <li>Replicas scale reads, elastic clusters scale reads and writes, Serverless follows the load, and global clusters reach other Regions.</li>
     <li>KMS encryption, TLS, VPC isolation, and point-in-time recovery protect the data. AWS DMS migrates MongoDB data in.</li>
     <li>I/O-optimized storage removes the I/O charge for a high-I/O workload.</li>
@@ -840,7 +870,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 <section class="tab" id="tab7" role="tabpanel" aria-labelledby="b7">
   <h1 class="tabh">7. Knowledge Check</h1>
 
-  <p>Answer each question in your own words before you open the model answer. The questions were written for this course.</p>
+  <p>Answer each question in your own words before you open the model answer.</p>
 
   <details>
     <summary>Question 1: Explain what a document database is, and what Amazon DocumentDB adds to it.</summary>
@@ -851,18 +881,18 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <details>
     <summary>Question 2: Describe how a DocumentDB cluster stores data and handles a failure.</summary>
     <p><em>Maps to:</em> Objective 3 (Comprehension).</p>
-    <p>An instance-based cluster has one primary and up to 15 replicas on a shared cluster volume. The volume keeps 6 copies of the data across 3 Availability Zones, grows in 10 GiB steps up to 128 TiB, and tolerates the loss of two copies for writes and three copies for reads. If the primary fails, DocumentDB promotes a replica, typically in under 30 seconds, and the cluster endpoint points to it.</p>
+    <p>An instance-based cluster has one primary and up to 15 replicas on a shared cluster volume. The volume keeps 6 copies of the data across 3 Availability Zones, grows in 10 GiB steps up to 128 TiB (256 TiB on version 8.0), and tolerates the loss of two copies for writes and three copies for reads. If the primary fails, DocumentDB promotes a replica, typically in under 30 seconds, and the cluster endpoint points to it.</p>
   </details>
 
   <details>
     <summary>Question 3: Compare the ways to scale a DocumentDB workload.</summary>
-    <p><em>Maps to:</em> Objective 4 (Analysis).</p>
+    <p><em>Maps to:</em> Objective 5 (Analysis).</p>
     <p>Replica instances add read throughput. A larger instance adds write capacity to an instance-based cluster. Elastic clusters shard the data, scale reads and writes, and store up to 4 PiB. Serverless adjusts capacity to a variable load. Global clusters add secondary clusters in other Regions for disaster recovery and local reads.</p>
   </details>
 
   <details>
     <summary>Question 4: Explain how to secure and recover a DocumentDB cluster, and how to migrate from MongoDB.</summary>
-    <p><em>Maps to:</em> Objective 5 (Application).</p>
+    <p><em>Maps to:</em> Objective 4 (Application).</p>
     <p>Use KMS encryption at rest, which also covers backups, snapshots, and replicas, TLS in transit, private subnets, and security groups. Automated backups allow point-in-time recovery, and manual snapshots stay until deleted. A restore creates a new cluster. AWS DMS migrates a MongoDB replica set or sharded cluster with ongoing replication, and the application keeps its drivers.</p>
   </details>
 
@@ -874,7 +904,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <details>
     <summary>Question 6: Explain how you back up and move data for DocumentDB with other AWS services.</summary>
-    <p><em>Maps to:</em> Objective 5 (Application).</p>
+    <p><em>Maps to:</em> Objective 4 (Application).</p>
     <p>DocumentDB has automated backups for point-in-time recovery and manual snapshots, and a restore creates a new cluster. AWS Backup supports DocumentDB, so a central backup plan can protect it with other services and copy the backups to another Region or account. AWS DMS migrates data into DocumentDB from a MongoDB replica set or sharded cluster, and DocumentDB can also be a source in DMS.</p>
   </details>
 
@@ -931,3 +961,5 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 <noscript><style>.pager{display:none}.tab{display:block !important;margin-bottom:40px}</style></noscript>
 </body>
 </html>
+
+</body></html>

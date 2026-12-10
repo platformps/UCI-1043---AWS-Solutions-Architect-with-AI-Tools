@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,7 +73,7 @@ p{margin:0 0 12px}
 ul,ol{margin:0 0 14px;padding-left:1.4rem}
 li{margin-bottom:6px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:1em}
 .tw{overflow-x:auto;margin:12px 0 18px;max-width:100%}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -140,7 +141,7 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .lab-box ul li{margin-bottom:10px}
 .lab-box ul li::before{content:"\2192\00a0 ";color:#8a1a1a;font-weight:700}
 .lab-box a.lab-link{color:#00a5a8;font-weight:700;text-decoration:underline}
-code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:1rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 </head>
 <body>
 <div class="wrap">
@@ -180,7 +181,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p>The data lake in Amazon S3 holds the data, and AWS Glue and Amazon EMR prepare it. This lesson covers the service that lets people ask questions of that data with SQL, without servers and without loading it anywhere: Amazon Athena.</p>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 880 440" role="img" aria-label="Map of AWS analytics services in six groups: ingest and stream, store, catalog and process, govern and orchestrate, query and search, and visualize and share. Amazon Athena, the topic of this lesson, is highlighted in orange."><rect class="sv-box" x="10" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="35" text-anchor="middle">Ingest and Stream</text><rect class="sv-boxg" x="30" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="107" text-anchor="middle">Kinesis</text><rect class="sv-boxg" x="160" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="107" text-anchor="middle">MSK</text><rect class="sv-box" x="450" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="35" text-anchor="middle">Store</text><rect class="sv-boxg" x="470" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="107" text-anchor="middle">S3</text><rect class="sv-box" x="10" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="175" text-anchor="middle">Catalog and Process</text><rect class="sv-boxg" x="30" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="231" text-anchor="middle">AWS</text><text class="sv-t" x="90" y="247" text-anchor="middle">Glue</text><rect class="sv-boxg" x="160" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="231" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="247" text-anchor="middle">EMR</text><rect class="sv-box" x="450" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="175" text-anchor="middle">Govern and Orchestrate</text><rect class="sv-boxg" x="470" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="231" text-anchor="middle">AWS Lake</text><text class="sv-t" x="530" y="247" text-anchor="middle">Formation</text><rect class="sv-boxg" x="600" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="660" y="231" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="247" text-anchor="middle">Pipeline</text><rect class="sv-box" x="10" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="315" text-anchor="middle">Query and Search</text><rect class="sv-boxw" x="30" y="340" width="120" height="68" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="90" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="387" text-anchor="middle">Athena</text><rect class="sv-boxg" x="160" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="387" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="290" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="350" y="363" text-anchor="middle">Amazon</text><text class="sv-t" x="350" y="379" text-anchor="middle">OpenSearch</text><text class="sv-t" x="350" y="395" text-anchor="middle">Service</text><rect class="sv-box" x="450" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="315" text-anchor="middle">Visualize and Share</text><rect class="sv-boxg" x="470" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="387" text-anchor="middle">Quick</text><rect class="sv-boxg" x="600" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="660" y="371" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="387" text-anchor="middle">Exchange</text><rect x="10" y="290" width="420" height="130" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
+    <svg viewBox="0 0 880 440" style="min-width:1084px" role="img" aria-label="Map of AWS analytics services in six groups: ingest and stream, store, catalog and process, govern and orchestrate, query and search, and visualize and share. Amazon Athena, the topic of this lesson, is highlighted in orange."><rect class="sv-box" x="10" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="35" text-anchor="middle">Ingest and Stream</text><rect class="sv-boxg" x="30" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="107" text-anchor="middle">Kinesis</text><rect class="sv-boxg" x="160" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="107" text-anchor="middle">MSK</text><rect class="sv-box" x="450" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="35" text-anchor="middle">Store</text><rect class="sv-boxg" x="470" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="107" text-anchor="middle">S3</text><rect class="sv-box" x="10" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="175" text-anchor="middle">Catalog and Process</text><rect class="sv-boxg" x="30" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="231" text-anchor="middle">AWS</text><text class="sv-t" x="90" y="247" text-anchor="middle">Glue</text><rect class="sv-boxg" x="160" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="231" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="247" text-anchor="middle">EMR</text><rect class="sv-box" x="450" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="175" text-anchor="middle">Govern and Orchestrate</text><rect class="sv-boxg" x="470" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="231" text-anchor="middle">AWS Lake</text><text class="sv-t" x="530" y="247" text-anchor="middle">Formation</text><rect class="sv-boxg" x="600" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="660" y="231" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="247" text-anchor="middle">Pipeline</text><rect class="sv-box" x="10" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="315" text-anchor="middle">Query and Search</text><rect class="sv-boxw" x="30" y="340" width="120" height="68" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="90" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="387" text-anchor="middle">Athena</text><rect class="sv-boxg" x="160" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="387" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="290" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="350" y="363" text-anchor="middle">Amazon</text><text class="sv-t" x="350" y="379" text-anchor="middle">OpenSearch</text><text class="sv-t" x="350" y="395" text-anchor="middle">Service</text><rect class="sv-box" x="450" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="315" text-anchor="middle">Visualize and Share</text><rect class="sv-boxg" x="470" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="387" text-anchor="middle">Quick</text><rect class="sv-boxg" x="600" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="660" y="371" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="387" text-anchor="middle">Exchange</text><rect x="10" y="290" width="420" height="130" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
     </div>
     <figcaption>Image 0a — AWS analytics services by stage. Amazon Athena, the topic of this lesson, is highlighted (Original diagram for this course.)</figcaption>
   </figure>
@@ -215,8 +216,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>Define Amazon Athena, and identify its supported data formats and common use cases.</li>
     <li>Describe how Athena queries data in Amazon S3 by using table definitions in the AWS Glue Data Catalog.</li>
     <li>Explain how pricing, columnar formats, compression, partitioning, and workgroups affect the cost and performance of Athena queries.</li>
-    <li>Use Amazon Athena to query data and logs in Amazon S3 with SQL.</li>
     <li>Describe how federated queries and security controls work in Athena.</li>
+    <li>Use Amazon Athena to query data and logs in Amazon S3 with SQL.</li>
     <li>Differentiate Amazon Athena from Amazon Redshift, AWS Glue, and Amazon EMR.</li>
     <li>Select the right analytics service for a stated requirement.</li>
     <li>Design a cost-efficient query solution for data in an Amazon S3 data lake.</li>
@@ -239,18 +240,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>EFS</td><td>Amazon Elastic File System</td></tr>
       <tr><td>EMR</td><td>Amazon EMR, formerly Elastic MapReduce</td></tr>
       <tr><td>ETL</td><td>Extract, transform, and load</td></tr>
+      <tr><td>GB</td><td>Gigabyte</td></tr>
       <tr><td>HDFS</td><td>Hadoop Distributed File System</td></tr>
       <tr><td>IAM</td><td>AWS Identity and Access Management</td></tr>
       <tr><td>IP</td><td>Internet Protocol</td></tr>
       <tr><td>JDBC</td><td>Java Database Connectivity</td></tr>
       <tr><td>JSON</td><td>JavaScript Object Notation</td></tr>
+      <tr><td>MB</td><td>Megabyte</td></tr>
       <tr><td>ODBC</td><td>Open Database Connectivity</td></tr>
       <tr><td>ORC</td><td>Optimized Row Columnar</td></tr>
       <tr><td>RDS</td><td>Amazon Relational Database Service</td></tr>
       <tr><td>S3</td><td>Amazon Simple Storage Service</td></tr>
       <tr><td>SAA-C03</td><td>The exam code for the AWS Certified Solutions Architect – Associate exam</td></tr>
       <tr><td>SDK</td><td>Software development kit</td></tr>
+      <tr><td>SNS</td><td>Amazon Simple Notification Service</td></tr>
       <tr><td>SQL</td><td>Structured Query Language</td></tr>
+      <tr><td>TB</td><td>Terabyte</td></tr>
+      <tr><td>TSV</td><td>Tab-separated values</td></tr>
       <tr><td>VPC</td><td>Amazon Virtual Private Cloud</td></tr>
       </tbody>
   </table></div>
@@ -272,6 +278,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>1.1 Introduction to Amazon Athena</h2>
+  <p>These points describe Amazon Athena:</p>
   <ul>
     <li><strong>Amazon Athena</strong> is a serverless, interactive query service that lets you analyze data directly in Amazon S3 by using standard SQL.</li>
     <li><strong>Serverless</strong> means that there is no infrastructure to set up or manage. You run a query, and Athena scales automatically and runs the query in parallel.</li>
@@ -282,12 +289,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 860 310" role="img" aria-label="How Amazon Athena works. An analyst or application sends a SQL query to Amazon Athena. Athena gets the table definitions from the AWS Glue Data Catalog and reads the data files in place in Amazon S3. Athena writes the query results to Amazon S3, and AWS Quick can read them for dashboards."><rect class="sv-box" x="10" y="125" width="130" height="64" rx="6"/><text class="sv-t" x="75" y="153" text-anchor="middle">Analyst or</text><text class="sv-t" x="75" y="169" text-anchor="middle">application</text><rect class="sv-boxw" x="200" y="115" width="180" height="84" rx="6" style="stroke-width:3.5"/><text class="sv-tb" x="290" y="150" text-anchor="middle">Amazon Athena</text><text class="sv-t" x="290" y="172" text-anchor="middle">Runs the SQL query</text><rect class="sv-boxb" x="200" y="10" width="180" height="64" rx="6"/><text class="sv-tb" x="290" y="38" text-anchor="middle">AWS Glue Data Catalog</text><text class="sv-t" x="290" y="58" text-anchor="middle">Table definitions</text><rect class="sv-boxg" x="200" y="236" width="180" height="64" rx="6"/><text class="sv-tb" x="290" y="262" text-anchor="middle">Data in Amazon S3</text><text class="sv-t" x="290" y="282" text-anchor="middle">CSV, JSON, Parquet, ORC</text><rect class="sv-boxg" x="470" y="125" width="170" height="64" rx="6"/><text class="sv-tb" x="555" y="152" text-anchor="middle">Query results</text><text class="sv-t" x="555" y="172" text-anchor="middle">in Amazon S3</text><rect class="sv-box" x="710" y="125" width="140" height="64" rx="6"/><text class="sv-tb" x="780" y="152" text-anchor="middle">AWS Quick</text><text class="sv-t" x="780" y="172" text-anchor="middle">Dashboards</text><line class="sv-line" x1="140" y1="157" x2="191" y2="157"/><polygon class="sv-arrow" points="200,157 190,152 190,162"/><text class="sv-tm" x="170" y="145" text-anchor="middle">SQL</text><line class="sv-line" x1="290" y1="74" x2="290" y2="106"/><polygon class="sv-arrow" points="290,115 285,105 295,105"/><text class="sv-tm" x="345" y="98" text-anchor="middle">Gets schema</text><line class="sv-line" x1="290" y1="199" x2="290" y2="227"/><polygon class="sv-arrow" points="290,236 285,226 295,226"/><text class="sv-tm" x="355" y="222" text-anchor="middle">Reads in place</text><line class="sv-line" x1="380" y1="157" x2="461" y2="157"/><polygon class="sv-arrow" points="470,157 460,152 460,162"/><text class="sv-tm" x="425" y="145" text-anchor="middle">Writes</text><line class="sv-line" x1="640" y1="157" x2="701" y2="157"/><polygon class="sv-arrow" points="710,157 700,152 700,162"/><text class="sv-tm" x="675" y="145" text-anchor="middle">Reads</text></svg>
+    <svg viewBox="0 0 860 310" style="min-width:1059px" role="img" aria-label="How Amazon Athena works. An analyst or application sends a SQL query to Amazon Athena. Athena gets the table definitions from the AWS Glue Data Catalog and reads the data files in place in Amazon S3. Athena writes the query results to Amazon S3, and AWS Quick can read them for dashboards."><rect class="sv-box" x="10" y="125" width="130" height="64" rx="6"/><text class="sv-t" x="75" y="153" text-anchor="middle">Analyst or</text><text class="sv-t" x="75" y="169" text-anchor="middle">application</text><rect class="sv-boxw" x="200" y="115" width="180" height="84" rx="6" style="stroke-width:3.5"/><text class="sv-tb" x="290" y="150" text-anchor="middle">Amazon Athena</text><text class="sv-t" x="290" y="172" text-anchor="middle">Runs the SQL query</text><rect class="sv-boxb" x="200" y="10" width="180" height="64" rx="6"/><text class="sv-tb" x="290" y="38" text-anchor="middle">AWS Glue Data Catalog</text><text class="sv-t" x="290" y="58" text-anchor="middle">Table definitions</text><rect class="sv-boxg" x="200" y="236" width="180" height="64" rx="6"/><text class="sv-tb" x="290" y="262" text-anchor="middle">Data in Amazon S3</text><text class="sv-t" x="290" y="282" text-anchor="middle">CSV, JSON, Parquet, ORC</text><rect class="sv-boxg" x="470" y="125" width="170" height="64" rx="6"/><text class="sv-tb" x="555" y="152" text-anchor="middle">Query results</text><text class="sv-t" x="555" y="172" text-anchor="middle">in Amazon S3</text><rect class="sv-box" x="710" y="125" width="140" height="64" rx="6"/><text class="sv-tb" x="780" y="152" text-anchor="middle">AWS Quick</text><text class="sv-t" x="780" y="172" text-anchor="middle">Dashboards</text><line class="sv-line" x1="140" y1="157" x2="191" y2="157"/><polygon class="sv-arrow" points="200,157 190,152 190,162"/><text class="sv-tm" x="170" y="145" text-anchor="middle">SQL</text><line class="sv-line" x1="290" y1="74" x2="290" y2="106"/><polygon class="sv-arrow" points="290,115 285,105 295,105"/><text class="sv-tm" x="345" y="98" text-anchor="middle">Gets schema</text><line class="sv-line" x1="290" y1="199" x2="290" y2="227"/><polygon class="sv-arrow" points="290,236 285,226 295,226"/><text class="sv-tm" x="355" y="222" text-anchor="middle">Reads in place</text><line class="sv-line" x1="380" y1="157" x2="461" y2="157"/><polygon class="sv-arrow" points="470,157 460,152 460,162"/><text class="sv-tm" x="425" y="145" text-anchor="middle">Writes</text><line class="sv-line" x1="640" y1="157" x2="701" y2="157"/><polygon class="sv-arrow" points="710,157 700,152 700,162"/><text class="sv-tm" x="675" y="145" text-anchor="middle">Reads</text></svg>
     </div>
     <figcaption>Image 1a — Amazon Athena reads data files in Amazon S3 in place, and it writes the query results to Amazon S3 (Original diagram for this course.)</figcaption>
   </figure>
 
   <h2>1.2 How Athena Works</h2>
+  <p>Athena works as follows:</p>
   <ol>
     <li>The data files are stored in Amazon S3.</li>
     <li>You create a <strong>table</strong> that describes the files: the columns, the data types, and the Amazon S3 location. The table definition is metadata in the <strong>AWS Glue Data Catalog</strong>, or you create it with a DDL statement in Athena.</li>
@@ -295,6 +303,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>Athena applies the table definition when it reads the files. This is called <strong>schema-on-read</strong>: the files are not changed.</li>
     <li>The results appear in the console, and Athena writes them to an Amazon S3 location that you choose.</li>
   </ol>
+  <p>Athena works with AWS Glue as follows:</p>
   <ul>
     <li>Athena works with AWS Glue. A Glue crawler can discover the schema of your files and fill the Data Catalog with the table and partition definitions (Lesson 272.10).</li>
     <li>A Glue ETL job can convert the data to a columnar format, which makes Athena queries faster and cheaper (2.2).</li>
@@ -311,11 +320,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Apache ORC</td><td>Binary, column based.</td><td>Analytics. This is also recommended.</td></tr>
       </tbody>
   </table></div>
+  <p>Remember this point about other formats:</p>
   <ul>
     <li>Athena also reads other formats, such as Amazon Ion, and the log formats of AWS services, such as AWS CloudTrail (lesson 274.3).</li>
   </ul>
 
   <h2>1.4 Use Cases and Querying AWS Logs</h2>
+  <p>Athena is used in these cases:</p>
   <ul>
     <li>Ad hoc SQL queries for business intelligence and analytics, such as sales by product.</li>
     <li>Queries on the logs of AWS services that write to Amazon S3: AWS CloudTrail, Application Load Balancer access logs, Amazon S3 access logs, AWS Network Firewall logs, and VPC flow logs.</li>
@@ -334,13 +345,15 @@ FROM your_athena_tablename
 WHERE eventname = 'ConsoleLogin'
   AND eventtime &gt;= '2026-01-15T00:00:00Z'
   AND eventtime &lt; '2026-01-17T00:00:00Z';</code></pre>
+  <p>Notice these points in the example:</p>
   <ul>
     <li>The query returns the user name, the source IP address, the event time, and the extra event data of every console sign-in in the two-day window.</li>
     <li><code>your_athena_tablename</code> stands for the table that you create over the CloudTrail logs.</li>
     <li>The filter on the event time limits the data that the query needs to read. If the table is partitioned by date, the query scans less data (2.4).</li>
   </ul>
 
-  <h2>1.6 Athena Engines: SQL and Apache Spark</h2>
+  <h2>1.6 Athena Engines for Queries and Apache Spark</h2>
+  <p>Athena engines work as follows:</p>
   <ul>
     <li>The <strong>workgroup</strong> that you use decides the engine. A SQL workgroup runs SQL queries. A Spark workgroup runs Apache Spark code.</li>
     <li>SQL queries are billed by the data that they scan, or by reserved compute capacity. Apache Spark code is billed by the compute that it uses (2.1).</li>
@@ -348,6 +361,7 @@ WHERE eventname = 'ConsoleLogin'
   </ul>
 
   <h2>1.7 Running Queries and Integrations</h2>
+  <p>You can run queries and connect other services as follows:</p>
   <ul>
     <li>Run queries from the Athena console, the API, the AWS CLI, an AWS SDK, or BI tools that use the Athena JDBC and ODBC drivers.</li>
     <li>AWS Quick (lesson 272.15) can use Athena as a data source to build dashboards.</li>
@@ -398,12 +412,11 @@ WHERE eventname = 'ConsoleLogin'
 
   <div class="qbox">
     <h2>1.9 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company stores AWS CloudTrail logs in Amazon S3. The security team runs occasional SQL queries on the logs to investigate console sign-ins. The team wants no servers to manage and no step to load the data first. Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> An Amazon EMR cluster that copies the logs into HDFS first.</li>
       <li><strong>B.</strong> An Amazon Redshift cluster that loads the logs every night.</li>
-      <li><strong>C.</strong> Amazon Athena with a table over the Amazon S3 bucket.</li>
+      <li><strong>C.</strong> Amazon Athena with a table over the Amazon S3 log bucket.</li>
       <li><strong>D.</strong> An Amazon RDS database that imports the logs each day.</li>
       </ul>
     <details>
@@ -450,6 +463,7 @@ WHERE eventname = 'ConsoleLogin'
 
   <h2>2.1 Athena Pricing</h2>
   <p><strong>Prices change often and differ by Region.</strong> Always check the current rates on the <a href="https://aws.amazon.com/athena/pricing/" target="_blank" rel="noopener">Amazon Athena pricing</a> page.</p>
+  <p>Athena pricing has these parts:</p>
   <ul>
     <li><strong>SQL queries</strong> are billed by the amount of data that they scan. The less data a query scans, the less it costs.</li>
     <li><strong>SQL queries with Capacity Reservations</strong> use reserved compute capacity, measured in DPUs, and they are billed per DPU-hour. Use them for predictable, high-volume workloads.</li>
@@ -458,6 +472,7 @@ WHERE eventname = 'ConsoleLogin'
   </ul>
 
   <h2>2.2 Columnar Formats</h2>
+  <p>Columnar formats work as follows:</p>
   <ul>
     <li>Parquet and ORC store data by column. A query that needs three columns reads only those three, so it scans far less data.</li>
     <li>Columnar files are also compressed, so they are smaller than the same data in CSV.</li>
@@ -465,20 +480,22 @@ WHERE eventname = 'ConsoleLogin'
   </ul>
 
   <h2>2.3 Compression and File Size</h2>
+  <p>Compression and file size work as follows:</p>
   <ul>
     <li><strong>Compress</strong> the data to reduce the amount that Athena retrieves. The supported codecs depend on the file format. They include BZIP2, GZIP, LZ4, Snappy, ZLIB, and ZSTD. The ZIP format is not supported.</li>
     <li>For CSV, TSV, and JSON files, Athena finds the compression type from the file extension, such as <code>.gz</code>. Use a lowercase extension.</li>
-    <li>Use <strong>larger files</strong>, for example more than 128 MB, to reduce the overhead of opening many small files. This is guidance from the course slides.</li>
+    <li>Use <strong>larger files</strong>, for example more than 128 MB, to reduce the overhead of opening many small files. AWS guidance suggests Parquet and ORC files of about 100 MB to 128 MB or larger.</li>
   </ul>
 
   <h2>2.4 Partitioning</h2>
+  <p>Partitioning works as follows:</p>
   <ul>
     <li><strong>Partitioning</strong> divides a table into parts, such as one folder for each month. A query that filters on the partition column reads only the matching folders.</li>
     <li>Athena uses Hive-style folder names in the form <code>column=value</code>. An example is <code>s3://athena-examples/flight/parquet/year=1991/month=1/day=1/</code>.</li>
     <li>Partition by the columns that your queries filter on most often, such as the date.</li>
     <li><strong>Partition projection</strong> lets Athena calculate the partitions instead of looking them up in the catalog, which helps with tables that have many partitions.</li>
   </ul>
-  <p>The next table shows the example from the course slides. Each file or folder holds 1 GB, and the query asks for product X in November 2025:</p>
+  <p>The next table shows an example. Each file or folder holds 1 GB, and the query asks for product X in November 2025:</p>
   <div class="tw"><table>
     <thead><tr><th>Layout</th><th>What Athena reads</th><th>Data scanned</th></tr></thead>
     <tbody>
@@ -488,6 +505,7 @@ WHERE eventname = 'ConsoleLogin'
   </table></div>
 
   <h2>2.5 Workgroups</h2>
+  <p>Workgroups work as follows:</p>
   <ul>
     <li>A <strong>workgroup</strong> separates users, teams, applications, or workloads in Athena.</li>
     <li>A <strong>per-query data usage limit</strong> cancels any query in the workgroup that scans more than the limit. A canceled query is still charged for the data that it scanned.</li>
@@ -498,6 +516,7 @@ WHERE eventname = 'ConsoleLogin'
   </ul>
 
   <h2>2.6 Tables From Query Results</h2>
+  <p>Tables from query results work as follows:</p>
   <ul>
     <li>A <strong>CTAS</strong> query, short for <code>CREATE TABLE AS SELECT</code>, writes the results of a query to a new table. You can choose a new format, such as Parquet.</li>
     <li>Use CTAS to convert a CSV table to Parquet, or to keep a smaller table with only the columns and rows that you need.</li>
@@ -506,7 +525,7 @@ WHERE eventname = 'ConsoleLogin'
 
     <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 920 214" role="img" aria-label="Four ways to cut the cost of Amazon Athena queries: columnar formats such as Parquet or ORC; compression and files larger than 128 MB; partitions on the columns that queries filter on; and a workgroup limit that cancels a query that scans too much. Each leads to less data scanned, which gives a lower query cost."><defs><marker id="ar27211" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="10" y="10" width="430" height="34" rx="6"/><text class="sv-t" x="225" y="32.0" text-anchor="middle">Columnar formats: Parquet or ORC</text><rect class="sv-boxb" x="10" y="56" width="430" height="34" rx="6"/><text class="sv-t" x="225" y="78.0" text-anchor="middle">Compression, and files larger than 128 MB</text><rect class="sv-boxb" x="10" y="102" width="430" height="34" rx="6"/><text class="sv-t" x="225" y="124.0" text-anchor="middle">Partitions on the columns that queries filter on</text><rect class="sv-boxb" x="10" y="148" width="430" height="52" rx="6"/><text class="sv-t" x="225" y="171.0" text-anchor="middle">Workgroup limit that cancels a query that scans</text><text class="sv-t" x="225" y="187.0" text-anchor="middle">too much</text><rect class="sv-boxw" x="520" y="69.0" width="180" height="64" rx="6"/><text class="sv-tb" x="610" y="97.0" text-anchor="middle">Less data</text><text class="sv-t" x="610" y="117.0" text-anchor="middle">scanned</text><rect class="sv-boxg" x="750" y="69.0" width="160" height="64" rx="6"/><text class="sv-tb" x="830" y="106.0" text-anchor="middle">Lower query cost</text><line class="sv-line" x1="446" y1="27.0" x2="514" y2="101.0" marker-end="url(#ar27211)"/><line class="sv-line" x1="446" y1="73.0" x2="514" y2="101.0" marker-end="url(#ar27211)"/><line class="sv-line" x1="446" y1="119.0" x2="514" y2="101.0" marker-end="url(#ar27211)"/><line class="sv-line" x1="446" y1="174.0" x2="514" y2="101.0" marker-end="url(#ar27211)"/><line class="sv-line" x1="704" y1="101.0" x2="744" y2="101.0" marker-end="url(#ar27211)"/></svg>
+    <svg viewBox="0 0 920 214" style="min-width:1133px" role="img" aria-label="Four ways to cut the cost of Amazon Athena queries: columnar formats such as Parquet or ORC; compression and files larger than 128 MB; partitions on the columns that queries filter on; and a workgroup limit that cancels a query that scans too much. Each leads to less data scanned, which gives a lower query cost."><defs><marker id="ar27211" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="10" y="10" width="430" height="34" rx="6"/><text class="sv-t" x="225" y="32.0" text-anchor="middle">Columnar formats: Parquet or ORC</text><rect class="sv-boxb" x="10" y="56" width="430" height="34" rx="6"/><text class="sv-t" x="225" y="78.0" text-anchor="middle">Compression, and files larger than 128 MB</text><rect class="sv-boxb" x="10" y="102" width="430" height="34" rx="6"/><text class="sv-t" x="225" y="124.0" text-anchor="middle">Partitions on the columns that queries filter on</text><rect class="sv-boxb" x="10" y="148" width="430" height="52" rx="6"/><text class="sv-t" x="225" y="171.0" text-anchor="middle">Workgroup limit that cancels a query that scans</text><text class="sv-t" x="225" y="187.0" text-anchor="middle">too much</text><rect class="sv-boxw" x="520" y="69.0" width="180" height="64" rx="6"/><text class="sv-tb" x="610" y="97.0" text-anchor="middle">Less data</text><text class="sv-t" x="610" y="117.0" text-anchor="middle">scanned</text><rect class="sv-boxg" x="750" y="69.0" width="160" height="64" rx="6"/><text class="sv-tb" x="830" y="106.0" text-anchor="middle">Lower query cost</text><line class="sv-line" x1="446" y1="27.0" x2="514" y2="101.0" marker-end="url(#ar27211)"/><line class="sv-line" x1="446" y1="73.0" x2="514" y2="101.0" marker-end="url(#ar27211)"/><line class="sv-line" x1="446" y1="119.0" x2="514" y2="101.0" marker-end="url(#ar27211)"/><line class="sv-line" x1="446" y1="174.0" x2="514" y2="101.0" marker-end="url(#ar27211)"/><line class="sv-line" x1="704" y1="101.0" x2="744" y2="101.0" marker-end="url(#ar27211)"/></svg>
     </div>
     <figcaption>Image 2a &mdash; Four ways to scan less data with Amazon Athena, which lowers the query cost. (Original diagram for this course.)</figcaption>
   </figure>
@@ -536,11 +555,10 @@ WHERE eventname = 'ConsoleLogin'
 
   <div class="qbox">
     <h2>2.7 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company queries 10 TB of CSV files in Amazon S3 with Athena every day. The queries are slow and costly. Most queries filter by date and read three of forty columns. Which change lowers the cost the most?</p>
     <ul class="opts">
       <li><strong>A.</strong> Run the queries from a larger Amazon EC2 instance.</li>
-      <li><strong>B.</strong> Convert the files to Parquet and partition them by date.</li>
+      <li><strong>B.</strong> Convert to Parquet, and partition the files by date.</li>
       <li><strong>C.</strong> Copy the files to Amazon EFS and query them there.</li>
       <li><strong>D.</strong> Add more S3 buckets and split the files by file name.</li>
       </ul>
@@ -586,6 +604,7 @@ WHERE eventname = 'ConsoleLogin'
   </div>
 
   <h2>3.1 Athena Federated Query</h2>
+  <p>Federated queries work as follows:</p>
   <ul>
     <li><strong>Federated query</strong> lets Athena run SQL on data that is not in Amazon S3, and join it with data that is.</li>
     <li>Athena uses <strong>data source connectors</strong> to reach the other data stores. A connector translates between Athena and the data source.</li>
@@ -599,6 +618,7 @@ WHERE eventname = 'ConsoleLogin'
   </figure>
 
   <h2>3.2 Security</h2>
+  <p>Security works as follows:</p>
   <ul>
     <li>Control access to the data with <strong>IAM policies</strong>, access control lists, and <strong>Amazon S3 bucket policies</strong>.</li>
     <li>Athena can query encrypted data in Amazon S3, and it can write the results back to Amazon S3 encrypted. Both server-side encryption and client-side encryption are supported.</li>
@@ -629,7 +649,6 @@ WHERE eventname = 'ConsoleLogin'
 
   <div class="qbox">
     <h2>3.3 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company stores order data in Amazon S3 and customer data in Amazon DynamoDB. Analysts want to join the two with one SQL query, without copying the data into another store. Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> An Amazon EMR cluster that copies the DynamoDB table into HDFS each night.</li>
@@ -680,6 +699,7 @@ WHERE eventname = 'ConsoleLogin'
 
   <h2>4.2 When to Use Each Service</h2>
   <h3>4.2.1 Use Amazon Athena When</h3>
+  <p>Use Amazon Athena in these cases:</p>
   <ul>
     <li>You need ad hoc or occasional SQL queries on data that is already in Amazon S3.</li>
     <li>You want no servers to manage and no loading step.</li>
@@ -687,13 +707,15 @@ WHERE eventname = 'ConsoleLogin'
     <li>You want to pay only for the data that your queries scan.</li>
   </ul>
   <h3>4.2.2 Use Another Service When</h3>
+  <p>Use another service in these cases:</p>
   <ul>
     <li><strong>Amazon Redshift:</strong> you run complex, repeated queries and joins on a large warehouse, and many users query it at the same time.</li>
     <li><strong>AWS Glue:</strong> you must transform the data, convert formats, or run an ETL job.</li>
     <li><strong>Amazon EMR:</strong> you need Spark, Hive, or other big data frameworks with control of the cluster.</li>
   </ul>
 
-  <h2>4.3 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
+  <h2>4.3 Exam Cheat Sheet and Decision Rules</h2>
+  <p>These rules help with questions on the AWS Certified Solutions Architect - Associate exam (SAA-C03).</p>
   <div class="tw"><table>
     <thead><tr><th>#</th><th>Scenario keywords</th><th>Answer</th></tr></thead>
     <tbody>
@@ -732,7 +754,7 @@ WHERE eventname = 'ConsoleLogin'
 <section class="tab" id="tab5" role="tabpanel" aria-labelledby="b5">
   <h1 class="tabh">5. Knowledge Check</h1>
 
-  <p>Answer each question in your own words before you open the model answer. The questions were written for this course.</p>
+  <p>Answer each question in your own words before you open the model answer.</p>
 
   <details>
     <summary>Question 1: Explain what Amazon Athena is, and describe how it runs a SQL query on files in Amazon S3.</summary>
@@ -754,7 +776,7 @@ WHERE eventname = 'ConsoleLogin'
 
   <details>
     <summary>Question 4: Describe how an Athena federated query works and when to use one.</summary>
-    <p><em>Maps to:</em> Objective 5 (Comprehension).</p>
+    <p><em>Maps to:</em> Objective 4 (Comprehension).</p>
     <p>A federated query lets Athena run SQL on data in other data stores, such as Amazon DynamoDB, Amazon Redshift, Amazon CloudWatch, and relational databases, and join it with data in Amazon S3. Athena uses data source connectors that run as AWS Lambda functions, and the query results are written to Amazon S3. Use a federated query for ad hoc joins across sources without copying the data. If the data must be moved and transformed for repeated use, build an ETL job instead.</p>
   </details>
 
@@ -823,3 +845,5 @@ WHERE eventname = 'ConsoleLogin'
 <noscript><style>.pager{display:none}.tab{display:block !important;margin-bottom:40px}</style></noscript>
 </body>
 </html>
+
+</body></html>

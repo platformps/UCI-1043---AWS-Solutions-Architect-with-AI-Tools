@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,7 +73,7 @@ p{margin:0 0 12px}
 ul,ol{margin:0 0 14px;padding-left:1.4rem}
 li{margin-bottom:6px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:1em}
 .tw{overflow-x:auto;margin:12px 0 18px;max-width:100%}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -140,7 +141,7 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .lab-box ul li{margin-bottom:10px}
 .lab-box ul li::before{content:"\2192\00a0 ";color:#8a1a1a;font-weight:700}
 .lab-box a.lab-link{color:#00a5a8;font-weight:700;text-decoration:underline}
-code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:1rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 </head>
 <body>
 <div class="wrap">
@@ -180,7 +181,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p>Data does not always arrive in files. Click events, sensor readings, and transactions arrive continuously, and the first stage of an analytics pipeline is to ingest them as a stream. This lesson covers the AWS service that runs Apache Kafka for that purpose: Amazon Managed Streaming for Apache Kafka, or Amazon MSK.</p>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 880 440" role="img" aria-label="Map of AWS analytics services in six groups: ingest and stream, store, catalog and process, govern and orchestrate, query and search, and visualize and share. Amazon MSK, the topic of this lesson, is highlighted in orange."><rect class="sv-box" x="10" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="35" text-anchor="middle">Ingest and Stream</text><rect class="sv-boxg" x="30" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="107" text-anchor="middle">Kinesis</text><rect class="sv-boxw" x="160" y="60" width="120" height="68" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="220" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="107" text-anchor="middle">MSK</text><rect class="sv-box" x="450" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="35" text-anchor="middle">Store</text><rect class="sv-boxg" x="470" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="107" text-anchor="middle">S3</text><rect class="sv-box" x="10" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="175" text-anchor="middle">Catalog and Process</text><rect class="sv-boxg" x="30" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="231" text-anchor="middle">AWS</text><text class="sv-t" x="90" y="247" text-anchor="middle">Glue</text><rect class="sv-boxg" x="160" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="231" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="247" text-anchor="middle">EMR</text><rect class="sv-box" x="450" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="175" text-anchor="middle">Govern and Orchestrate</text><rect class="sv-boxg" x="470" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="231" text-anchor="middle">AWS Lake</text><text class="sv-t" x="530" y="247" text-anchor="middle">Formation</text><rect class="sv-boxg" x="600" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="660" y="231" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="247" text-anchor="middle">Pipeline</text><rect class="sv-box" x="10" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="315" text-anchor="middle">Query and Search</text><rect class="sv-boxg" x="30" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="387" text-anchor="middle">Athena</text><rect class="sv-boxg" x="160" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="387" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="290" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="350" y="363" text-anchor="middle">Amazon</text><text class="sv-t" x="350" y="379" text-anchor="middle">OpenSearch</text><text class="sv-t" x="350" y="395" text-anchor="middle">Service</text><rect class="sv-box" x="450" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="315" text-anchor="middle">Visualize and Share</text><rect class="sv-boxg" x="470" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="387" text-anchor="middle">Quick</text><rect class="sv-boxg" x="600" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="660" y="371" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="387" text-anchor="middle">Exchange</text><rect x="10" y="10" width="420" height="130" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
+    <svg viewBox="0 0 880 440" style="min-width:1084px" role="img" aria-label="Map of AWS analytics services in six groups: ingest and stream, store, catalog and process, govern and orchestrate, query and search, and visualize and share. Amazon MSK, the topic of this lesson, is highlighted in orange."><rect class="sv-box" x="10" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="35" text-anchor="middle">Ingest and Stream</text><rect class="sv-boxg" x="30" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="107" text-anchor="middle">Kinesis</text><rect class="sv-boxw" x="160" y="60" width="120" height="68" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="220" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="107" text-anchor="middle">MSK</text><rect class="sv-box" x="450" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="35" text-anchor="middle">Store</text><rect class="sv-boxg" x="470" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="107" text-anchor="middle">S3</text><rect class="sv-box" x="10" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="175" text-anchor="middle">Catalog and Process</text><rect class="sv-boxg" x="30" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="231" text-anchor="middle">AWS</text><text class="sv-t" x="90" y="247" text-anchor="middle">Glue</text><rect class="sv-boxg" x="160" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="231" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="247" text-anchor="middle">EMR</text><rect class="sv-box" x="450" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="175" text-anchor="middle">Govern and Orchestrate</text><rect class="sv-boxg" x="470" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="231" text-anchor="middle">AWS Lake</text><text class="sv-t" x="530" y="247" text-anchor="middle">Formation</text><rect class="sv-boxg" x="600" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="660" y="231" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="247" text-anchor="middle">Pipeline</text><rect class="sv-box" x="10" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="315" text-anchor="middle">Query and Search</text><rect class="sv-boxg" x="30" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="387" text-anchor="middle">Athena</text><rect class="sv-boxg" x="160" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="387" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="290" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="350" y="363" text-anchor="middle">Amazon</text><text class="sv-t" x="350" y="379" text-anchor="middle">OpenSearch</text><text class="sv-t" x="350" y="395" text-anchor="middle">Service</text><rect class="sv-box" x="450" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="315" text-anchor="middle">Visualize and Share</text><rect class="sv-boxg" x="470" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="387" text-anchor="middle">Quick</text><rect class="sv-boxg" x="600" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="660" y="371" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="387" text-anchor="middle">Exchange</text><rect x="10" y="10" width="420" height="130" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
     </div>
     <figcaption>Image 0a — AWS analytics services by stage. Amazon MSK, the topic of this lesson, is highlighted (Original diagram for this course.)</figcaption>
   </figure>
@@ -214,9 +215,9 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <ol>
     <li>Define Apache Kafka and Amazon MSK, and identify the Kafka concepts of producer, topic, partition, broker, and consumer.</li>
     <li>Describe how Amazon MSK works, including its brokers, its metadata nodes, and its failure recovery.</li>
-    <li>Differentiate MSK Provisioned with Standard brokers, MSK Provisioned with Express brokers, and MSK Serverless.</li>
     <li>Explain how MSK provides high availability, and what MSK Connect, MSK Replicator, and the AWS Glue Schema Registry do.</li>
     <li>Use the MSK security controls: networking, authentication, authorization, and encryption.</li>
+    <li>Differentiate MSK Provisioned with Standard brokers, MSK Provisioned with Express brokers, and MSK Serverless.</li>
     <li>Differentiate Amazon MSK from Amazon Kinesis Data Streams.</li>
     <li>Select Amazon MSK or another streaming service for a stated requirement.</li>
     <li>Design a streaming ingestion solution that uses Amazon MSK and its consumers.</li>
@@ -237,6 +238,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>EKS</td><td>Amazon Elastic Kubernetes Service</td></tr>
       <tr><td>ETL</td><td>Extract, transform, and load</td></tr>
       <tr><td>FIFO</td><td>First in, first out</td></tr>
+      <tr><td>GB</td><td>Gigabyte</td></tr>
       <tr><td>IAM</td><td>AWS Identity and Access Management</td></tr>
       <tr><td>IoT</td><td>Internet of Things</td></tr>
       <tr><td>IP</td><td>Internet Protocol</td></tr>
@@ -273,6 +275,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>1.1 Introduction to Amazon MSK</h2>
+  <p>Amazon MSK has these main characteristics:</p>
   <ul>
     <li><strong>Amazon Managed Streaming for Apache Kafka (Amazon MSK)</strong> is a fully managed service that lets you build and run applications that use Apache Kafka to process streaming data.</li>
     <li>It runs open-source versions of Apache Kafka. Existing applications, tools, and plugins from the Kafka community work without changes to the application code.</li>
@@ -282,6 +285,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>1.2 Apache Kafka Concepts</h2>
+  <p>Apache Kafka uses these five concepts:</p>
   <ul>
     <li>A <strong>producer</strong> is an application that writes records to a topic.</li>
     <li>A <strong>topic</strong> is a named stream of records, such as <code>orders</code>. A topic is split into partitions.</li>
@@ -291,7 +295,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 860 300" role="img" aria-label="Apache Kafka concepts. Producers write records to a topic. The topic is split into three partitions that live on three different brokers, and each partition is replicated on another broker. A consumer group reads the partitions, and each consumer reads at its own rate."><rect class="sv-box" x="10" y="100" width="120" height="84" rx="6"/><text class="sv-t" x="70" y="138" text-anchor="middle">Producers</text><text class="sv-t" x="70" y="154" text-anchor="middle">(your code)</text><rect class="sv-dash" x="190" y="20" width="470" height="260" rx="8"/><text class="sv-tb" x="425" y="46" text-anchor="middle">Topic: orders</text><rect class="sv-boxb" x="215" y="62" width="420" height="56" rx="6"/><text class="sv-t" x="425" y="86" text-anchor="middle">Partition 0</text><text class="sv-t" x="425" y="102" text-anchor="middle">Leader on Broker 1, copy on Broker 2</text><rect class="sv-boxb" x="215" y="132" width="420" height="56" rx="6"/><text class="sv-t" x="425" y="156" text-anchor="middle">Partition 1</text><text class="sv-t" x="425" y="172" text-anchor="middle">Leader on Broker 2, copy on Broker 3</text><rect class="sv-boxb" x="215" y="202" width="420" height="56" rx="6"/><text class="sv-t" x="425" y="226" text-anchor="middle">Partition 2</text><text class="sv-t" x="425" y="242" text-anchor="middle">Leader on Broker 3, copy on Broker 1</text><rect class="sv-boxw" x="720" y="100" width="130" height="84" rx="6"/><text class="sv-t" x="785" y="130" text-anchor="middle">Consumer group</text><text class="sv-t" x="785" y="145" text-anchor="middle">Each consumer</text><text class="sv-t" x="785" y="160" text-anchor="middle">reads its own pace</text><line class="sv-line" x1="130" y1="142" x2="181" y2="142"/><polygon class="sv-arrow" points="190,142 180,137 180,147"/><line class="sv-line" x1="660" y1="142" x2="711" y2="142"/><polygon class="sv-arrow" points="720,142 710,137 710,147"/></svg>
+    <svg viewBox="0 0 860 300" style="min-width:1059px" role="img" aria-label="Apache Kafka concepts. Producers write records to a topic. The topic is split into three partitions that live on three different brokers, and each partition is replicated on another broker. A consumer group reads the partitions, and each consumer reads at its own rate."><rect class="sv-box" x="10" y="100" width="120" height="84" rx="6"/><text class="sv-t" x="70" y="138" text-anchor="middle">Producers</text><text class="sv-t" x="70" y="154" text-anchor="middle">(your code)</text><rect class="sv-dash" x="190" y="20" width="470" height="260" rx="8"/><text class="sv-tb" x="425" y="46" text-anchor="middle">Topic: orders</text><rect class="sv-boxb" x="215" y="62" width="420" height="56" rx="6"/><text class="sv-t" x="425" y="86" text-anchor="middle">Partition 0</text><text class="sv-t" x="425" y="102" text-anchor="middle">Leader on Broker 1, copy on Broker 2</text><rect class="sv-boxb" x="215" y="132" width="420" height="56" rx="6"/><text class="sv-t" x="425" y="156" text-anchor="middle">Partition 1</text><text class="sv-t" x="425" y="172" text-anchor="middle">Leader on Broker 2, copy on Broker 3</text><rect class="sv-boxb" x="215" y="202" width="420" height="56" rx="6"/><text class="sv-t" x="425" y="226" text-anchor="middle">Partition 2</text><text class="sv-t" x="425" y="242" text-anchor="middle">Leader on Broker 3, copy on Broker 1</text><rect class="sv-boxw" x="720" y="100" width="130" height="84" rx="6"/><text class="sv-t" x="785" y="130" text-anchor="middle">Consumer group</text><text class="sv-t" x="785" y="145" text-anchor="middle">Each consumer</text><text class="sv-t" x="785" y="160" text-anchor="middle">reads its own pace</text><line class="sv-line" x1="130" y1="142" x2="181" y2="142"/><polygon class="sv-arrow" points="190,142 180,137 180,147"/><line class="sv-line" x1="660" y1="142" x2="711" y2="142"/><polygon class="sv-arrow" points="720,142 710,137 710,147"/></svg>
     </div>
     <figcaption>Image 1a — Producers write to a topic that is split into partitions on several brokers, and a consumer group reads the partitions (Original diagram for this course.)</figcaption>
   </figure>
@@ -306,11 +310,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Cluster operations</td><td>The control-plane operations: create, update, and delete clusters, view their properties, and change the number and type of brokers.</td></tr>
       </tbody>
   </table></div>
+  <p>MSK handles a failed broker in this way:</p>
   <ul>
     <li>When MSK detects a broker failure, it mitigates the failure or replaces the unhealthy broker with a new one. It reuses the storage of the old broker where possible, and the producers and consumers keep using the same broker IP addresses.</li>
   </ul>
 
   <h2>1.4 MSK in the Streaming Pipeline</h2>
+  <p>MSK works with other services in a streaming pipeline in these ways:</p>
   <ul>
     <li>MSK sits in the <strong>ingestion</strong> stage, next to Amazon Kinesis Data Streams. Sources include website click streams, IoT devices, banking transactions, and metrics and logs.</li>
     <li>The <strong>consumers</strong> that process the stream include Amazon Managed Service for Apache Flink, AWS Glue streaming ETL jobs, AWS Lambda (lesson 273.1), and applications on Amazon EC2, Amazon ECS (lesson 273.5), and Amazon EKS.</li>
@@ -345,12 +351,11 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.5 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company runs Apache Kafka on Amazon EC2 for real-time ingestion, and many applications use Kafka producers and consumers. The company wants a managed service on AWS, and it does not want to change the application code. Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Amazon Kinesis Data Streams, with new producer code in each application.</li>
-      <li><strong>B.</strong> An Amazon SQS (lesson 273.3) FIFO queue, with a new consumer library in each application.</li>
-      <li><strong>C.</strong> Amazon MSK, with the existing Kafka clients and tools.</li>
+      <li><strong>B.</strong> An Amazon SQS (lesson 273.3) FIFO queue, with new consumer code in each application.</li>
+      <li><strong>C.</strong> Amazon MSK, with the existing Kafka producers, consumers, and tools in place.</li>
       <li><strong>D.</strong> Amazon Data Firehose, with a Lambda function that transforms the data.</li>
       </ul>
     <details>
@@ -395,11 +400,10 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>2.1 MSK Provisioned: Standard and Express Brokers</h2>
+  <p>MSK Provisioned works as follows:</p>
   <ul>
     <li><strong>MSK Provisioned</strong> clusters have broker instances that you choose. You pick the broker type, the instance size, and the number of brokers in each Availability Zone.</li>
     <li>MSK Provisioned offers two broker types, <strong>Standard brokers</strong> and <strong>Express brokers</strong>.</li>
-  </ul>
-  <ul>
     <li>Standard brokers can also use <strong>tiered storage</strong>, a low-cost tier for older data. It has its own storage and retrieval charges (3.6).</li>
   </ul>
   <div class="tw"><table>
@@ -414,6 +418,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </table></div>
 
   <h2>2.2 MSK Serverless</h2>
+  <p>MSK Serverless works as follows:</p>
   <ul>
     <li><strong>MSK Serverless</strong> is a cluster type that runs Apache Kafka without you managing or scaling the cluster capacity.</li>
     <li>It automatically provisions and scales capacity and manages the partitions in your topics, so you do not need to right-size the cluster.</li>
@@ -434,6 +439,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </table></div>
 
   <h2>2.4 High Availability</h2>
+  <p>MSK keeps a cluster available in these ways:</p>
   <ul>
     <li>You choose two or three Availability Zones for Standard brokers, and three for Express brokers. Each zone has at least one broker. AWS recommends three zones for high availability, and it is the default.</li>
     <li>MSK uses Apache Kafka <strong>leader-follower replication</strong> to copy the data between brokers. A broker in another zone holds a copy of each partition.</li>
@@ -442,18 +448,20 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 860 340" role="img" aria-label="An Amazon MSK cluster in a VPC. Three Availability Zones each hold a subnet with one broker. Leader-follower replication keeps copies of each partition in other zones. MSK manages ZooKeeper nodes or KRaft controllers for the cluster metadata. Producers write to the brokers and consumers read from them."><rect class="sv-box" x="10" y="115" width="110" height="70" rx="6"/><text class="sv-t" x="65" y="146" text-anchor="middle">Producers</text><rect class="sv-dash" x="150" y="10" width="560" height="320" rx="8"/><text class="sv-tb" x="430" y="32" text-anchor="middle">Your VPC</text><rect class="sv-boxb" x="170" y="46" width="160" height="170" rx="6"/><text class="sv-tb" x="250" y="70" text-anchor="middle">Availability Zone A</text><text class="sv-tm" x="250" y="90" text-anchor="middle">Subnet</text><rect class="sv-boxg" x="190" y="108" width="120" height="64" rx="6"/><text class="sv-t" x="250" y="136" text-anchor="middle">Broker 1</text><text class="sv-t" x="250" y="152" text-anchor="middle">Topic partitions</text><rect class="sv-boxb" x="350" y="46" width="160" height="170" rx="6"/><text class="sv-tb" x="430" y="70" text-anchor="middle">Availability Zone B</text><text class="sv-tm" x="430" y="90" text-anchor="middle">Subnet</text><rect class="sv-boxg" x="370" y="108" width="120" height="64" rx="6"/><text class="sv-t" x="430" y="136" text-anchor="middle">Broker 2</text><text class="sv-t" x="430" y="152" text-anchor="middle">Topic partitions</text><rect class="sv-boxb" x="530" y="46" width="160" height="170" rx="6"/><text class="sv-tb" x="610" y="70" text-anchor="middle">Availability Zone C</text><text class="sv-tm" x="610" y="90" text-anchor="middle">Subnet</text><rect class="sv-boxg" x="550" y="108" width="120" height="64" rx="6"/><text class="sv-t" x="610" y="136" text-anchor="middle">Broker 3</text><text class="sv-t" x="610" y="152" text-anchor="middle">Topic partitions</text><text class="sv-tm" x="430" y="238" text-anchor="middle">Leader-follower replication keeps copies of each partition in other zones.</text><rect class="sv-box" x="170" y="256" width="520" height="56" rx="6"/><text class="sv-t" x="430" y="280" text-anchor="middle">ZooKeeper nodes or KRaft controllers</text><text class="sv-t" x="430" y="296" text-anchor="middle">Cluster metadata, managed by MSK</text><rect class="sv-box" x="740" y="115" width="110" height="70" rx="6"/><text class="sv-t" x="795" y="146" text-anchor="middle">Consumers</text><line class="sv-line" x1="120" y1="150" x2="141" y2="150"/><polygon class="sv-arrow" points="150,150 140,145 140,155"/><line class="sv-line" x1="710" y1="150" x2="731" y2="150"/><polygon class="sv-arrow" points="740,150 730,145 730,155"/></svg>
+    <svg viewBox="0 0 860 340" style="min-width:1059px" role="img" aria-label="An Amazon MSK cluster in a VPC. Three Availability Zones each hold a subnet with one broker. Leader-follower replication keeps copies of each partition in other zones. MSK manages ZooKeeper nodes or KRaft controllers for the cluster metadata. Producers write to the brokers and consumers read from them."><rect class="sv-box" x="10" y="115" width="110" height="70" rx="6"/><text class="sv-t" x="65" y="146" text-anchor="middle">Producers</text><rect class="sv-dash" x="150" y="10" width="560" height="320" rx="8"/><text class="sv-tb" x="430" y="32" text-anchor="middle">Your VPC</text><rect class="sv-boxb" x="170" y="46" width="160" height="170" rx="6"/><text class="sv-tb" x="250" y="70" text-anchor="middle">Availability Zone A</text><text class="sv-tm" x="250" y="90" text-anchor="middle">Subnet</text><rect class="sv-boxg" x="190" y="108" width="120" height="64" rx="6"/><text class="sv-t" x="250" y="136" text-anchor="middle">Broker 1</text><text class="sv-t" x="250" y="152" text-anchor="middle">Topic partitions</text><rect class="sv-boxb" x="350" y="46" width="160" height="170" rx="6"/><text class="sv-tb" x="430" y="70" text-anchor="middle">Availability Zone B</text><text class="sv-tm" x="430" y="90" text-anchor="middle">Subnet</text><rect class="sv-boxg" x="370" y="108" width="120" height="64" rx="6"/><text class="sv-t" x="430" y="136" text-anchor="middle">Broker 2</text><text class="sv-t" x="430" y="152" text-anchor="middle">Topic partitions</text><rect class="sv-boxb" x="530" y="46" width="160" height="170" rx="6"/><text class="sv-tb" x="610" y="70" text-anchor="middle">Availability Zone C</text><text class="sv-tm" x="610" y="90" text-anchor="middle">Subnet</text><rect class="sv-boxg" x="550" y="108" width="120" height="64" rx="6"/><text class="sv-t" x="610" y="136" text-anchor="middle">Broker 3</text><text class="sv-t" x="610" y="152" text-anchor="middle">Topic partitions</text><text class="sv-tm" x="430" y="238" text-anchor="middle">Leader-follower replication keeps copies of each partition in other zones.</text><rect class="sv-box" x="170" y="256" width="520" height="56" rx="6"/><text class="sv-t" x="430" y="280" text-anchor="middle">ZooKeeper nodes or KRaft controllers</text><text class="sv-t" x="430" y="296" text-anchor="middle">Cluster metadata, managed by MSK</text><rect class="sv-box" x="740" y="115" width="110" height="70" rx="6"/><text class="sv-t" x="795" y="146" text-anchor="middle">Consumers</text><line class="sv-line" x1="120" y1="150" x2="141" y2="150"/><polygon class="sv-arrow" points="150,150 140,145 140,155"/><line class="sv-line" x1="710" y1="150" x2="731" y2="150"/><polygon class="sv-arrow" points="740,150 730,145 730,155"/></svg>
     </div>
     <figcaption>Image 2a — An Amazon MSK cluster with a broker in each of three Availability Zones in one VPC (Original diagram for this course.)</figcaption>
   </figure>
 
   <h2>2.5 MSK Connect</h2>
+  <p>These points explain Kafka Connect and MSK Connect:</p>
   <ul>
     <li><strong>Kafka Connect</strong> is an open-source part of Apache Kafka. It connects Kafka with external systems, such as databases, key-value stores, search indexes, and file systems.</li>
     <li><strong>MSK Connect</strong> runs Kafka Connect connectors as a managed feature. Use it to stream data to and from your Kafka cluster without building the integration yourself.</li>
   </ul>
 
   <h2>2.6 MSK Replicator and Schema Registry</h2>
+  <p>These two features cover data copies and schemas:</p>
   <ul>
     <li><strong>MSK Replicator</strong> replicates data reliably across MSK Provisioned clusters, in the same Region or in different Regions. Use it for disaster recovery and for moving data between clusters.</li>
     <li>Apache Kafka clients can use the <strong>AWS Glue Schema Registry</strong>, a serverless feature of AWS Glue, at no additional charge. It manages and enforces the schemas of the records.</li>
@@ -483,11 +491,10 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>2.7 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company needs Apache Kafka for a workload with sudden, unpredictable spikes. The team does not want to choose broker sizes or manage the cluster capacity. Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> MSK Provisioned with Standard brokers, sized for the highest peak.</li>
-      <li><strong>B.</strong> Amazon MSK Serverless.</li>
+      <li><strong>B.</strong> Amazon MSK Serverless, with capacity that MSK scales for you.</li>
       <li><strong>C.</strong> Apache Kafka on EC2 instances in an Auto Scaling group.</li>
       <li><strong>D.</strong> MSK Provisioned with Express brokers, resized by hand for each spike.</li>
       </ul>
@@ -533,6 +540,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>3.1 Networking</h2>
+  <p>These controls protect the network path to the cluster:</p>
   <ul>
     <li>An MSK cluster runs in your <strong>VPC</strong>, with a subnet in each Availability Zone.</li>
     <li><strong>Security groups</strong> on the cluster’s network interfaces control who can connect and communicate with the cluster.</li>
@@ -552,6 +560,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </table></div>
 
   <h2>3.3 Authorization</h2>
+  <p>These rules apply to authorization:</p>
   <ul>
     <li>With <strong>IAM access control</strong>, one IAM policy controls both the authentication and the Kafka actions, such as listing topics or writing to a topic. You do not manage Kafka access control lists.</li>
     <li>With SASL/SCRAM and mutual TLS, you use Apache Kafka <strong>access control lists</strong> to control what each client can do.</li>
@@ -559,12 +568,14 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>3.4 Encryption</h2>
+  <p>MSK encrypts the data in two places:</p>
   <ul>
     <li><strong>In transit:</strong> MSK supports TLS between the clients and the brokers, and between the brokers. The client-broker setting can be TLS only, TLS and plaintext, or plaintext. Choose TLS only for sensitive data.</li>
     <li><strong>At rest:</strong> MSK encrypts the data on the broker volumes with AWS KMS. If you do not specify a key, MSK creates one for you, and you can choose your own key.</li>
   </ul>
 
   <h2>3.5 Monitoring</h2>
+  <p>MSK provides these monitoring options:</p>
   <ul>
     <li>MSK publishes cluster and broker metrics to Amazon CloudWatch (lesson 274.1).</li>
     <li>You can deliver the broker logs to Amazon CloudWatch Logs (lesson 274.2), Amazon S3, or Amazon Data Firehose. By default, the logs are at the INFO level. MSK API calls are logged in AWS CloudTrail.</li>
@@ -581,6 +592,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Serverless</td><td>An hourly rate for the cluster, an hourly rate for each partition, a per-GB rate for the data that producers write and consumers read, and the storage that you use.</td></tr>
       </tbody>
   </table></div>
+  <p>Other MSK features and data transfer have their own charges:</p>
   <ul>
     <li>MSK Connect is billed by connector worker hours. MSK Replicator is billed by the hour for each Replicator and by the GB that it processes, plus cross-Region data transfer. Private connectivity, powered by AWS PrivateLink, has an hourly charge and a per-GB charge.</li>
     <li>You are not charged for data transfer for replication between brokers, or between the metadata nodes and the brokers. Standard AWS data transfer charges apply to data that goes in and out of the cluster.</li>
@@ -588,7 +600,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
     <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 920 534" role="img" aria-label="Layers of protection for Amazon MSK, from Kafka client to MSK cluster: Networking: The cluster runs in your VPC, security groups control access, and public access stays off; Authentication: IAM access control, SASL/SCRAM, or mutual TLS; Authorization: One IAM policy with IAM access control, or Apache Kafka access control lists; Encryption: TLS in transit, and AWS KMS at rest; Monitoring: CloudWatch metrics and logs: storage use, broker CPU use, and consumer lag."><defs><marker id="ar27213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="310" y="10" width="300" height="40" rx="6"/><text class="sv-tb" x="460" y="35" text-anchor="middle">Kafka client</text><line class="sv-line" x1="460" y1="50" x2="460" y2="70" marker-end="url(#ar27213)"/><rect class="sv-box" x="60" y="74" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="98">Networking</text><text class="sv-t" x="76" y="118">The cluster runs in your VPC, security groups control access, and public access stays off</text><line class="sv-line" x1="460" y1="132" x2="460" y2="152" marker-end="url(#ar27213)"/><rect class="sv-box" x="60" y="156" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="180">Authentication</text><text class="sv-t" x="76" y="200">IAM access control, SASL/SCRAM, or mutual TLS</text><line class="sv-line" x1="460" y1="214" x2="460" y2="234" marker-end="url(#ar27213)"/><rect class="sv-box" x="60" y="238" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="262">Authorization</text><text class="sv-t" x="76" y="282">One IAM policy with IAM access control, or Apache Kafka access control lists</text><line class="sv-line" x1="460" y1="296" x2="460" y2="316" marker-end="url(#ar27213)"/><rect class="sv-box" x="60" y="320" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="344">Encryption</text><text class="sv-t" x="76" y="364">TLS in transit, and AWS KMS at rest</text><line class="sv-line" x1="460" y1="378" x2="460" y2="398" marker-end="url(#ar27213)"/><rect class="sv-box" x="60" y="402" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="426">Monitoring</text><text class="sv-t" x="76" y="446">CloudWatch metrics and logs: storage use, broker CPU use, and consumer lag</text><line class="sv-line" x1="460" y1="460" x2="460" y2="480" marker-end="url(#ar27213)"/><rect class="sv-boxg" x="310" y="484" width="300" height="40" rx="6"/><text class="sv-tb" x="460" y="509" text-anchor="middle">MSK cluster</text></svg>
+    <svg viewBox="0 0 920 534" style="min-width:1133px" role="img" aria-label="Layers of protection for Amazon MSK, from Kafka client to MSK cluster: Networking: The cluster runs in your VPC, security groups control access, and public access stays off; Authentication: IAM access control, SASL/SCRAM, or mutual TLS; Authorization: One IAM policy with IAM access control, or Apache Kafka access control lists; Encryption: TLS in transit, and AWS KMS at rest; Monitoring: CloudWatch metrics and logs: storage use, broker CPU use, and consumer lag."><defs><marker id="ar27213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxb" x="310" y="10" width="300" height="40" rx="6"/><text class="sv-tb" x="460" y="35" text-anchor="middle">Kafka client</text><line class="sv-line" x1="460" y1="50" x2="460" y2="70" marker-end="url(#ar27213)"/><rect class="sv-box" x="60" y="74" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="98">Networking</text><text class="sv-t" x="76" y="118">The cluster runs in your VPC, security groups control access, and public access stays off</text><line class="sv-line" x1="460" y1="132" x2="460" y2="152" marker-end="url(#ar27213)"/><rect class="sv-box" x="60" y="156" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="180">Authentication</text><text class="sv-t" x="76" y="200">IAM access control, SASL/SCRAM, or mutual TLS</text><line class="sv-line" x1="460" y1="214" x2="460" y2="234" marker-end="url(#ar27213)"/><rect class="sv-box" x="60" y="238" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="262">Authorization</text><text class="sv-t" x="76" y="282">One IAM policy with IAM access control, or Apache Kafka access control lists</text><line class="sv-line" x1="460" y1="296" x2="460" y2="316" marker-end="url(#ar27213)"/><rect class="sv-box" x="60" y="320" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="344">Encryption</text><text class="sv-t" x="76" y="364">TLS in transit, and AWS KMS at rest</text><line class="sv-line" x1="460" y1="378" x2="460" y2="398" marker-end="url(#ar27213)"/><rect class="sv-box" x="60" y="402" width="800" height="58" rx="6"/><text class="sv-tb" x="76" y="426">Monitoring</text><text class="sv-t" x="76" y="446">CloudWatch metrics and logs: storage use, broker CPU use, and consumer lag</text><line class="sv-line" x1="460" y1="460" x2="460" y2="480" marker-end="url(#ar27213)"/><rect class="sv-boxg" x="310" y="484" width="300" height="40" rx="6"/><text class="sv-tb" x="460" y="509" text-anchor="middle">MSK cluster</text></svg>
     </div>
     <figcaption>Image 3a &mdash; Layers of protection for Amazon MSK. (Original diagram for this course.)</figcaption>
   </figure>
@@ -620,12 +632,11 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>3.7 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company runs Kafka clients on Amazon EC2 instances and in AWS Lambda functions. The company wants the clients to authenticate and be authorized with IAM roles and policies, with no separate user names, certificates, or Kafka access control lists to manage. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> SASL/SCRAM, with one secret for each user.</li>
+      <li><strong>A.</strong> SASL/SCRAM, with one user name and one secret for each user.</li>
       <li><strong>B.</strong> Mutual TLS, with one client certificate for each application.</li>
-      <li><strong>C.</strong> Unauthenticated access, limited only by security groups.</li>
+      <li><strong>C.</strong> Unauthenticated access, with the cluster protected by security groups.</li>
       <li><strong>D.</strong> IAM access control for Amazon MSK, with IAM roles for the clients.</li>
       </ul>
     <details>
@@ -675,12 +686,14 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>4.2 When to Use Each Service</h2>
   <h3>4.2.1 Use Amazon MSK When</h3>
+  <p>Choose Amazon MSK in these situations:</p>
   <ul>
     <li>Applications already use Apache Kafka, and you want to keep the clients, the tools, and the code.</li>
     <li>You want the open-source Kafka ecosystem, such as Kafka Connect.</li>
     <li>You want portability: the same Kafka APIs on AWS and elsewhere.</li>
   </ul>
   <h3>4.2.2 Use Another Service When</h3>
+  <p>Choose another service in these cases:</p>
   <ul>
     <li><strong>Amazon Kinesis Data Streams:</strong> you are building a new application on AWS and you do not need Kafka compatibility.</li>
     <li><strong>Amazon SQS or Amazon SNS (lesson 273.3):</strong> you need a simple message queue or notifications, not a replayable stream.</li>
@@ -726,7 +739,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 <section class="tab" id="tab5" role="tabpanel" aria-labelledby="b5">
   <h1 class="tabh">5. Knowledge Check</h1>
 
-  <p>Answer each question in your own words before you open the model answer. The questions were written for this course.</p>
+  <p>Answer each question in your own words before you open the model answer. These questions are not AWS exam questions.</p>
 
   <details>
     <summary>Question 1: Explain what Amazon MSK is, and what stays the same for the applications that already use Apache Kafka.</summary>
@@ -742,19 +755,19 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <details>
     <summary>Question 3: Compare MSK Provisioned with Standard brokers, MSK Provisioned with Express brokers, and MSK Serverless, and say when you would choose each one.</summary>
-    <p><em>Maps to:</em> Objective 3 (Analysis).</p>
+    <p><em>Maps to:</em> Objective 5 (Analysis).</p>
     <p>With Standard brokers, you choose the broker size, you provision the storage, and you can use custom configurations. Choose them for steady workloads that need control. With Express brokers, you choose the broker size, MSK manages the storage and always replicates across three Availability Zones, and you get higher throughput and faster scaling. Choose them for demanding workloads with less to manage. With MSK Serverless, MSK manages the capacity and scales the compute and the storage. Choose it for variable workloads and small clusters.</p>
   </details>
 
   <details>
     <summary>Question 4: Explain how an MSK cluster stays available when a zone fails, and name the features for copying data to another Region and for connecting Kafka to databases.</summary>
-    <p><em>Maps to:</em> Objective 4 (Comprehension).</p>
+    <p><em>Maps to:</em> Objective 3 (Comprehension).</p>
     <p>The cluster has brokers in up to three Availability Zones, and Kafka leader-follower replication keeps copies of each partition on brokers in other zones. MSK detects common failures and replaces an unhealthy broker, and the clients keep using the same broker addresses. MSK Replicator replicates data between MSK Provisioned clusters in the same or different Regions. MSK Connect runs Kafka Connect connectors to stream data to and from databases and other systems.</p>
   </details>
 
   <details>
     <summary>Question 5: FlashCart clients run on Amazon EC2 and AWS Lambda. Describe how you would secure the MSK cluster.</summary>
-    <p><em>Maps to:</em> Objective 5 (Application).</p>
+    <p><em>Maps to:</em> Objective 4 (Application).</p>
     <p>Place the cluster in private subnets of a VPC, turn off public access, and use security groups to allow only the client networks. Use IAM access control so that the clients authenticate with IAM roles, and write IAM policies that allow only the topics and actions that each client needs. Set the client-broker encryption to TLS only, and use AWS KMS for encryption at rest. Send the broker logs to Amazon CloudWatch Logs, and watch the metrics in Amazon CloudWatch.</p>
   </details>
 
@@ -823,3 +836,5 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 <noscript><style>.pager{display:none}.tab{display:block !important;margin-bottom:40px}</style></noscript>
 </body>
 </html>
+
+</body></html>

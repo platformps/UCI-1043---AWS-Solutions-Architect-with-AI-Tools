@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,7 +73,7 @@ p{margin:0 0 12px}
 ul,ol{margin:0 0 14px;padding-left:1.4rem}
 li{margin-bottom:6px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:1em}
 .tw{overflow-x:auto;margin:12px 0 18px;max-width:100%}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -140,7 +141,7 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .lab-box ul li{margin-bottom:10px}
 .lab-box ul li::before{content:"\2192\00a0 ";color:#8a1a1a;font-weight:700}
 .lab-box a.lab-link{color:#00a5a8;font-weight:700;text-decoration:underline}
-code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:1rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 </head>
 <body>
 <div class="wrap">
@@ -180,7 +181,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p>The services in this module so far work on data that you already have. This lesson covers two services at the edges of that work. AWS Data Exchange brings in data that belongs to someone else, such as a market data feed or a weather history. AWS Data Pipeline is an older service that schedules the movement and processing of data between your own systems. Data Exchange is a service to learn for new designs. Data Pipeline is a service to recognize, because it appears in older architectures and in exam questions, and AWS no longer offers it to new customers.</p>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 880 440" role="img" aria-label="Map of AWS analytics services in six groups: ingest and stream, store, catalog and process, govern and orchestrate, query and search, and visualize and share. AWS Data Exchange and AWS Data Pipeline, the topics of this lesson, are highlighted in orange."><rect class="sv-box" x="10" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="35" text-anchor="middle">Ingest and Stream</text><rect class="sv-boxg" x="30" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="107" text-anchor="middle">Kinesis</text><rect class="sv-boxg" x="160" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="107" text-anchor="middle">MSK</text><rect class="sv-box" x="450" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="35" text-anchor="middle">Store</text><rect class="sv-boxg" x="470" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="107" text-anchor="middle">S3</text><rect class="sv-box" x="10" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="175" text-anchor="middle">Catalog and Process</text><rect class="sv-boxg" x="30" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="231" text-anchor="middle">AWS</text><text class="sv-t" x="90" y="247" text-anchor="middle">Glue</text><rect class="sv-boxg" x="160" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="231" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="247" text-anchor="middle">EMR</text><rect class="sv-box" x="450" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="175" text-anchor="middle">Govern and Orchestrate</text><rect class="sv-boxg" x="470" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="231" text-anchor="middle">AWS Lake</text><text class="sv-t" x="530" y="247" text-anchor="middle">Formation</text><rect class="sv-boxw" x="600" y="200" width="120" height="68" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="660" y="231" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="247" text-anchor="middle">Pipeline</text><rect class="sv-box" x="10" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="315" text-anchor="middle">Query and Search</text><rect class="sv-boxg" x="30" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="387" text-anchor="middle">Athena</text><rect class="sv-boxg" x="160" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="387" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="290" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="350" y="363" text-anchor="middle">Amazon</text><text class="sv-t" x="350" y="379" text-anchor="middle">OpenSearch</text><text class="sv-t" x="350" y="395" text-anchor="middle">Service</text><rect class="sv-box" x="450" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="315" text-anchor="middle">Visualize and Share</text><rect class="sv-boxg" x="470" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="387" text-anchor="middle">Quick</text><rect class="sv-boxw" x="600" y="340" width="120" height="68" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="660" y="371" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="387" text-anchor="middle">Exchange</text><rect x="450" y="150" width="420" height="130" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/><rect x="450" y="290" width="420" height="130" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
+    <svg viewBox="0 0 880 440" style="min-width:1084px" role="img" aria-label="Map of AWS analytics services in six groups: ingest and stream, store, catalog and process, govern and orchestrate, query and search, and visualize and share. AWS Data Exchange and AWS Data Pipeline, the topics of this lesson, are highlighted in orange."><rect class="sv-box" x="10" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="35" text-anchor="middle">Ingest and Stream</text><rect class="sv-boxg" x="30" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="107" text-anchor="middle">Kinesis</text><rect class="sv-boxg" x="160" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="107" text-anchor="middle">MSK</text><rect class="sv-box" x="450" y="10" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="10" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="35" text-anchor="middle">Store</text><rect class="sv-boxg" x="470" y="60" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="91" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="107" text-anchor="middle">S3</text><rect class="sv-box" x="10" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="175" text-anchor="middle">Catalog and Process</text><rect class="sv-boxg" x="30" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="231" text-anchor="middle">AWS</text><text class="sv-t" x="90" y="247" text-anchor="middle">Glue</text><rect class="sv-boxg" x="160" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="231" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="247" text-anchor="middle">EMR</text><rect class="sv-box" x="450" y="150" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="150" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="175" text-anchor="middle">Govern and Orchestrate</text><rect class="sv-boxg" x="470" y="200" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="231" text-anchor="middle">AWS Lake</text><text class="sv-t" x="530" y="247" text-anchor="middle">Formation</text><rect class="sv-boxw" x="600" y="200" width="120" height="68" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="660" y="231" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="247" text-anchor="middle">Pipeline</text><rect class="sv-box" x="10" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="10" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="220" y="315" text-anchor="middle">Query and Search</text><rect class="sv-boxg" x="30" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="90" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="90" y="387" text-anchor="middle">Athena</text><rect class="sv-boxg" x="160" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="220" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="220" y="387" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="290" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="350" y="363" text-anchor="middle">Amazon</text><text class="sv-t" x="350" y="379" text-anchor="middle">OpenSearch</text><text class="sv-t" x="350" y="395" text-anchor="middle">Service</text><rect class="sv-box" x="450" y="290" width="420" height="130" rx="4"/><rect class="sv-boxb" x="450" y="290" width="420" height="38" rx="4"/><text class="sv-tb" x="660" y="315" text-anchor="middle">Visualize and Share</text><rect class="sv-boxg" x="470" y="340" width="120" height="68" rx="6"/><text class="sv-t" x="530" y="371" text-anchor="middle">Amazon</text><text class="sv-t" x="530" y="387" text-anchor="middle">Quick</text><rect class="sv-boxw" x="600" y="340" width="120" height="68" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="660" y="371" text-anchor="middle">AWS Data</text><text class="sv-t" x="660" y="387" text-anchor="middle">Exchange</text><rect x="450" y="150" width="420" height="130" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/><rect x="450" y="290" width="420" height="130" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
     </div>
     <figcaption>Image 0a — AWS analytics services by stage. AWS Data Exchange and AWS Data Pipeline, the topics of this lesson, are highlighted. (Original diagram for this course.)</figcaption>
   </figure>
@@ -213,12 +214,12 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p>By the end of this lesson, learners will be able to:</p>
   <ol>
     <li>Define AWS Data Exchange, and identify data sets, revisions, assets, data grants, and data products.</li>
-    <li>Differentiate data grants from AWS Marketplace data products, and name the five types of data sets.</li>
-    <li>Explain how a subscriber finds third-party data, receives it, and automates the delivery of new revisions.</li>
     <li>Define AWS Data Pipeline, and identify the pipeline definition, data nodes, activities, schedules, preconditions, and Task Runner.</li>
+    <li>Explain how a subscriber finds third-party data, receives it, and automates the delivery of new revisions.</li>
     <li>Explain why AWS Data Pipeline is in maintenance mode, and name the services that AWS recommends in its place.</li>
-    <li>Choose between AWS Glue, AWS Step Functions, and Amazon Managed Workflows for Apache Airflow for a stated workload.</li>
+    <li>Differentiate data grants from AWS Marketplace data products, and name the five types of data sets.</li>
     <li>Differentiate AWS Data Exchange from other ways of sharing data on AWS.</li>
+    <li>Choose between AWS Glue, AWS Step Functions, and Amazon Managed Workflows for Apache Airflow for a stated workload.</li>
     <li>Design a solution that brings third-party data into a data lake and orchestrates its processing.</li>
   </ol>
 
@@ -236,7 +237,9 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>ETL</td><td>Extract, transform, and load</td></tr>
       <tr><td>ID</td><td>Identifier</td></tr>
       <tr><td>JSON</td><td>JavaScript Object Notation</td></tr>
+      <tr><td>MSK</td><td>Amazon Managed Streaming for Apache Kafka</td></tr>
       <tr><td>MWAA</td><td>Amazon Managed Workflows for Apache Airflow</td></tr>
+      <tr><td>PA</td><td>Practice assignment</td></tr>
       <tr><td>REST</td><td>Representational State Transfer</td></tr>
       <tr><td>S3</td><td>Amazon Simple Storage Service</td></tr>
       <tr><td>SAA-C03</td><td>The exam code for the AWS Certified Solutions Architect – Associate exam</td></tr>
@@ -252,7 +255,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="problem">
     <h2>Problem Statement</h2>
-    <p>FlashCart’s forecasting model improves when it uses outside data, such as weather history and holiday calendars. Vendors sell this data, and an analyst currently receives files by email, checks the licence terms, and uploads each file to Amazon S3 by hand.</p>
+    <p>FlashCart’s forecasting model improves when it uses outside data, such as weather history and holiday calendars. Vendors sell this data, and an analyst currently receives files by email, checks the license terms, and uploads each file to Amazon S3 by hand.</p>
     <p>The vendor files change every week, so the manual work repeats. FlashCart also wants to send a daily sales extract to one supplier’s AWS account, without building its own delivery system.</p>
     <p><strong>Your challenge:</strong></p>
     <ul>
@@ -263,6 +266,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>1.1 Introduction to AWS Data Exchange</h2>
+  <p>These points describe the service:</p>
   <ul>
     <li><strong>AWS Data Exchange</strong> is a service that helps AWS customers share and manage data entitlements from other organizations at scale.</li>
     <li>A data receiver can track and manage all of its data grants and AWS Marketplace data subscriptions in one place.</li>
@@ -273,14 +277,14 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>1.2 The Three Building Blocks</h2>
-  <p>Data is organized in AWS Data Exchange using three building blocks:</p>
+  <p>AWS Data Exchange organizes data into three building blocks:</p>
   <ul>
-    <li><a href="https://docs.aws.amazon.com/data-exchange/latest/userguide/data-sets.html#assets" target="_blank" rel="noopener">Assets</a>: A piece of data.</li>
-    <li><a href="https://docs.aws.amazon.com/data-exchange/latest/userguide/data-sets.html#revisions" target="_blank" rel="noopener">Revisions</a>: A container for one or more assets.</li>
-    <li><a href="https://docs.aws.amazon.com/data-exchange/latest/userguide/data-sets.html#data-sets-concept" target="_blank" rel="noopener">Data sets</a>: A series of one or more revisions.</li>
+    <li><a href="https://docs.aws.amazon.com/data-exchange/latest/userguide/data-sets.html#assets" target="_blank" rel="noopener">Assets</a>: The individual pieces of data, such as a single file.</li>
+    <li><a href="https://docs.aws.amazon.com/data-exchange/latest/userguide/data-sets.html#revisions" target="_blank" rel="noopener">Revisions</a>: A package that groups one or more assets.</li>
+    <li><a href="https://docs.aws.amazon.com/data-exchange/latest/userguide/data-sets.html#data-sets-concept" target="_blank" rel="noopener">Data sets</a>: The complete body of data, built from one or more revisions.</li>
   </ul>
-  <p>These three building blocks form the foundation of the product that you manage using the AWS Data Exchange console or the AWS Data Exchange API.</p>
-  <p>To create, view, update, or delete data sets, you can use the AWS Data Exchange console, the AWS Command Line Interface (AWS CLI), your own REST (Representational State Transfer) client, or one of the AWS SDKs. For more information about programmatically managing AWS Data Exchange data sets, see the <a href="https://docs.aws.amazon.com/data-exchange/latest/apireference" target="_blank" rel="noopener">AWS Data Exchange API Reference</a>.</p>
+  <p>A provider manages these three building blocks in the AWS Data Exchange console or with the AWS Data Exchange API.</p>
+  <p>A provider can also manage data sets from the AWS CLI, from its own REST client, or with an AWS SDK. The <a href="https://docs.aws.amazon.com/data-exchange/latest/apireference" target="_blank" rel="noopener">AWS Data Exchange API Reference</a> describes the programmatic calls.</p>
 
   <h2>1.3 Key Terms</h2>
   <div class="tw"><table>
@@ -306,6 +310,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Good for</td><td>Sharing data with one known organization.</td><td>Selling or buying data in a public catalog.</td></tr>
       </tbody>
   </table></div>
+  <p>Two more points apply to data products and subscriptions:</p>
   <ul>
     <li>AWS Marketplace reviews a data product against its guidelines before it is listed, and it restricts data types that are not permitted.</li>
     <li>A subscriber can also use a <strong>Bring Your Own Subscription (BYOS)</strong> offer, which brings an existing agreement into AWS Data Exchange.</li>
@@ -324,6 +329,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </table></div>
 
   <h2>1.6 The Subscriber Workflow</h2>
+  <p>A subscriber follows these steps:</p>
   <ol>
     <li>Find a data product in the AWS Marketplace catalog, or accept a data grant that a sender made.</li>
     <li>Review the offer, which has the price, the duration, and the data subscription agreement, and subscribe.</li>
@@ -333,12 +339,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ol>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 880 310" role="img" aria-label="How AWS Data Exchange moves data. A provider creates a data set with revisions that hold assets. The provider shares it through a data grant sent to one AWS account, or through an AWS Marketplace product that subscribers buy. The subscriber gets an entitled data set, exports it to Amazon S3, and analyzes it with services such as Amazon Athena and Amazon Redshift. Amazon EventBridge events announce each new revision."><text class="sv-tb" x="440" y="28" text-anchor="middle">Two ways to share: a data grant, or a Marketplace product</text><rect class="sv-box" x="10" y="70" width="170" height="130" rx="6"/><text class="sv-t" x="95" y="108" text-anchor="middle">Data provider</text><text class="sv-t" x="95" y="124" text-anchor="middle"></text><text class="sv-t" x="95" y="140" text-anchor="middle">Data set</text><text class="sv-t" x="95" y="156" text-anchor="middle">Revisions and</text><text class="sv-t" x="95" y="172" text-anchor="middle">assets</text><rect class="sv-boxb" x="250" y="70" width="200" height="130" rx="6"/><text class="sv-t" x="350" y="112" text-anchor="middle">AWS Data Exchange</text><text class="sv-t" x="350" y="128" text-anchor="middle"></text><text class="sv-t" x="350" y="144" text-anchor="middle">Data grant</text><text class="sv-t" x="350" y="160" text-anchor="middle">or Marketplace product</text><text class="sv-t" x="350" y="176" text-anchor="middle">and subscription</text><rect class="sv-boxw" x="520" y="70" width="150" height="130" rx="6"/><text class="sv-t" x="595" y="120" text-anchor="middle">Subscriber or</text><text class="sv-t" x="595" y="136" text-anchor="middle">data receiver</text><text class="sv-t" x="595" y="152" text-anchor="middle"></text><text class="sv-t" x="595" y="168" text-anchor="middle">Entitled</text><text class="sv-t" x="595" y="184" text-anchor="middle">data set</text><rect class="sv-boxg" x="730" y="70" width="140" height="130" rx="6"/><text class="sv-t" x="800" y="112" text-anchor="middle">Amazon S3</text><text class="sv-t" x="800" y="128" text-anchor="middle"></text><text class="sv-t" x="800" y="144" text-anchor="middle">Athena, Redshift,</text><text class="sv-t" x="800" y="160" text-anchor="middle">EMR, SageMaker</text><line class="sv-line" x1="180" y1="135" x2="241" y2="135"/><polygon class="sv-arrow" points="250,135 240,130 240,140"/><line class="sv-line" x1="450" y1="135" x2="511" y2="135"/><polygon class="sv-arrow" points="520,135 510,130 510,140"/><line class="sv-line" x1="670" y1="135" x2="721" y2="135"/><polygon class="sv-arrow" points="730,135 720,130 720,140"/><text class="sv-tm" x="700" y="124" text-anchor="middle">Export</text><text class="sv-tm" x="440" y="250" text-anchor="middle">Amazon EventBridge announces each new revision, so the export to Amazon S3 can run automatically.</text></svg>
+    <svg viewBox="0 0 880 310" style="min-width:1084px" role="img" aria-label="How AWS Data Exchange moves data. A provider creates a data set with revisions that hold assets. The provider shares it through a data grant sent to one AWS account, or through an AWS Marketplace product that subscribers buy. The subscriber gets an entitled data set, exports it to Amazon S3, and analyzes it with services such as Amazon Athena and Amazon Redshift. Amazon EventBridge events announce each new revision."><text class="sv-tb" x="440" y="28" text-anchor="middle">Two ways to share: a data grant, or a Marketplace product</text><rect class="sv-box" x="10" y="70" width="170" height="130" rx="6"/><text class="sv-t" x="95" y="108" text-anchor="middle">Data provider</text><text class="sv-t" x="95" y="124" text-anchor="middle"></text><text class="sv-t" x="95" y="140" text-anchor="middle">Data set</text><text class="sv-t" x="95" y="156" text-anchor="middle">Revisions and</text><text class="sv-t" x="95" y="172" text-anchor="middle">assets</text><rect class="sv-boxb" x="250" y="70" width="200" height="130" rx="6"/><text class="sv-t" x="350" y="112" text-anchor="middle">AWS Data Exchange</text><text class="sv-t" x="350" y="128" text-anchor="middle"></text><text class="sv-t" x="350" y="144" text-anchor="middle">Data grant</text><text class="sv-t" x="350" y="160" text-anchor="middle">or Marketplace product</text><text class="sv-t" x="350" y="176" text-anchor="middle">and subscription</text><rect class="sv-boxw" x="520" y="70" width="150" height="130" rx="6"/><text class="sv-t" x="595" y="120" text-anchor="middle">Subscriber or</text><text class="sv-t" x="595" y="136" text-anchor="middle">data receiver</text><text class="sv-t" x="595" y="152" text-anchor="middle"></text><text class="sv-t" x="595" y="168" text-anchor="middle">Entitled</text><text class="sv-t" x="595" y="184" text-anchor="middle">data set</text><rect class="sv-boxg" x="730" y="70" width="140" height="130" rx="6"/><text class="sv-t" x="800" y="112" text-anchor="middle">Amazon S3</text><text class="sv-t" x="800" y="128" text-anchor="middle"></text><text class="sv-t" x="800" y="144" text-anchor="middle">Athena, Redshift,</text><text class="sv-t" x="800" y="160" text-anchor="middle">EMR, SageMaker</text><line class="sv-line" x1="180" y1="135" x2="241" y2="135"/><polygon class="sv-arrow" points="250,135 240,130 240,140"/><line class="sv-line" x1="450" y1="135" x2="511" y2="135"/><polygon class="sv-arrow" points="520,135 510,130 510,140"/><line class="sv-line" x1="670" y1="135" x2="721" y2="135"/><polygon class="sv-arrow" points="730,135 720,130 720,140"/><text class="sv-tm" x="700" y="124" text-anchor="middle">Export</text><text class="sv-tm" x="440" y="250" text-anchor="middle">Amazon EventBridge announces each new revision, so the export to Amazon S3 can run automatically.</text></svg>
     </div>
     <figcaption>Image 1a — A provider shares a data set, and a subscriber exports it to Amazon S3 for analysis (Original diagram for this course.)</figcaption>
   </figure>
 
   <h2>1.7 Automating New Revisions</h2>
+  <p>New revisions can reach a subscriber without manual work:</p>
   <ul>
     <li>Providers publish new revisions on a schedule, such as a new file every day.</li>
     <li>AWS Data Exchange is integrated with <strong>Amazon EventBridge (lesson 273.3)</strong>. A subscriber with an active subscription receives an event each time the provider publishes a new revision or adds a data set to the product.</li>
@@ -347,14 +354,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>1.8 The Provider Workflow</h2>
+  <p>A provider follows these steps:</p>
   <ol>
     <li>Create a data set, and import assets into a revision, for example from your Amazon S3 buckets.</li>
     <li>Share it with a data grant to a receiver’s AWS account, or publish it as a data product in AWS Marketplace with a public offer.</li>
     <li>Add a new revision each time the data changes. Subscribers receive an event.</li>
   </ol>
-  <ul>
-    <li>You can also work programmatically with the AWS Data Exchange API, and with the AWS Marketplace Catalog API for products.</li>
-  </ul>
+  <p>You can also work programmatically with the AWS Data Exchange API, and with the AWS Marketplace Catalog API for products.</p>
 
   <div class="callout warn">
     <h4>Exam Trap</h4>
@@ -380,13 +386,12 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.9 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company subscribes to a vendor’s daily market data. The vendor publishes a new set of files every day. The company wants the new files in its Amazon S3 bucket every day with no manual work. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Create an Amazon Kinesis (lesson 273.6) data stream, and ask the vendor to write to it.</li>
-      <li><strong>B.</strong> Run AWS DataSync on a schedule against the vendor’s file server.</li>
-      <li><strong>C.</strong> Subscribe to the product in AWS Data Exchange, and use an Amazon EventBridge rule to start an export of each new revision to Amazon S3.</li>
-      <li><strong>D.</strong> Subscribe to the product in AWS Data Exchange, and download each file by hand.</li>
+      <li><strong>A.</strong> Create an Amazon Kinesis (lesson 273.6) data stream, and ask the vendor to write each new daily file to it.</li>
+      <li><strong>B.</strong> Run AWS DataSync on a schedule against the vendor’s file server, and copy the new files to the bucket.</li>
+      <li><strong>C.</strong> Subscribe in AWS Data Exchange, and use an EventBridge rule to export each new revision to Amazon S3.</li>
+      <li><strong>D.</strong> Subscribe to the product in AWS Data Exchange, and download each new file by hand every morning.</li>
       </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -431,6 +436,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>2.1 Introduction to AWS Data Pipeline</h2>
+  <p>These points describe the service and its status:</p>
   <ul>
     <li><strong>AWS Data Pipeline</strong> is a web service that automates the movement and transformation of data.</li>
     <li>You define data-driven workflows, so that a task depends on the successful completion of the tasks before it. Data Pipeline enforces the logic that you set up.</li>
@@ -454,6 +460,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </table></div>
 
   <h2>2.3 How It Works</h2>
+  <p>A pipeline runs in these steps:</p>
   <ol>
     <li>Write a pipeline definition, in the console, in a definition file, or with the API.</li>
     <li>Create a pipeline, upload the definition, and activate the pipeline.</li>
@@ -463,16 +470,15 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ol>
   <figure>
     <div class="figwrap">
-    <svg viewBox="0 0 880 300" role="img" aria-label="How AWS Data Pipeline works. A pipeline definition lists data nodes, activities, a schedule, resources, and preconditions. AWS Data Pipeline schedules the tasks and checks the preconditions. It creates a resource such as an Amazon EC2 instance, where Task Runner polls for tasks and performs them. The tasks read and write data nodes such as Amazon S3, DynamoDB, and databases."><rect class="sv-box" x="10" y="60" width="180" height="130" rx="6"/><text class="sv-t" x="100" y="88" text-anchor="middle">Pipeline definition</text><text class="sv-t" x="100" y="104" text-anchor="middle"></text><text class="sv-t" x="100" y="120" text-anchor="middle">Data nodes, activities,</text><text class="sv-t" x="100" y="136" text-anchor="middle">schedule, resources,</text><text class="sv-t" x="100" y="152" text-anchor="middle">preconditions</text><rect class="sv-boxw" x="250" y="60" width="180" height="130" rx="6"/><text class="sv-t" x="340" y="100" text-anchor="middle">AWS Data Pipeline</text><text class="sv-t" x="340" y="116" text-anchor="middle"></text><text class="sv-t" x="340" y="132" text-anchor="middle">Schedules tasks and</text><text class="sv-t" x="340" y="148" text-anchor="middle">checks preconditions</text><text class="sv-t" x="340" y="164" text-anchor="middle">Retries failed tasks</text><rect class="sv-boxg" x="490" y="60" width="180" height="130" rx="6"/><text class="sv-t" x="580" y="100" text-anchor="middle">Resource</text><text class="sv-t" x="580" y="116" text-anchor="middle">Amazon EC2 or EMR</text><text class="sv-t" x="580" y="132" text-anchor="middle"></text><text class="sv-t" x="580" y="148" text-anchor="middle">Task Runner polls</text><text class="sv-t" x="580" y="164" text-anchor="middle">and performs tasks</text><rect class="sv-box" x="730" y="60" width="140" height="130" rx="6"/><text class="sv-t" x="800" y="98" text-anchor="middle">Data nodes</text><text class="sv-t" x="800" y="114" text-anchor="middle"></text><text class="sv-t" x="800" y="130" text-anchor="middle">Amazon S3,</text><text class="sv-t" x="800" y="146" text-anchor="middle">DynamoDB, and</text><text class="sv-t" x="800" y="162" text-anchor="middle">databases</text><line class="sv-line" x1="190" y1="125" x2="241" y2="125"/><polygon class="sv-arrow" points="250,125 240,120 240,130"/><line class="sv-line" x1="430" y1="125" x2="481" y2="125"/><polygon class="sv-arrow" points="490,125 480,120 480,130"/><line class="sv-line" x1="670" y1="125" x2="721" y2="125"/><polygon class="sv-arrow" points="730,125 720,120 720,130"/><text class="sv-tm" x="440" y="240" text-anchor="middle">Upload the definition, activate the pipeline, and Data Pipeline runs it on the schedule.</text></svg>
+    <svg viewBox="0 0 880 300" style="min-width:1084px" role="img" aria-label="How AWS Data Pipeline works. A pipeline definition lists data nodes, activities, a schedule, resources, and preconditions. AWS Data Pipeline schedules the tasks and checks the preconditions. It creates a resource such as an Amazon EC2 instance, where Task Runner polls for tasks and performs them. The tasks read and write data nodes such as Amazon S3, DynamoDB, and databases."><rect class="sv-box" x="10" y="60" width="180" height="130" rx="6"/><text class="sv-t" x="100" y="88" text-anchor="middle">Pipeline definition</text><text class="sv-t" x="100" y="104" text-anchor="middle"></text><text class="sv-t" x="100" y="120" text-anchor="middle">Data nodes, activities,</text><text class="sv-t" x="100" y="136" text-anchor="middle">schedule, resources,</text><text class="sv-t" x="100" y="152" text-anchor="middle">preconditions</text><rect class="sv-boxw" x="250" y="60" width="180" height="130" rx="6"/><text class="sv-t" x="340" y="100" text-anchor="middle">AWS Data Pipeline</text><text class="sv-t" x="340" y="116" text-anchor="middle"></text><text class="sv-t" x="340" y="132" text-anchor="middle">Schedules tasks and</text><text class="sv-t" x="340" y="148" text-anchor="middle">checks preconditions</text><text class="sv-t" x="340" y="164" text-anchor="middle">Retries failed tasks</text><rect class="sv-boxg" x="490" y="60" width="180" height="130" rx="6"/><text class="sv-t" x="580" y="100" text-anchor="middle">Resource</text><text class="sv-t" x="580" y="116" text-anchor="middle">Amazon EC2 or EMR</text><text class="sv-t" x="580" y="132" text-anchor="middle"></text><text class="sv-t" x="580" y="148" text-anchor="middle">Task Runner polls</text><text class="sv-t" x="580" y="164" text-anchor="middle">and performs tasks</text><rect class="sv-box" x="730" y="60" width="140" height="130" rx="6"/><text class="sv-t" x="800" y="98" text-anchor="middle">Data nodes</text><text class="sv-t" x="800" y="114" text-anchor="middle"></text><text class="sv-t" x="800" y="130" text-anchor="middle">Amazon S3,</text><text class="sv-t" x="800" y="146" text-anchor="middle">DynamoDB, and</text><text class="sv-t" x="800" y="162" text-anchor="middle">databases</text><line class="sv-line" x1="190" y1="125" x2="241" y2="125"/><polygon class="sv-arrow" points="250,125 240,120 240,130"/><line class="sv-line" x1="430" y1="125" x2="481" y2="125"/><polygon class="sv-arrow" points="490,125 480,120 480,130"/><line class="sv-line" x1="670" y1="125" x2="721" y2="125"/><polygon class="sv-arrow" points="730,125 720,120 720,130"/><text class="sv-tm" x="440" y="240" text-anchor="middle">Upload the definition, activate the pipeline, and Data Pipeline runs it on the schedule.</text></svg>
     </div>
     <figcaption>Image 2a — A pipeline definition drives scheduled tasks that Task Runner performs on a resource (Original diagram for this course.)</figcaption>
   </figure>
-  <ul>
-    <li>AWS gives this example: archive the web server logs to Amazon S3 each day, then run a weekly Amazon EMR cluster over them. Data Pipeline makes the cluster wait for the last day’s data, even if the upload is late.</li>
-  </ul>
+  <p>AWS gives this example: archive the web server logs to Amazon S3 each day, then run a weekly Amazon EMR cluster over them. Data Pipeline makes the cluster wait for the last day’s data, even if the upload is late.</p>
 
   <h2>2.4 Pricing</h2>
   <p><strong>Prices change often and differ by Region.</strong> Check the current rates on the <a href="https://aws.amazon.com/datapipeline/pricing/" target="_blank" rel="noopener">AWS Data Pipeline pricing</a> page.</p>
+  <p>The price depends on these factors:</p>
   <ul>
     <li>You pay for a pipeline based on how often its activities and preconditions are scheduled to run, and where they run.</li>
     <li>Accounts that are less than 12 months old have a free tier of three low-frequency preconditions and five low-frequency activities each month.</li>
@@ -522,12 +528,11 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>2.6 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company is starting a new project. A daily workflow must run an AWS Glue job, then an AWS Lambda function, then an Amazon EMR step, and then write to Amazon DynamoDB. The company wants a serverless, low-code way to orchestrate the steps with a visual designer. Which solution meets the requirements?</p>
     <ul class="opts">
-      <li><strong>A.</strong> AWS Data Pipeline, with an activity for each step.</li>
-      <li><strong>B.</strong> AWS Step Functions, with a state for each step.</li>
-      <li><strong>C.</strong> A cron job on an Amazon EC2 instance that calls each service.</li>
+      <li><strong>A.</strong> AWS Data Pipeline, with an activity for each step and a daily schedule.</li>
+      <li><strong>B.</strong> AWS Step Functions, with a state for each step in the workflow.</li>
+      <li><strong>C.</strong> A cron job on an Amazon EC2 instance that calls each service in turn.</li>
       <li><strong>D.</strong> Amazon SQS (lesson 273.3), with one queue for each step.</li>
       </ul>
     <details>
@@ -607,11 +612,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>4.3 When to Use Each Service</h2>
   <h3>4.3.1 Use AWS Data Exchange When</h3>
+  <p>Use AWS Data Exchange in these situations:</p>
   <ul>
     <li>You need data from outside your organization, and you want a managed subscription, entitlement, and delivery.</li>
     <li>You are a provider who wants to sell data, or to send data to a customer, without building delivery systems.</li>
   </ul>
   <h3>4.3.2 Use AWS Data Pipeline When</h3>
+  <p>Use AWS Data Pipeline in these situations:</p>
   <ul>
     <li>You already run pipelines on it. Plan a migration to AWS Glue, AWS Step Functions, or Amazon MWAA.</li>
     <li>A question describes a legacy design. Recognize it, and do not choose it for a new one.</li>
@@ -660,13 +667,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <details>
     <summary>Question 1: Explain what AWS Data Exchange is, and describe the difference between a data grant and a data product.</summary>
-    <p><em>Maps to:</em> Objectives 1 and 2 (Comprehension).</p>
+    <p><em>Maps to:</em> Objectives 1 and 5 (Comprehension).</p>
     <p>AWS Data Exchange helps customers share and manage data entitlements from other organizations at scale. A data grant is created by a sender to give one receiver’s AWS account access to a data set, and the receiver accepts it. A data product is the unit of exchange in AWS Marketplace. A registered seller publishes it after AWS reviews it, and subscribers buy it under an offer that sets the price, the duration, the data subscription agreement, and the refund policy.</p>
   </details>
 
   <details>
     <summary>Question 2: Describe a data set, a revision, and an asset, and name the five types of data sets.</summary>
-    <p><em>Maps to:</em> Objective 2 (Comprehension).</p>
+    <p><em>Maps to:</em> Objective 5 (Comprehension).</p>
     <p>A data set is a resource that the provider curates and that holds the data a receiver gets. A revision is a new version or an incremental change of the data set. An asset is one piece of data in a revision. The five data set types are files, API, Amazon Redshift, Amazon S3, and AWS Lake Formation, which is in preview.</p>
   </details>
 
@@ -678,19 +685,19 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <details>
     <summary>Question 4: Describe the main components of AWS Data Pipeline and what each one does.</summary>
-    <p><em>Maps to:</em> Objective 4 (Comprehension).</p>
+    <p><em>Maps to:</em> Objective 2 (Comprehension).</p>
     <p>The pipeline definition states the business logic. Data nodes are the input and output locations. Activities are the work, run on a schedule. Preconditions must be true before an activity can start. Resources, such as Amazon EC2 instances or Amazon EMR clusters, do the work. Task Runner polls Data Pipeline for tasks, performs them, and reports the status back. Data Pipeline retries failed tasks and can notify you.</p>
   </details>
 
   <details>
     <summary>Question 5: Explain the status of AWS Data Pipeline today, and what a team should do about an existing pipeline.</summary>
-    <p><em>Maps to:</em> Objective 5 (Comprehension).</p>
+    <p><em>Maps to:</em> Objective 4 (Comprehension).</p>
     <p>AWS Data Pipeline is in maintenance mode, with no new features or Region expansions planned, and it is no longer available to new customers. Existing customers can keep using it as normal. A team with an existing pipeline should plan to migrate it, because AWS describes migration paths to AWS Glue, AWS Step Functions, and Amazon MWAA.</p>
   </details>
 
   <details>
     <summary>Question 6: FlashCart’s old job exports a DynamoDB table to Amazon S3 each night and runs a weekly Amazon EMR report. Compare the three migration options and choose one.</summary>
-    <p><em>Maps to:</em> Objective 6 (Analysis).</p>
+    <p><em>Maps to:</em> Objective 7 (Analysis).</p>
     <p>AWS Glue suits a workload that was built from a console template, such as exporting DynamoDB to Amazon S3, and it is serverless, but it is a weaker fit when the work depends on Apache Hive or needs on-premises servers. AWS Step Functions suits orchestrating several AWS services, such as DynamoDB and EMR, with a low-code visual designer. Amazon MWAA suits teams that want managed Apache Airflow in Python. For this job, a Step Functions workflow on an EventBridge schedule is a good choice, because it can combine the DynamoDB export and the EMR step in one workflow.</p>
   </details>
 
@@ -753,3 +760,5 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 <noscript><style>.pager{display:none}.tab{display:block !important;margin-bottom:40px}</style></noscript>
 </body>
 </html>
+
+</body></html>
