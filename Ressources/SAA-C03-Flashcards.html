@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAA-C03 Flashcards</title>
+<meta name="claude:search" content="Flashcard study app for the AWS Certified Solutions Architect Associate (SAA-C03) exam. Cards are grouped by the four exam domains: secure, resilient, high-performing, and cost-optimized architectures. Learners flip cards, rate recall with spaced repetition, and see dashboards, charts, session history, achievements, and exports. Also called a quiz deck, study tracker, or exam prep trainer. Learners can add their own cards.">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f4f7;--surface:#ffffff;--surface2:#f1edf3;--text:#1c1a1e;--muted:#5b5560;--border:#d9d3dd;
+  --brand:#611940;--brand-ink:#611940;--on-brand:#ffffff;--header:#611940;
+  --good:#1e7a3a;--warn:#8a5200;--bad:#b3261e;--focus:#1a5fd0;
+  --d1:#611940;--d2:#0b6e8a;--d3:#3b4fc4;--d4:#8a5200;
+  --heat0:#ece7ef;--heat1:#d9b6cb;--heat2:#b9779f;--heat3:#8d3f6c;--heat4:#611940;
+  --shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141216;--surface:#1e1b21;--surface2:#29252d;--text:#f1eef3;--muted:#bdb6c4;--border:#3b3540;
+    --brand:#a3407a;--brand-ink:#eaaacd;--on-brand:#ffffff;--header:#3b1027;
+    --good:#66d38a;--warn:#f0b64d;--bad:#ff8f86;--focus:#8ab4f8;
+    --d1:#eaaacd;--d2:#5cc8e6;--d3:#a3b6ff;--d4:#f0b64d;
+    --heat0:#2a252e;--heat1:#4d2a40;--heat2:#7b3a5f;--heat3:#a3407a;--heat4:#d476aa;
+    --shadow:0 1px 2px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141216;--surface:#1e1b21;--surface2:#29252d;--text:#f1eef3;--muted:#bdb6c4;--border:#3b3540;
+  --brand:#a3407a;--brand-ink:#eaaacd;--on-brand:#ffffff;--header:#3b1027;
+  --good:#66d38a;--warn:#f0b64d;--bad:#ff8f86;--focus:#8ab4f8;
+  --d1:#eaaacd;--d2:#5cc8e6;--d3:#a3b6ff;--d4:#f0b64d;
+  --heat0:#2a252e;--heat1:#4d2a40;--heat2:#7b3a5f;--heat3:#a3407a;--heat4:#d476aa;
+  --shadow:0 1px 2px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--header);z-index:30}
+h1,h2,h3{line-height:1.25;margin:0 0 .5rem}
+h2{font-size:1.35rem;color:var(--brand-ink)}
+h3{font-size:1.05rem}
+p{margin:.25rem 0 .75rem}
+a{color:var(--brand-ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:.5rem 1rem;z-index:50}
+.skip:focus{left:8px;top:8px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--header);color:#fff;padding:.6rem 1rem .4rem}
+.top-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:#fff;color:#611940;font-weight:700;font-size:.95rem;flex:none}
+.brand h1{font-size:1.05rem;margin:0;color:#fff}
+.brand p{margin:0;font-size:.78rem;opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:.25rem;margin-left:auto}
+nav a{color:#fff;text-decoration:none;padding:.45rem .8rem;border-radius:8px;font-size:.95rem;border:2px solid transparent}
+nav a:hover{background:rgba(255,255,255,.14)}
+nav a[aria-current="page"]{background:#fff;color:#611940;font-weight:700}
+:root[data-theme="dark"] nav a[aria-current="page"]{color:#3b1027}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav a[aria-current="page"]{color:#3b1027}}
+.banner{max-width:1100px;margin:.75rem auto 0;padding:.6rem .9rem;border:1px solid var(--warn);background:var(--surface);color:var(--text);border-radius:10px}
+main{max-width:1100px;margin:0 auto;padding:1rem 1rem 3rem}
+main:focus{outline:none}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.panel>h2:first-child,.panel>h3:first-child{margin-top:0}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.row.end{justify-content:flex-end}
+.between{justify-content:space-between}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.btn{appearance:none;cursor:pointer;border:2px solid var(--border);background:var(--surface);border-radius:10px;padding:.55rem .95rem;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--brand-ink)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:.3rem .65rem;font-size:.9rem}
+.chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.chip.d1{color:var(--d1)}.chip.d2{color:var(--d2)}.chip.d3{color:var(--d3)}.chip.d4{color:var(--d4)}
+.chip.plain{color:var(--muted)}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.85rem 1rem;box-shadow:var(--shadow)}
+.tile .v{font-size:1.9rem;font-weight:700;color:var(--brand-ink);line-height:1.1}
+.tile .l{font-size:.85rem;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:.25rem;margin-bottom:.75rem}
+.field label,.legend{font-weight:700;font-size:.92rem}
+input[type=text],input[type=number],select,textarea,input[type=search]{width:100%;padding:.55rem .65rem;border:2px solid var(--border);border-radius:10px;background:var(--surface);min-height:44px}
+textarea{min-height:90px;resize:vertical}
+fieldset{border:0;margin:0 0 .75rem;padding:0}
+.choice{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .7rem;border:2px solid var(--border);border-radius:12px;margin-bottom:.5rem;cursor:pointer;background:var(--surface)}
+.choice:has(input:checked){border-color:var(--brand);background:var(--surface2)}
+.choice input{margin-top:.3rem;width:18px;height:18px;flex:none}
+.choice b{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chk{display:inline-flex;align-items:center;gap:.45rem;border:2px solid var(--border);border-radius:999px;padding:.35rem .8rem;cursor:pointer;background:var(--surface);min-height:40px}
+.chk:has(input:checked){border-color:var(--brand);background:var(--surface2)}
+.chk input{width:18px;height:18px}
+/* flashcard */
+.progress{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden;border:1px solid var(--border)}
+.progress>span{display:block;height:100%;background:var(--brand)}
+.flash{background:var(--surface);border:2px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:1.25rem 1.25rem 1rem;min-height:300px;display:flex;flex-direction:column;gap:.9rem;margin:1rem 0}
+.flash .q{font-size:1.3rem;font-weight:700;line-height:1.4}
+.flash .q.scn{font-size:1.05rem;font-weight:400;line-height:1.55}
+.flash .side{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#ansbox:focus{outline:none}
+.flash .a{font-size:1.1rem;border-left:5px solid var(--brand);padding:.4rem .9rem;background:var(--surface2);border-radius:0 10px 10px 0}
+.limits{border-left:6px solid var(--warn)}
+.limits ul{margin:.3rem 0 0;padding-left:1.2rem}
+.limits li{margin-bottom:.45rem}
+.tip{border:1.5px dashed var(--warn);border-radius:10px;padding:.5rem .8rem;font-size:.95rem}
+.tip b{color:var(--warn)}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.rate .btn{display:flex;flex-direction:column;align-items:center;gap:.1rem;line-height:1.2;padding:.5rem .3rem}
+.rate .btn small{font-weight:400;color:var(--muted)}
+.rate .r0{border-color:var(--bad)}.rate .r1{border-color:var(--warn)}.rate .r2{border-color:var(--good)}.rate .r3{border-color:var(--brand)}
+kbd{border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:0 .35rem;font:inherit;font-size:.8rem;background:var(--surface2)}
+/* tables and bars */
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.scroll{overflow-x:auto}
+.bar{display:flex;align-items:center;gap:.5rem;min-width:140px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--surface2);flex:1;overflow:hidden;border:1px solid var(--border)}
+.bar i>b{display:block;height:100%;background:var(--brand)}
+.bar span{font-weight:700;min-width:3ch;text-align:right}
+.stack{display:flex;height:22px;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.stack>span{display:block;height:100%}
+.legend-row{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.5rem;font-size:.88rem}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.35rem;border:1px solid var(--border);vertical-align:-1px}
+svg text{font-family:Arial,Helvetica,sans-serif}
+.chart .axis{fill:var(--muted);font-size:11px}
+.chart .grid{stroke:var(--border);stroke-width:1}
+.chart .barfill{fill:var(--brand)}
+.chart .line{stroke:var(--d2);stroke-width:2.5;fill:none}
+.chart .dot{fill:var(--d2);stroke:var(--surface);stroke-width:2}
+.chart .val{fill:var(--text);font-size:10px;font-weight:700}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:3px;overflow-x:auto;padding-bottom:.25rem}
+.heat i{display:block;width:14px;height:14px;border-radius:3px;background:var(--heat0)}
+.heat i[data-l="1"]{background:var(--heat1)}.heat i[data-l="2"]{background:var(--heat2)}.heat i[data-l="3"]{background:var(--heat3)}.heat i[data-l="4"]{background:var(--heat4)}
+.heat i[data-future]{visibility:hidden}
+.badge{border:2px solid var(--border);border-radius:12px;padding:.6rem .75rem;background:var(--surface)}
+.badge.on{border-color:var(--good)}
+.badge b{display:block}
+.badge span{font-size:.82rem;color:var(--muted)}
+.badge em{font-style:normal;font-size:.78rem;font-weight:700}
+.badge.on em{color:var(--good)}
+.item{border:1px solid var(--border);border-radius:12px;padding:.7rem .85rem;margin-bottom:.6rem;background:var(--surface)}
+.item summary{cursor:pointer;list-style:none}
+.item summary::-webkit-details-marker{display:none}
+.item .head{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center}
+.ring text{font-weight:700}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:1rem;z-index:60}
+.modal{background:var(--surface);color:var(--text);border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:1.2rem;border:1px solid var(--border)}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:.55rem 1rem;border-radius:999px;font-weight:700;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+footer{max-width:1100px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font-size:.85rem}
+@media (max-width:560px){
+  .rate{grid-template-columns:repeat(2,1fr)}
+  .flash .q{font-size:1.15rem}
+  nav{margin-left:0;width:100%}
+  nav a{flex:1;text-align:center;padding:.45rem .3rem;font-size:.88rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .top,nav,.btn,footer,#toast,.noprint{display:none!important}
+  body{background:#fff;color:#000}
+  .panel,.tile{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">PS</div>
+      <div><h1>SAA-C03 Flashcards</h1><p>AWS Certified Solutions Architect – Associate</p></div>
+    </div>
+    <nav id="nav" aria-label="Main">
+      <a href="#study" data-r="study">Study</a>
+      <a href="#dashboard" data-r="dashboard">Dashboard</a>
+      <a href="#history" data-r="history">History</a>
+      <a href="#cards" data-r="cards">Cards</a>
+      <a href="#settings" data-r="settings">Settings</a>
+    </nav>
+  </div>
+</header>
+<div id="banner" class="banner" hidden role="status"></div>
+<main id="main" tabindex="-1"></main>
+<footer>Cards were written for this course. Check details such as limits and prices against the current AWS documentation. Your progress is saved in this browser only, so export a backup from Settings before you switch devices.</footer>
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Exam domains ---------- */
+var DOMAINS=[
+  {id:1,name:'Design Secure Architectures',short:'Secure',weight:30},
+  {id:2,name:'Design Resilient Architectures',short:'Resilient',weight:26},
+  {id:3,name:'Design High-Performing Architectures',short:'High-Performing',weight:24},
+  {id:4,name:'Design Cost-Optimized Architectures',short:'Cost-Optimized',weight:20}
+];
+var LEVELS=['','Foundation','Core','Advanced'];
+
+/* ---------- Cards: [id, domain, topic, level, question, answer, exam tip] ---------- */
+var RAW=[
+/* Domain 1: Secure */
+['s01',1,'IAM',1,'A user has one policy that allows s3:DeleteObject and another that explicitly denies it. Can the user delete objects?','No. An explicit Deny always overrides any Allow. With no allow at all, the default is an implicit deny.','Guardrails such as SCPs and permissions boundaries limit what an Allow can do, but any explicit Deny wins.'],
+['s02',1,'IAM',1,'Why should an application on EC2 use an IAM role instead of access keys stored on the instance?','A role gives the instance temporary credentials through an instance profile. The credentials rotate automatically, and no long-term secret sits on disk or in code.','Exam keyword: “avoid hard-coded credentials” points to IAM roles.'],
+['s03',1,'Organizations',2,'What does a Service Control Policy (SCP) do in AWS Organizations?','It sets the maximum permissions for the accounts or organizational units it is attached to. An SCP never grants permissions by itself; an IAM policy must still allow the action.','SCPs do not apply to the management account.'],
+['s04',1,'IAM',3,'What is an IAM permissions boundary?','A managed policy that sets the maximum permissions an IAM user or role can have. The effective permissions are the overlap between the identity policy and the boundary.','Use it to let developers create roles without letting them grant more than the boundary allows.'],
+['s05',1,'Network security',1,'Compare security groups and network ACLs.','Security groups are stateful, attach to network interfaces, and have only allow rules. Network ACLs are stateless, attach to subnets, and support allow and deny rules evaluated in rule-number order.','To block one malicious IP address, use a network ACL deny rule. Security groups cannot deny.'],
+['s06',1,'KMS and encryption',2,'What is the difference between AWS managed keys and customer managed keys in AWS KMS?','AWS managed keys are created and managed by AWS for a service, and you cannot edit their key policy. Customer managed keys give you control over the key policy, rotation, and deletion, and you can audit every use in CloudTrail.','Need to control or share the key across accounts? Choose a customer managed key.'],
+['s07',1,'S3',2,'Which S3 server-side encryption option lets you control the key policy and audit each use of the key?','SSE-KMS. Key use is logged in AWS CloudTrail, and the KMS key policy controls who can decrypt.','SSE-S3 uses keys that S3 manages. SSE-C needs you to supply the key with every request.'],
+['s08',1,'S3',1,'How do you stop buckets from being made public by accident across a whole account?','Turn on S3 Block Public Access at the account level. It overrides bucket policies and ACLs that would allow public access.',''],
+['s09',1,'Secrets Manager',2,'Which service stores database credentials and can rotate them automatically?','AWS Secrets Manager. It has built-in rotation for Amazon RDS credentials. Systems Manager Parameter Store can hold secrets as SecureString values, but it has no built-in rotation.','“Rotate automatically” points to Secrets Manager.'],
+['s10',1,'WAF and Shield',1,'Which services protect against SQL injection and against DDoS attacks?','AWS WAF filters layer 7 web requests, such as SQL injection and cross-site scripting, on CloudFront, ALB, API Gateway, and AppSync. AWS Shield protects against DDoS: Shield Standard is on by default, and Shield Advanced adds more protection and response support.',''],
+['s11',1,'GuardDuty',1,'What does Amazon GuardDuty do?','It detects threats by analyzing CloudTrail events, VPC Flow Logs, and DNS logs, and reports findings such as unusual API calls or a compromised instance.','“Threat detection” or “malicious activity” points to GuardDuty.'],
+['s12',1,'Macie',1,'Which service finds sensitive data such as personally identifiable information (PII) in S3?','Amazon Macie. It uses machine learning and pattern matching to discover and classify sensitive data in S3 buckets.',''],
+['s13',1,'Inspector',2,'Which service scans EC2 instances, container images, and Lambda functions for software vulnerabilities?','Amazon Inspector. It scans continually and reports findings with a severity score.','Inspector finds vulnerabilities in workloads. GuardDuty finds threats in account activity.'],
+['s14',1,'VPC endpoints',2,'How can instances in a private subnet reach S3 without internet access or a NAT gateway?','Use a gateway VPC endpoint for S3 (DynamoDB has one too). It adds a route to the route table and keeps traffic on the AWS network.','Most other services use interface endpoints, powered by AWS PrivateLink, which create network interfaces in your subnets.'],
+['s15',1,'Cognito',2,'What is the difference between Amazon Cognito user pools and identity pools?','A user pool is a user directory that handles sign-up and sign-in and returns tokens. An identity pool exchanges tokens from a user pool or another identity provider for temporary AWS credentials.','“Social login” points to a user pool. “Mobile app needs direct access to AWS resources” points to an identity pool.'],
+['s16',1,'CloudTrail and Config',1,'Which service tells you who deleted a security group, and which tells you whether a resource complies with a rule?','AWS CloudTrail records the API call: who, when, and from where. AWS Config records resource configuration over time and evaluates it against rules for compliance.',''],
+['s17',1,'S3',3,'How can another AWS account read objects in your S3 bucket without sharing credentials?','Grant access to the other account’s IAM principal in the bucket policy, and allow the action in that principal’s own IAM policy. Having the other account assume a role in your account also works.','Cross-account access needs permission on both sides when the identity policy lives in the other account.'],
+['s18',1,'ACM',2,'What does AWS Certificate Manager (ACM) give you?','Free public TLS certificates with automatic renewal for services such as ALB, CloudFront, and API Gateway. You cannot install a public ACM certificate directly on an EC2 instance.','Need HTTPS on the instance itself? Use a certificate you manage, or terminate TLS on a load balancer.'],
+['s19',1,'EBS',2,'How do you encrypt an existing unencrypted EBS volume?','Create a snapshot, copy the snapshot with encryption turned on, then create a new volume from the encrypted copy and attach it. You can also turn on EBS encryption by default for new volumes.',''],
+['s20',1,'RDS',2,'Can you turn on encryption for an existing unencrypted RDS instance?','Not in place. Take a snapshot, copy it with encryption enabled, and restore a new instance from the encrypted snapshot.','Encryption at rest is chosen when you create the database.'],
+['s21',1,'Systems Manager',2,'How can administrators get a shell on private EC2 instances without opening port 22 or running a bastion host?','Use AWS Systems Manager Session Manager. It needs the SSM Agent and an instance role, access is controlled by IAM, and sessions can be logged to S3 or CloudWatch Logs.',''],
+['s22',1,'IAM Identity Center',2,'How do you give corporate directory users single sign-on access to several AWS accounts?','Use AWS IAM Identity Center connected to the directory or an external identity provider, then assign permission sets to users and groups for each account.',''],
+['s23',1,'Control Tower',3,'What does AWS Control Tower add on top of AWS Organizations?','A managed landing zone with a preconfigured multi-account structure and guardrails (preventive guardrails use SCPs; detective guardrails use AWS Config), plus Account Factory for creating accounts.','A preventive guardrail stops a prohibited action before it succeeds.'],
+['s24',1,'Network Firewall',3,'When would you use AWS Network Firewall instead of security groups?','When you need VPC-level traffic inspection such as domain filtering, stateful rules, or intrusion prevention for traffic entering or leaving the VPC. Security groups only allow traffic by port, protocol, and source.',''],
+['s25',1,'IAM',1,'What should you do with the AWS account root user?','Protect it with multi-factor authentication, do not create access keys for it, and use it only for the few tasks that require it. Use IAM roles or IAM Identity Center for daily work.',''],
+
+/* Domain 2: Resilient */
+['r01',2,'RDS',1,'What is the difference between RDS Multi-AZ and read replicas?','Multi-AZ keeps a synchronous standby in another Availability Zone and fails over automatically, so it improves availability. Read replicas are asynchronous copies that scale reads and can live in another Region; promoting one is manual.','“High availability” points to Multi-AZ. “Read-heavy workload” points to read replicas.'],
+['r02',2,'Aurora',2,'How does Amazon Aurora protect data across Availability Zones?','Its storage layer keeps six copies of your data across three Availability Zones and repairs itself. Aurora can fail over to a replica automatically.',''],
+['r03',2,'Auto Scaling',1,'How does an Auto Scaling group recover from a failed instance?','It detects the unhealthy instance with EC2 status checks or load balancer health checks, terminates it, and launches a replacement to keep the desired capacity. Spread the group across at least two Availability Zones.','Turn on ELB health checks so the group also replaces instances that fail the application check.'],
+['r04',2,'Route 53',2,'How do you build active-passive failover with Amazon Route 53?','Create a failover routing policy with a primary and a secondary record, and attach a health check to the primary. When the health check fails, Route 53 answers with the secondary record.','Active-active uses weighted or latency routing with health checks.'],
+['r05',2,'S3',1,'How durable is S3 Standard, and how do you protect against a Regional failure?','S3 is designed for 99.999999999% (11 nines) durability across multiple Availability Zones. For Regional protection, turn on versioning and Cross-Region Replication to a bucket in another Region.','Replication needs versioning enabled on both buckets.'],
+['r06',2,'Disaster recovery',1,'Order the disaster recovery strategies from lowest to highest cost.','Backup and restore, pilot light, warm standby, and multi-site active-active. Cost rises as the recovery time and the data loss shrink.',''],
+['r07',2,'Disaster recovery',1,'What do RPO and RTO mean?','Recovery Point Objective is how much data you can afford to lose, measured in time. Recovery Time Objective is how long you can afford to be down before service is restored.',''],
+['r08',2,'SQS',1,'Why put an SQS queue between a web tier and a processing tier?','It decouples the tiers: spikes are absorbed, and messages are not lost if consumers fail. Consumers can scale on queue depth, and a dead-letter queue catches messages that keep failing.','“Decouple” points to SQS.'],
+['r09',2,'SNS',2,'What is the SNS fan-out pattern?','Publish one message to an SNS topic and subscribe several SQS queues or Lambda functions. Each subscriber gets its own copy and processes it independently.',''],
+['r10',2,'Design patterns',1,'How do you make a web tier stateless so that any instance can fail?','Keep session data outside the instances, for example in ElastiCache or DynamoDB, and keep files in S3 or EFS. Then the Auto Scaling group can add or remove instances freely.',''],
+['r11',2,'EFS and EBS',2,'How do EFS and EBS differ for availability?','An EBS volume lives in one Availability Zone and attaches to one instance at a time (Multi-Attach is a limited exception). EFS is a regional file system that many instances across Availability Zones can mount.',''],
+['r12',2,'DynamoDB',2,'Which DynamoDB feature gives multi-Region, multi-active replication?','Global tables. They replicate across the Regions you choose, and applications can read and write in any of them.',''],
+['r13',2,'Aurora',3,'When would you use Aurora Global Database?','For disaster recovery and low-latency reads in other Regions. A secondary Region replicates from the primary with typically under a second of lag and can be promoted if the primary Region fails.',''],
+['r14',2,'AWS Backup',2,'What does AWS Backup provide?','Central, policy-based backups across services such as EBS, RDS, DynamoDB, EFS, and S3, with cross-account and cross-Region copies and an optional Vault Lock to prevent deletion.',''],
+['r15',2,'EC2 placement groups',2,'Which placement group strategy reduces the chance that several instances fail together?','Spread. It places each instance on distinct hardware, with up to seven running instances per Availability Zone. Cluster is for low latency, and partition is for large distributed systems such as Hadoop or Cassandra.',''],
+['r16',2,'VPC',2,'How do you make NAT gateways resilient?','A NAT gateway lives in one Availability Zone, so create one in each Availability Zone and route each private subnet to the NAT gateway in its own zone.',''],
+['r17',2,'Hybrid networking',3,'How do you design a resilient connection to an on-premises network?','Use two Direct Connect connections at separate locations, or Direct Connect with a Site-to-Site VPN as a backup. A single connection is a single point of failure.',''],
+['r18',2,'Global Accelerator',3,'How does AWS Global Accelerator improve availability?','It gives you two static anycast IP addresses and routes users over the AWS network to the closest healthy endpoint. It fails over between endpoints or Regions quickly, without waiting for DNS caches to expire.',''],
+['r19',2,'Step Functions',3,'Which service orchestrates a multi-step workflow with built-in retries and error handling?','AWS Step Functions. A state machine can retry failed steps, catch errors, run steps in parallel, and wait for a person to approve.',''],
+['r20',2,'SQS',2,'What happens if an SQS consumer fails to delete a message?','After the visibility timeout expires, the message becomes visible again and another consumer can receive it. After the maximum receive count is reached, a dead-letter queue can take it.',''],
+['r21',2,'CloudFormation',2,'How does CloudFormation help you recover an environment quickly?','Templates recreate the same stack every time. Change sets preview updates, drift detection finds manual changes, and StackSets deploy a template to many accounts and Regions.',''],
+['r22',2,'Elastic Load Balancing',3,'What does cross-zone load balancing do?','It lets each load balancer node send traffic to targets in all enabled Availability Zones, which spreads requests evenly across all targets. It is on by default for an Application Load Balancer.',''],
+['r23',2,'RDS',2,'How does RDS point-in-time recovery work?','Automated backups plus transaction logs let you restore to any second within the retention period, up to 35 days, into a new DB instance.',''],
+
+/* Domain 3: High-performing */
+['p01',3,'EBS',1,'Which EBS volume type suits a latency-sensitive database that needs sustained high IOPS?','Provisioned IOPS SSD (io1 or io2), up to 64,000 IOPS per volume on Nitro instances, and up to 256,000 with io2 Block Express. General Purpose SSD (gp3) fits most other workloads.','Throughput-optimized (st1) and Cold HDD (sc1) volumes cannot be boot volumes.'],
+['p02',3,'EC2 instance store',2,'When is an instance store the right choice?','For temporary, very-high-IOPS storage such as buffers, caches, and scratch data. The data is lost when the instance stops or terminates, or when the hardware fails.','“I/O throughput on temporary data” points to an instance store.'],
+['p03',3,'ElastiCache',1,'Redis or Memcached: which supports persistence, replication, and rich data types?','Redis. It supports persistence, replication, Multi-AZ failover, and rich data structures. Memcached is simple and multithreaded, with no persistence.','An in-memory cache in front of a database points to ElastiCache.'],
+['p04',3,'DynamoDB',2,'How do you cut DynamoDB read latency from milliseconds to microseconds?','Put DynamoDB Accelerator (DAX), a managed in-memory cache that is API-compatible with DynamoDB, in front of the table.',''],
+['p05',3,'CloudFront',1,'How does Amazon CloudFront reduce latency for global users?','It caches content at edge locations close to viewers and serves it from there. Origins can be S3, an ALB, EC2, or any HTTP server, and Lambda@Edge and CloudFront Functions run code at the edge.',''],
+['p06',3,'Global Accelerator',2,'When do you choose Global Accelerator over CloudFront?','For non-HTTP traffic (TCP or UDP, such as gaming or IoT), or when you need static IP addresses and fast Regional failover. CloudFront is for caching HTTP content.',''],
+['p07',3,'RDS',1,'How do you scale a read-heavy relational workload?','Add read replicas and point read traffic at them, or put a cache such as ElastiCache in front of the database. Aurora supports up to 15 Aurora Replicas.',''],
+['p08',3,'Aurora',3,'When does Aurora Serverless fit?','For unpredictable or intermittent workloads. Capacity scales up and down automatically in fine-grained steps, so you do not provision instance sizes.',''],
+['p09',3,'S3',2,'How do you speed up uploads of large objects to S3 from distant clients?','Use multipart upload to send parts in parallel, and S3 Transfer Acceleration, which routes uploads through CloudFront edge locations. Multipart upload is recommended above 100 MB and required above 5 GB.',''],
+['p10',3,'Kinesis',2,'Kinesis Data Streams or Amazon Data Firehose?','Data Streams is for real-time ingestion with custom consumers and replay within the retention period. Firehose is fully managed delivery that buffers data and loads it into S3, Redshift, OpenSearch, or HTTP endpoints, with no consumer code.','“Near real time” and “load into S3” point to Firehose.'],
+['p11',3,'Athena',1,'How do you run SQL on files in S3 without managing servers?','Amazon Athena. It is serverless, queries data in place, and charges per amount of data scanned, so columnar formats such as Parquet and partitioning improve both speed and cost.',''],
+['p12',3,'Redshift',2,'Which service fits analytics over petabytes with complex SQL joins?','Amazon Redshift, a columnar data warehouse built for analytical (OLAP) queries. Redshift Spectrum can also query data in S3.',''],
+['p13',3,'DynamoDB',3,'What causes DynamoDB hot partitions, and how do you avoid them?','Skewed access to a few partition key values. Choose a high-cardinality partition key that spreads requests evenly, and consider write sharding for very hot keys.',''],
+['p14',3,'FSx',2,'Which file system suits high-performance computing and machine learning workloads that need very high throughput?','Amazon FSx for Lustre, which can link to an S3 bucket and process data with high throughput and low latency.','A Windows SMB file share points to FSx for Windows File Server.'],
+['p15',3,'EC2 placement groups',2,'How do you get the lowest network latency between EC2 instances?','Launch them in a cluster placement group in one Availability Zone, ideally with enhanced networking (ENA) or Elastic Fabric Adapter for HPC.','“HPC-driven application” points to a cluster placement group.'],
+['p16',3,'Lambda',2,'How do you reduce Lambda cold-start latency?','Use provisioned concurrency to keep execution environments initialized. Reserved concurrency guarantees or caps capacity, but it does not remove cold starts.',''],
+['p17',3,'API Gateway',2,'How can API Gateway improve performance and protect the backend?','Turn on response caching, and set throttling limits and usage plans. Cached responses avoid backend calls, and throttling protects against bursts.',''],
+['p18',3,'Elastic Load Balancing',1,'When would you choose a Network Load Balancer over an Application Load Balancer?','Choose an NLB for TCP, UDP, or TLS traffic that needs very high throughput, ultra-low latency, or static IP addresses. Choose an ALB for HTTP and HTTPS traffic with layer 7 routing such as host-based or path-based rules.',''],
+['p19',3,'SQS',2,'SQS standard or FIFO when order matters?','FIFO guarantees order and exactly-once processing within a message group, at lower throughput than standard. Standard has nearly unlimited throughput, at-least-once delivery, and best-effort ordering.',''],
+['p20',3,'AI services',2,'Which AWS AI service extracts text, forms, and tables from scanned documents?','Amazon Textract. Rekognition analyzes images and video, Comprehend analyzes text, and Transcribe converts speech to text.','Low-confidence results can go to a human review step.'],
+['p21',3,'Route 53',2,'Latency-based or geolocation routing in Route 53?','Latency routing sends users to the Region with the lowest measured latency. Geolocation routes by the user’s country or continent, which suits content rules or legal limits.',''],
+
+/* Domain 4: Cost-optimized */
+['c01',4,'EC2 pricing',1,'Which EC2 purchasing option fits steady-state workloads with a one-year or three-year commitment?','Reserved Instances or Savings Plans, with discounts of up to about 72% compared with On-Demand.',''],
+['c02',4,'EC2 pricing',2,'Compute Savings Plans or EC2 Instance Savings Plans?','Compute Savings Plans apply across instance families, sizes, Regions, and operating systems, and also cover Fargate and Lambda. EC2 Instance Savings Plans give a larger discount but are tied to one instance family in one Region.',''],
+['c03',4,'EC2 pricing',1,'When should you use Spot Instances?','For fault-tolerant, flexible, or interruptible work such as batch jobs, CI builds, and big data processing. Savings can reach 90%, and AWS gives a two-minute interruption notice.',''],
+['c04',4,'S3',1,'Which S3 storage class suits data that is accessed unpredictably?','S3 Intelligent-Tiering. It moves objects between access tiers automatically based on access patterns, for a small monitoring fee per object.',''],
+['c05',4,'S3',1,'How do you automatically move old logs to cheaper storage and delete them later?','Create an S3 Lifecycle rule that transitions objects to Standard-IA, a Glacier class, or Deep Archive after a set number of days, and expires them when they are no longer needed.',''],
+['c06',4,'S3',2,'Which S3 class gives the lowest storage price for long-term archives?','S3 Glacier Deep Archive. Retrieval takes hours (standard within 12 hours, bulk within 48 hours), so it fits data that is rarely read, such as compliance archives.',''],
+['c07',4,'VPC',2,'How do you cut NAT gateway data-processing costs for S3 and DynamoDB traffic?','Use gateway VPC endpoints for S3 and DynamoDB. They have no hourly or data charge, and the traffic no longer passes through the NAT gateway.',''],
+['c08',4,'Data transfer',2,'Which data transfer is generally free, and which costs money?','Data into AWS is free. Data out to the internet, traffic between Regions, and traffic between Availability Zones cost money. Use CloudFront to lower egress cost, and keep chatty components together where that does not hurt availability.',''],
+['c09',4,'Cost management',1,'Which tools show spend, send alerts, and give the most detailed data?','Cost Explorer for analysis and forecasts, AWS Budgets for threshold alerts and actions, and the Cost and Usage Report for the most detailed data. Cost allocation tags attribute costs to projects.',''],
+['c10',4,'Cost management',2,'How do you find over-provisioned instances?','AWS Compute Optimizer analyzes CloudWatch metrics and recommends right-sized EC2, EBS, Lambda, and Auto Scaling group configurations. Trusted Advisor also flags idle resources.',''],
+['c11',4,'Serverless',1,'Why is serverless often cheaper for spiky workloads?','You pay per request and per execution time instead of for idle capacity. Lambda, Fargate, DynamoDB on-demand, and Aurora Serverless all scale with demand.','“Always use serverless options” is a common exam hint.'],
+['c12',4,'EBS',2,'Why choose gp3 over gp2?','gp3 costs less per GB and lets you set IOPS and throughput independently of volume size, with a baseline of 3,000 IOPS and 125 MiB/s.',''],
+['c13',4,'EC2 pricing',2,'How can you lower compute cost without changing the workload’s size?','Move to Graviton (Arm-based) instances, which offer better price performance for compatible workloads, and combine that with Savings Plans or Spot capacity.',''],
+['c14',4,'DynamoDB',2,'On-demand or provisioned capacity for DynamoDB?','On-demand suits unpredictable or new workloads because you pay per request. Provisioned capacity with auto scaling is cheaper for steady, predictable traffic, and reserved capacity lowers the cost further.',''],
+['c15',4,'Auto Scaling',2,'How do you avoid paying for idle capacity at night?','Use scheduled scaling or target tracking policies in an Auto Scaling group, and stop non-production instances outside working hours with Instance Scheduler or your own automation.',''],
+['c16',4,'S3',3,'Who pays for S3 requests and data transfer when a bucket is set to Requester Pays?','The requester pays for the requests and the data transfer, and the bucket owner pays only for storage. Requesters must be authenticated AWS principals.',''],
+['c17',4,'EBS',2,'What lowers EBS snapshot cost?','Snapshots are incremental, so only changed blocks are stored. Use Data Lifecycle Manager to delete old snapshots, and consider the EBS Snapshots Archive tier for rarely used ones.',''],
+['c18',4,'Cost management',2,'Which service checks for idle or underused resources across cost, performance, security, fault tolerance, and service limits?','AWS Trusted Advisor. The full set of checks needs a Business, Enterprise On-Ramp, or Enterprise support plan.',''],
+['c19',4,'EC2 pricing',3,'When is a Dedicated Host justified?','When licensing rules, such as bring-your-own per-socket or per-core software licenses, or compliance rules require a physical server dedicated to you. It costs more than shared tenancy.','']
+];
+var SCEN=[
+['sc01',1,'Scenario: Cross-account access',2,'A company stores customer reports in an S3 bucket. Developers in a second AWS account must read the reports. Security wants no shared access keys and least privilege. What do you do?','Create an IAM role in the bucket’s account that allows s3:GetObject on that bucket, with a trust policy for the developers’ account. Developers assume the role and receive temporary credentials. Access stays narrow and short-lived.','Sharing IAM user access keys breaks the no-shared-keys rule. A public bucket policy exposes the reports to everyone. S3 ACLs are coarse, and bucket policies and roles are the recommended tools.','scenario'],
+['sc02',1,'Scenario: Private connectivity',2,'An application in private subnets uploads files to S3. Policy says the traffic must stay off the public internet path, and the team wants the lowest cost. What do you configure?','A gateway VPC endpoint for S3 with a route in the private route tables, plus an endpoint or bucket policy that limits access to that endpoint. Gateway endpoints have no hourly or data processing charge.','A NAT gateway sends the traffic to the public S3 endpoint through an internet gateway and adds hourly and data charges. An interface endpoint also keeps traffic private but adds cost that the free gateway endpoint avoids. Giving instances public IPs does not meet the policy.','scenario'],
+['sc03',1,'Scenario: Encryption and audit',2,'A healthcare startup stores patient files in S3. Auditors need to see who decrypted each file, and the company must be able to cut off access to the data quickly. Which encryption setup fits?','SSE-KMS with a customer managed KMS key. Every use of the key is logged in CloudTrail, and the key policy controls who can decrypt. Disabling the key or changing its policy cuts off access to the objects.','SSE-S3 keys are managed by S3, so there is no per-use key audit trail or key-level control. SSE-C makes you supply and manage the key on every request. An AWS managed key does not let you change its key policy.','scenario'],
+['sc04',1,'Scenario: Web application protection',2,'A public website behind an Application Load Balancer is hit by SQL injection attempts and by a flood of requests from a few IP addresses. Which services should you add?','Attach AWS WAF to the load balancer, with managed rule groups for SQL injection and a rate-based rule that blocks abusive IP addresses. Shield Standard already covers common network-layer DDoS attacks.','Security groups and network ACLs cannot inspect HTTP request content. GuardDuty detects threats but does not block requests. Inspector scans for software vulnerabilities and does not filter traffic.','scenario'],
+['sc05',1,'Scenario: Multi-account guardrails',3,'A company with 40 AWS accounts wants to make sure that no account can turn off CloudTrail or launch resources outside two approved Regions. Account administrators still manage their own resources. What do you use?','Service control policies in AWS Organizations, attached to the organization or its OUs, that deny stopping CloudTrail and deny actions outside the approved Regions. SCPs set the maximum permissions for every account, including its administrators.','IAM policies inside each account can be changed by that account’s administrators. AWS Config rules detect violations after the fact but do not prevent them. A permissions boundary applies to one user or role, not to a whole account.','scenario'],
+['sc06',1,'Scenario: Secrets and rotation',2,'A web application on EC2 connects to an RDS database. The password sits in a config file, and policy now requires rotation every 30 days without redeploying the application. What do you change?','Store the credentials in AWS Secrets Manager with automatic rotation for the RDS database, and give the instance role permission to read the secret. The application fetches the current secret at runtime.','A config file or environment variable needs a redeploy after every rotation. Parameter Store SecureString protects the value but has no built-in rotation. Hard-coding the password in the AMI repeats the same problem.','scenario'],
+['sc07',2,'Scenario: High availability',2,'A three-tier web application runs on one EC2 instance with a MySQL database on the same instance. The business requires it to survive an Availability Zone failure with minimal changes. What is the best redesign?','Put the web tier in an Auto Scaling group across at least two Availability Zones behind an Application Load Balancer, and move the database to Amazon RDS Multi-AZ (or Aurora). This removes the single points of failure and fails over automatically.','A larger instance does not help when the zone fails. Snapshots in S3 give recovery, not availability. A read replica is asynchronous and promoting it is a manual step, so it does not meet an automatic failover need.','scenario'],
+['sc08',2,'Scenario: Disaster recovery',3,'An application must recover in another Region within 15 minutes with at most one minute of data loss, and the budget does not allow a full-size duplicate environment running all the time. Which DR strategy fits best?','Warm standby. Keep a scaled-down copy of the application running in the second Region with continuously replicated data, for example Aurora Global Database, and scale it up when you fail over. It meets the recovery time without paying for a full duplicate.','Backup and restore usually takes hours. Pilot light keeps only the core pieces, and starting and configuring the rest risks the 15-minute target. Multi-site active-active meets the goals but costs the most, which the budget rules out.','scenario'],
+['sc09',2,'Scenario: Decoupling',2,'An order website sends orders straight to a fulfillment service. During sales the service is overwhelmed and orders are lost. Every order must be processed at least once, and spikes should not require a bigger fulfillment fleet. What do you add?','An Amazon SQS queue between the website and the fulfillment service. The queue absorbs spikes, consumers work at their own pace, failed messages return after the visibility timeout, and a dead-letter queue catches repeated failures. Scale consumers on queue depth.','SNS on its own pushes messages to subscribers and does not buffer them for a slow consumer. A bigger fleet only moves the limit and costs more. More load balancer capacity does not stop the downstream service from being overloaded.','scenario'],
+['sc10',2,'Scenario: Multi-Region data',3,'A global gaming company needs a leaderboard database that serves players in two Regions with single-digit millisecond reads and writes, and keeps working if one Region fails. Which database fits?','Amazon DynamoDB global tables. They replicate across Regions, and players read and write in the nearest Region, so the other Region keeps serving if one fails.','RDS Multi-AZ protects against a zone failure only, not a Regional one. An RDS cross-Region read replica takes writes only after a manual promotion. Aurora Global Database has one writer Region at a time, so writes in the second Region are not local.','scenario'],
+['sc11',2,'Scenario: Resilient hybrid link',3,'A company runs its application in AWS and its database in an on-premises data center. A single Direct Connect link failed last month and caused an outage. How do you make the connection resilient at a reasonable cost?','Add a Site-to-Site VPN as a backup path, or order a second Direct Connect connection at a different location for the highest resilience. The routing prefers Direct Connect and fails over to the backup path automatically.','A second connection at the same location can share the same failure points. A bigger database server does not fix the link. Relying on the open internet without a VPN breaks the private connectivity requirement.','scenario'],
+['sc12',3,'Scenario: Caching',2,'A product catalog on RDS serves thousands of identical read queries per second, and database CPU is at 90 percent. Page latency is rising. The data changes only a few times a day. What is the best fix?','Add an in-memory cache such as ElastiCache for Redis in front of the database, using cache-aside with a time to live. Most reads are served from memory, which lowers database load and latency.','A bigger RDS instance costs more and still serves every read from the database. Multi-AZ improves availability, not read performance. Read replicas help, but identical hot queries are served faster and cheaper from a cache.','scenario'],
+['sc13',3,'Scenario: Global latency',2,'A company serves large product videos from S3 in us-east-1 to users around the world, and viewers far from the Region see slow start times. Which change helps most?','Put Amazon CloudFront in front of the S3 bucket so videos are cached at edge locations close to viewers, and use origin access control so that only CloudFront can read the bucket.','S3 Transfer Acceleration helps individual long-distance transfers but does not cache popular videos near many viewers. A larger instance is irrelevant. Replicating to buckets in many Regions adds cost and needs custom routing that CloudFront provides natively.','scenario'],
+['sc14',3,'Scenario: Streaming ingestion',2,'A company collects clickstream events from millions of devices and needs them delivered to S3 for analytics every minute, with no servers to manage and no custom consumer code. What do you use?','Amazon Data Firehose. It ingests the stream, buffers it, and delivers it to S3, optionally converting to Parquet, with no consumers to write or scale.','Kinesis Data Streams needs consumer code, or another service, to land data in S3, and you manage capacity. SQS is a message queue and does not deliver to S3 by itself. Running a custom fleet adds operations work.','scenario'],
+['sc15',3,'Scenario: Database performance',3,'A gaming leaderboard on DynamoDB has one hot partition during tournaments, and requests are throttled even though the table has spare capacity overall. What do you do?','Redesign the key so requests spread evenly, for example by adding a calculated or random suffix to hot keys (write sharding), and use DAX to absorb hot reads. Spare capacity elsewhere in the table cannot help one hot key.','Raising table capacity adds cost and does not fix a hot key. A global secondary index does not remove the hot base-table key. On-demand mode helps with bursts, but a single very hot key can still be throttled.','scenario'],
+['sc16',3,'Scenario: Shared high-speed storage',2,'A media company runs a Linux render farm of hundreds of EC2 instances. All instances must read and write the same files at very high throughput and low latency, and the data comes from S3. Which storage fits?','Amazon FSx for Lustre, linked to the S3 bucket. It is a parallel file system built for high-performance computing, with high throughput and low latency.','EBS volumes attach to one instance at a time, apart from limited Multi-Attach. EFS is shared but is not built for the highest HPC throughput. S3 alone is object storage, not a file system for many writers.','scenario'],
+['sc17',4,'Scenario: Compute pricing mix',2,'A company runs 20 EC2 instances around the clock for a core system and expects to keep them for three years. It also runs a nightly batch job that can restart if interrupted. How do you minimize cost for both?','Cover the steady instances with Savings Plans or Reserved Instances for a one-year or three-year term, and run the batch job on Spot Instances. Steady usage gets the commitment discount, and interruptible work gets the deepest discount.','All On-Demand pays full price for predictable usage. All Spot risks interruptions for the core system. A Dedicated Host raises cost and is only for licensing or compliance needs.','scenario'],
+['sc18',4,'Scenario: Storage tiering',2,'A company keeps 200 TB of application logs. The logs are searched often for 30 days, rarely for the next 11 months, and must be kept for 7 years for audits. Retrieval within hours is acceptable for old logs. What is the cheapest design?','Keep logs in S3 Standard for 30 days, use a lifecycle rule to move them to an infrequent access class such as Standard-IA, then to S3 Glacier Flexible Retrieval or Deep Archive for the rest of the 7 years, and expire them afterward.','Keeping everything in Standard costs the most. Intelligent-Tiering suits unpredictable access, but this pattern is known, so lifecycle rules are cheaper. EBS volumes and EFS cost far more per GB for archives.','scenario'],
+['sc19',4,'Scenario: Network cost',2,'A workload in private subnets sends several terabytes a month to S3 and DynamoDB through a NAT gateway, and the NAT data-processing charge is large. How do you cut the cost without changing the application?','Add gateway VPC endpoints for S3 and DynamoDB and update the route tables. The traffic then bypasses the NAT gateway, and gateway endpoints have no hourly or data charge.','Adding more NAT gateways multiplies the cost. Moving instances to public subnets exposes them and still leaves other charges. Interface endpoints for S3 add hourly and data charges that the free gateway endpoint avoids.','scenario'],
+['sc20',4,'Scenario: Right-sizing',2,'A team over-provisioned dozens of EC2 instances and does not know which ones. They want data-driven recommendations without changing any code. What should they do?','Turn on AWS Compute Optimizer. It analyzes CloudWatch utilization data and recommends smaller instance types or other families, with estimated savings. Apply the recommendations after testing.','Cost Explorer shows spend but gives no utilization-based sizing advice. Buying Reserved Instances for oversized instances locks in the waste. Auto Scaling changes the number of instances, not the size of each one.','scenario']
+];
+var CARDS=RAW.concat(SCEN).map(function(r){return {id:r[0],d:r[1],t:r[2],l:r[3],q:r[4],a:r[5],x:r[6]||'',k:r[7]||''};});
+
+/* ---------- Helpers ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function h(tag,attrs){
+  var el=document.createElement(tag);
+  if(attrs){for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;
+    if(k==='class')el.className=v;
+    else if(k==='text')el.textContent=v;
+    else if(k.slice(0,2)==='on')el.addEventListener(k.slice(2),v);
+    else if(v===true)el.setAttribute(k,'');
+    else el.setAttribute(k,v);}}
+  for(var i=2;i<arguments.length;i++){add(el,arguments[i]);}
+  return el;
+}
+function add(el,kid){
+  if(kid==null||kid===false)return;
+  if(Array.isArray(kid)){kid.forEach(function(k){add(el,k);});return;}
+  el.appendChild(kid.nodeType?kid:document.createTextNode(String(kid)));
+}
+function pad(n){return String(n).padStart(2,'0');}
+function ymd(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseD(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12);}
+function addDays(s,n){var d=parseD(s);d.setDate(d.getDate()+n);return ymd(d);}
+function daysBetween(a,b){return Math.round((parseD(b)-parseD(a))/86400000);}
+function today(){return ymd();}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function shortDate(s){var d=parseD(s);return MON[d.getMonth()]+' '+d.getDate();}
+function fmtTs(ts){var d=new Date(ts);return MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+function fmtDur(ms){var s=Math.round(ms/1000);var m=Math.floor(s/60);var r=s%60;return m+':'+pad(r);}
+function mins(ms){return Math.round(ms/60000*10)/10;}
+function pct(a,b){return b>0?Math.round(a/b*100):null;}
+function pctTxt(a,b){var p=pct(a,b);return p==null?'–':p+'%';}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function domain(id){return DOMAINS.filter(function(d){return d.id===id;})[0];}
+function chipD(id){var d=domain(id);return h('span',{class:'chip d'+id,title:d.name},'D'+id+' '+d.short);}
+function csv(rows){return rows.map(function(r){return r.map(function(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\n');}
+function svg(name,attrs){var el=document.createElementNS('http://www.w3.org/2000/svg',name);for(var k in attrs){el.setAttribute(k,attrs[k]);}for(var i=2;i<arguments.length;i++){var kid=arguments[i];if(kid==null)continue;el.appendChild(typeof kid==='string'?document.createTextNode(kid):kid);}return el;}
+
+/* ---------- Storage ---------- */
+var KEY='saa-c03-flashcards-v1';
+var storageOK=true;
+function defaults(){return {v:1,settings:{name:'',goal:20,theme:'auto',size:20,setup:null},progress:{},sessions:[],custom:[],daily:{}};}
+function num(v,min,max,def){v=Number(v);if(!isFinite(v))return def;return Math.min(max,Math.max(min,Math.round(v)));}
+function str(v,max){return typeof v==='string'?v.slice(0,max):'';}
+var MODE_IDS=['smart','drill','weighted','weak','flagged','all'];
+function cleanDomains(v){
+  var out=[];
+  if(Array.isArray(v)){v.forEach(function(x){x=Number(x);if(x>=1&&x<=4&&x%1===0&&out.indexOf(x)<0)out.push(x);});}
+  return out.length?out.sort():[1,2,3,4];
+}
+function cleanSetup(s,size){
+  if(!s||typeof s!=='object'||Array.isArray(s))return null;
+  return {mode:MODE_IDS.indexOf(s.mode)>=0?s.mode:'smart',domains:cleanDomains(s.domains),topic:str(s.topic,40),level:num(s.level,0,3,0),type:(s.type==='concept'||s.type==='scenario')?s.type:'',size:num(s.size,0,200,size),shuffle:s.shuffle!==false};
+}
+function cleanSession(x){
+  if(!x||typeof x!=='object'||Array.isArray(x))return null;
+  var ts=Number(x.ts);if(!isFinite(ts)||ts<=0)return null;
+  var n=num(x.n,0,100000,0);var ok=Math.min(n,num(x.ok,0,100000,0));
+  var ratings=[0,0,0,0];if(Array.isArray(x.ratings)){for(var i=0;i<4;i++)ratings[i]=num(x.ratings[i],0,100000,0);}
+  var by={};
+  if(x.by&&typeof x.by==='object'&&!Array.isArray(x.by)){[1,2,3,4].forEach(function(d){var e=x.by[d];if(Array.isArray(e)){var en=num(e[0],0,100000,0);by[d]=[en,Math.min(en,num(e[1],0,100000,0))];}});}
+  var missed=Array.isArray(x.missed)?x.missed.filter(function(m){return typeof m==='string'&&m;}).slice(0,200).map(function(m){return m.slice(0,40);}):[];
+  return {id:str(x.id,40)||'s'+Math.round(ts),ts:ts,mode:MODE_IDS.indexOf(x.mode)>=0?x.mode:'drill',domains:cleanDomains(x.domains),topic:str(x.topic,40),n:n,ok:ok,ms:num(x.ms,0,9e10,0),by:by,ratings:ratings,missed:missed};
+}
+function normalize(o){
+  var d=defaults();
+  if(!o||typeof o!=='object'||Array.isArray(o))return d;
+  var s=o.settings&&typeof o.settings==='object'?o.settings:{};
+  d.settings.name=str(s.name,60);
+  d.settings.goal=num(s.goal,1,500,20);
+  d.settings.theme=['auto','light','dark'].indexOf(s.theme)>=0?s.theme:'auto';
+  d.settings.size=num(s.size,0,200,20);
+  d.settings.setup=cleanSetup(s.setup,d.settings.size);
+  if(o.progress&&typeof o.progress==='object'){
+    Object.keys(o.progress).forEach(function(id){
+      var p=o.progress[id];if(!p||typeof p!=='object')return;
+      d.progress[id]={box:num(p.box,0,5,0),due:/^\d{4}-\d{2}-\d{2}$/.test(p.due)?p.due:today(),seen:num(p.seen,0,1e6,0),ok:num(p.ok,0,1e6,0),bad:num(p.bad,0,1e6,0),last:num(p.last,0,9e15,0),flag:!!p.flag,note:str(p.note,1000),ms:num(p.ms,0,9e12,0),h:Array.isArray(p.h)?p.h.slice(-8).map(function(x){return num(x,0,3,0);}):[]};
+    });
+  }
+  if(Array.isArray(o.sessions)){d.sessions=o.sessions.map(cleanSession).filter(Boolean).slice(0,300);}
+  if(Array.isArray(o.custom)){d.custom=o.custom.filter(function(c){return c&&typeof c.id==='string'&&typeof c.q==='string'&&typeof c.a==='string';}).slice(0,500).map(function(c){return {id:str(c.id,40),d:num(c.d,1,4,1),t:str(c.t,40)||'My cards',l:num(c.l,1,3,2),q:str(c.q,600),a:str(c.a,1200),x:str(c.x,600)};});}
+  if(o.daily&&typeof o.daily==='object'){
+    Object.keys(o.daily).forEach(function(k){
+      var e=o.daily[k];if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!e||typeof e!=='object')return;
+      var dd={};if(e.d&&typeof e.d==='object'){Object.keys(e.d).forEach(function(x){if(Array.isArray(e.d[x]))dd[x]=[num(e.d[x][0],0,1e6,0),num(e.d[x][1],0,1e6,0)];});}
+      d.daily[k]={n:num(e.n,0,1e6,0),ok:num(e.ok,0,1e6,0),ms:num(e.ms,0,9e12,0),d:dd};
+    });
+  }
+  return d;
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){
+      try{return normalize(JSON.parse(raw));}
+      catch(e){try{localStorage.setItem(KEY+'-corrupt',raw);}catch(e2){}}
+    }
+  }catch(e){storageOK=false;}
+  return defaults();
+}
+var store=load();
+var saveTimer=null;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(store));if(!storageOK){storageOK=true;}}
+  catch(e){storageOK=false;}
+  showBanner();
+}
+function showBanner(){
+  var b=$('#banner');
+  if(storageOK){b.hidden=true;return;}
+  b.hidden=false;b.textContent='This browser is not letting the page save your progress. You can keep studying, but export a backup from Settings before you close the page.';
+}
+
+/* ---------- Theme ---------- */
+function applyTheme(){
+  var t=store.settings.theme;
+  if(t==='auto')document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',t);
+}
+applyTheme();
+
+/* ---------- Cards and progress ---------- */
+function allCards(){
+  return CARDS.concat(store.custom.map(function(c){return {id:c.id,d:c.d,t:c.t,l:c.l,q:c.q,a:c.a,x:c.x,custom:true};}));
+}
+function cardById(id){var a=allCards();for(var i=0;i<a.length;i++){if(a[i].id===id)return a[i];}return null;}
+function prog(id){return store.progress[id]||null;}
+function getP(id){
+  if(!store.progress[id])store.progress[id]={box:0,due:today(),seen:0,ok:0,bad:0,last:0,flag:false,note:'',ms:0,h:[]};
+  return store.progress[id];
+}
+var INTERVALS=[0,1,3,7,14,30];
+function nextBox(box,r){
+  if(r===0)return 1;
+  if(r===1)return Math.max(1,box);
+  if(r===2)return Math.min(5,Math.max(1,box)+1);
+  return Math.min(5,Math.max(1,box)+2);
+}
+function intervalDays(box,r){
+  if(r===0)return 0;
+  if(r===1)return Math.max(1,Math.ceil(INTERVALS[box]/2));
+  return INTERVALS[box];
+}
+function previewLabel(p,r){
+  var box=nextBox(p?p.box:0,r);var d=intervalDays(box,r);
+  if(d===0)return 'again today';
+  if(d===1)return 'in 1 day';
+  return 'in '+d+' days';
+}
+function applyRating(p,r){
+  p.seen+=1;
+  if(r>=1)p.ok+=1;else p.bad+=1;
+  p.box=nextBox(p.box,r);
+  p.due=addDays(today(),intervalDays(p.box,r));
+  p.last=Date.now();
+  p.h=(p.h||[]).concat([r]).slice(-8);
+}
+function recordDaily(card,r,ms){
+  var k=today();
+  var e=store.daily[k]||(store.daily[k]={n:0,ok:0,ms:0,d:{}});
+  e.n+=1;if(r>=1)e.ok+=1;e.ms+=ms;
+  var dd=e.d[card.d]||(e.d[card.d]=[0,0]);
+  dd[0]+=1;if(r>=1)dd[1]+=1;
+}
+function statusOf(c){
+  var p=prog(c.id);
+  if(!p||!p.seen)return 'new';
+  if(p.box>=4)return 'mastered';
+  return 'learning';
+}
+function dueLabel(p){
+  if(!p||!p.seen)return 'New';
+  var n=daysBetween(today(),p.due);
+  if(n<=0)return 'Due now';
+  if(n===1)return 'Due tomorrow';
+  return 'Due in '+n+' days';
+}
+
+/* ---------- Statistics ---------- */
+function streaks(){
+  var keys=Object.keys(store.daily).filter(function(k){return store.daily[k].n>0;}).sort();
+  var best=0,run=0,prev=null;
+  keys.forEach(function(k){
+    if(prev&&daysBetween(prev,k)===1)run+=1;else run=1;
+    if(run>best)best=run;prev=k;
+  });
+  var cur=0,t=today();
+  var day=store.daily[t]&&store.daily[t].n>0?t:addDays(t,-1);
+  while(store.daily[day]&&store.daily[day].n>0){cur+=1;day=addDays(day,-1);}
+  return {cur:cur,best:best};
+}
+function computeStats(){
+  var cards=allCards();var t=today();
+  var dom={};DOMAINS.forEach(function(d){dom[d.id]={total:0,seen:0,mastered:0,reviews:0,ok:0};});
+  var topics={};var boxes=[0,0,0,0,0,0];var due=0,fresh=0,weak=0,flagged=0,mastered=0,seen=0;var scen={reviews:0,ok:0};
+  cards.forEach(function(c){
+    var p=prog(c.id);var D=dom[c.d];D.total+=1;
+    var T=topics[c.t]||(topics[c.t]={t:c.t,d:c.d,total:0,reviews:0,ok:0});T.total+=1;
+    if(p&&p.seen){
+      seen+=1;D.seen+=1;boxes[p.box]+=1;T.reviews+=p.seen;T.ok+=p.ok;if(c.k==='scenario'){scen.reviews+=p.seen;scen.ok+=p.ok;}
+      if(p.box>=4){mastered+=1;D.mastered+=1;}
+      if(p.due<=t)due+=1;
+      if(p.box<=2&&p.bad>0)weak+=1;
+    }else{boxes[0]+=1;fresh+=1;}
+    if(p&&p.flag)flagged+=1;
+  });
+  var totalRev=0,totalOk=0,totalMs=0;
+  Object.keys(store.daily).forEach(function(k){
+    var e=store.daily[k];totalRev+=e.n;totalOk+=e.ok;totalMs+=e.ms;
+    Object.keys(e.d||{}).forEach(function(x){if(dom[x]){dom[x].reviews+=e.d[x][0];dom[x].ok+=e.d[x][1];}});
+  });
+  var weighted=0;DOMAINS.forEach(function(d){var D=dom[d.id];if(D.total)weighted+=d.weight*(D.mastered/D.total);});
+  return {cards:cards.length,dom:dom,topics:topics,boxes:boxes,due:due,fresh:fresh,weak:weak,flagged:flagged,mastered:mastered,seen:seen,reviews:totalRev,ok:totalOk,ms:totalMs,weighted:Math.round(weighted),scen:scen,streak:streaks()};
+}
+function lastDays(n){var out=[];var t=today();for(var i=n-1;i>=0;i--)out.push(addDays(t,-i));return out;}
+
+/* ---------- Modal, toast, export ---------- */
+function modal(title,body,actions){
+  return new Promise(function(resolve){
+    var prev=document.activeElement;var root=$('#modalRoot');
+    var box=h('div',{class:'modal',role:'dialog','aria-modal':'true','aria-labelledby':'mt'},
+      h('h2',{id:'mt',text:title}),body,
+      h('div',{class:'row end',style:'margin-top:1rem'},actions.map(function(a,i){
+        return h('button',{class:'btn '+(a.kind||''),type:'button','data-i':i,onclick:function(){if(a.run){a.run();return;}close(a.value);}},a.label);
+      })));
+    var overlay=h('div',{class:'overlay'},box);
+    function focusables(){return Array.prototype.slice.call(box.querySelectorAll('button,input,textarea,select,a[href]')).filter(function(x){return !x.disabled;});}
+    function onKey(e){
+      if(e.key==='Escape'){e.preventDefault();close(null);}
+      else if(e.key==='Tab'){var f=focusables();if(!f.length)return;var first=f[0],last=f[f.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+    }
+    function close(v){document.removeEventListener('keydown',onKey,true);root.replaceChildren();if(prev&&prev.focus)prev.focus();resolve(v);}
+    document.addEventListener('keydown',onKey,true);
+    root.replaceChildren(overlay);
+    var f=focusables();var target=box.querySelector('textarea')||f[f.length-1]||box;if(target.focus)target.focus();
+  });
+}
+function confirmBox(title,text,okLabel,danger){
+  return modal(title,h('p',{text:text}),[{label:'Cancel',value:false},{label:okLabel||'OK',value:true,kind:danger?'danger':'primary'}]);
+}
+var toastT=null;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on');},2600);}
+var downloadsNS=null;
+(function(){
+  try{
+    if(window.claude&&typeof window.claude.use==='function'){
+      window.claude.use('downloads').then(function(ns){downloadsNS=ns||null;}).catch(function(){downloadsNS=null;});
+    }
+  }catch(e){downloadsNS=null;}
+})();
+function exportFile(filename,text){
+  if(downloadsNS){
+    downloadsNS.save({filename:filename,data:text}).then(function(){toast('File saved');}).catch(function(e){
+      if(e&&e.code==='declined')return;
+      copyFallback(filename,text);
+    });
+  }else copyFallback(filename,text);
+}
+function copyFallback(filename,text){
+  var ta=h('textarea',{readonly:true,rows:'8','aria-label':'File contents'});ta.value=text;
+  var status=h('p',{class:'small',role:'status','aria-live':'polite',style:'min-height:1.4em;margin:.4rem 0 0'});
+  function say(msg,ok){status.textContent=msg;status.style.color=ok?'var(--good)':'var(--bad)';}
+  function selectAll(){try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);}catch(e){}}
+  function legacyCopy(){var ok=false;selectAll();try{ok=document.execCommand('copy')===true;}catch(e){ok=false;}return ok;}
+  function blocked(){selectAll();say('Copying was blocked in this view. The text is selected, so press Ctrl+C (Command+C on a Mac) to copy it.',false);}
+  function done(){say('Copied to the clipboard.',true);toast('Copied');}
+  function copy(){
+    if(window.isSecureContext&&navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){if(legacyCopy())done();else blocked();});
+    }else if(legacyCopy())done();
+    else blocked();
+  }
+  var body=h('div',null,h('p',{text:'Saving a file is not available here. Copy the text below and paste it into a file named '+filename+'.'}),ta,status);
+  modal('Copy '+filename,body,[{label:'Copy text',kind:'primary',run:copy},{label:'Close',value:null}]);
+  setTimeout(selectAll,50);
+}
+
+/* ---------- Study session ---------- */
+var S=null;           // active session
+var timerId=null;
+function clearTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function defaultSetup(){return {mode:'smart',domains:[1,2,3,4],topic:'',level:0,type:'',size:store.settings.size,shuffle:true};}
+var setup=Object.assign(defaultSetup(),store.settings.setup||{});
+function cmpDue(a,b){var pa=prog(a.id),pb=prog(b.id);if(pa.due!==pb.due)return pa.due<pb.due?-1:1;return pa.box-pb.box;}
+function weightedPick(pool,n){
+  var by={1:[],2:[],3:[],4:[]};pool.forEach(function(c){by[c.d].push(c);});
+  DOMAINS.forEach(function(d){by[d.id]=shuffle(by[d.id]);});
+  var sel=DOMAINS.filter(function(d){return by[d.id].length;});
+  var wsum=sel.reduce(function(a,d){return a+d.weight;},0);
+  var alloc={},assigned=0,target=Math.min(n,pool.length);
+  sel.forEach(function(d){alloc[d.id]=Math.min(by[d.id].length,Math.round(n*d.weight/wsum));assigned+=alloc[d.id];});
+  var guard=0;
+  while(assigned<target&&guard++<1000){sel.forEach(function(d){if(assigned<target&&alloc[d.id]<by[d.id].length){alloc[d.id]+=1;assigned+=1;}});}
+  guard=0;
+  while(assigned>target&&guard++<1000){sel.forEach(function(d){if(assigned>target&&alloc[d.id]>0){alloc[d.id]-=1;assigned-=1;}});}
+  var out=[];sel.forEach(function(d){out=out.concat(by[d.id].slice(0,alloc[d.id]));});
+  return shuffle(out);
+}
+function filteredCards(o){
+  return allCards().filter(function(c){
+    return o.domains.indexOf(c.d)>=0&&(!o.topic||c.t===o.topic)&&(!o.level||c.l===o.level)&&(!o.type||(o.type==='scenario'?c.k==='scenario':c.k!=='scenario'));
+  });
+}
+function buildQueue(o){
+  var cards=filteredCards(o);var t=today();var list=[];
+  var seenFn=function(c){var p=prog(c.id);return p&&p.seen;};
+  if(o.mode==='smart'){
+    var due=cards.filter(function(c){return seenFn(c)&&prog(c.id).due<=t;}).sort(cmpDue);
+    var fresh=shuffle(cards.filter(function(c){return !seenFn(c);}));
+    list=o.dueOnly?due:due.concat(fresh);
+  }else if(o.mode==='drill'){list=shuffle(cards);}
+  else if(o.mode==='weighted'){list=weightedPick(cards,o.size>0?o.size:cards.length);}
+  else if(o.mode==='weak'){
+    list=cards.filter(function(c){var p=prog(c.id);return p&&p.seen&&p.box<=2&&p.bad>0;}).sort(function(a,b){return prog(a.id).box-prog(b.id).box;});
+  }else if(o.mode==='flagged'){list=cards.filter(function(c){var p=prog(c.id);return p&&p.flag;});}
+  else{list=o.shuffle?shuffle(cards):cards;}
+  if(o.mode!=='weighted'&&o.size>0)list=list.slice(0,o.size);
+  return list.map(function(c){return c.id;});
+}
+var MODES=[
+  ['smart','Smart review','Cards that are due, then new cards. Uses spaced repetition.'],
+  ['drill','Quick drill','Random cards from the filters you choose.'],
+  ['weighted','Exam-weighted drill','Random cards in the same proportions as the exam domains (30, 26, 24, and 20 percent).'],
+  ['weak','Weak cards','Cards you missed and have not yet learned well.'],
+  ['flagged','Flagged cards','Cards you marked to come back to.'],
+  ['all','All cards in order','Every card that matches the filters.']
+];
+function startSession(o,ids){
+  var queue=ids||buildQueue(o);
+  if(!queue.length){toast('No cards match, so no session was started.');return false;}
+  S={id:'s'+Date.now(),start:Date.now(),opts:JSON.parse(JSON.stringify(o)),queue:queue.slice(),i:0,res:[],requeue:{},flipped:false,cardStart:Date.now(),done:null};
+  location.hash='#study';
+  if((location.hash||'#study')==='#study')route();
+  return true;
+}
+function rate(r){
+  if(!S||S.done)return;
+  var c=cardById(S.queue[S.i]);if(!c){S.i+=1;next();return;}
+  var p=getP(c.id);var ms=Math.min(120000,Date.now()-S.cardStart);
+  var first=!S.requeue[c.id]&&!S.res.some(function(x){return x.id===c.id;});
+  applyRating(p,r);p.ms+=ms;recordDaily(c,r,ms);
+  S.res.push({id:c.id,d:c.d,t:c.t,r:r,ms:ms,first:first});
+  if(r===0&&(S.requeue[c.id]||0)<2){S.requeue[c.id]=(S.requeue[c.id]||0)+1;S.queue.splice(Math.min(S.queue.length,S.i+4),0,c.id);}
+  S.i+=1;save();next();
+}
+function next(){
+  if(S.i>=S.queue.length){finishSession();return;}
+  S.flipped=false;S.cardStart=Date.now();renderStudy();
+}
+function finishSession(){
+  clearTimer();
+  var firsts=S.res.filter(function(x){return x.first;});
+  var ok=firsts.filter(function(x){return x.r>=1;}).length;
+  var by={};firsts.forEach(function(x){var e=by[x.d]||(by[x.d]=[0,0]);e[0]+=1;if(x.r>=1)e[1]+=1;});
+  var ratings=[0,0,0,0];S.res.forEach(function(x){ratings[x.r]+=1;});
+  var missed=[];firsts.forEach(function(x){if(x.r<=1&&missed.indexOf(x.id)<0)missed.push(x.id);});
+  var ms=Date.now()-S.start;
+  var rec={id:S.id,ts:S.start,mode:S.opts.mode,domains:S.opts.domains,topic:S.opts.topic||'',n:firsts.length,ok:ok,ms:ms,by:by,ratings:ratings,missed:missed};
+  if(firsts.length){store.sessions.unshift(rec);store.sessions=store.sessions.slice(0,300);save();}
+  S.done=rec;renderStudy();
+}
+function quitSession(){
+  if(!S)return;
+  if(S.res.length){finishSession();}else{S=null;clearTimer();renderStudy();}
+}
+
+/* ---------- Views: shared ---------- */
+function setNav(key){
+  var links=document.querySelectorAll('#nav a');
+  Array.prototype.forEach.call(links,function(a){if(a.getAttribute('data-r')===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+}
+function main(){return $('#main');}
+function bar(value,total){var p=pct(value,total);return h('div',{class:'bar'},h('i',null,h('b',{style:'width:'+(p||0)+'%'})),h('span',{text:p==null?'–':p+'%'}));}
+function ring(value,goal){
+  var r=34,c=2*Math.PI*r,f=Math.min(1,goal>0?value/goal:0);
+  return svg('svg',{class:'ring',width:'96',height:'96',viewBox:'0 0 96 96',role:'img','aria-label':value+' of '+goal+' cards today'},
+    svg('circle',{cx:'48',cy:'48',r:r,fill:'none',stroke:'var(--surface2)','stroke-width':'10'}),
+    svg('circle',{cx:'48',cy:'48',r:r,fill:'none',stroke:'var(--brand)','stroke-width':'10','stroke-linecap':'round','stroke-dasharray':(c*f)+' '+c,transform:'rotate(-90 48 48)'}),
+    svg('text',{x:'48',y:'53','text-anchor':'middle','font-size':'18',fill:'var(--text)'},String(value)));
+}
+
+/* ---------- View: Study ---------- */
+function renderStudy(){
+  var m=main();m.replaceChildren();clearTimer();
+  if(S&&S.done){renderSummary(m);return;}
+  if(S){renderCard(m);return;}
+  renderSetup(m);
+}
+function limitsPanel(){
+  var items=[
+    ['Your progress stays in this browser.','It is saved on this device only. Clearing your browser data, using a private window, or switching devices will lose it, and your instructor cannot see it. Export a backup from Settings now and then.'],
+    ['These are practice cards, not real exam questions.','They were written for this course. They are not official AWS material and do not cover every exam topic. Check details such as limits and prices against the current AWS documentation.'],
+    ['Flashcards test recall, not hands-on skill.','Use them together with your labs and full practice exams. Real exam questions are scenario based, and several answers can look plausible.'],
+    ['Scores are study measures.','Mastery and accuracy show how you are doing on this deck. They do not predict your exam result.'],
+    ['Safari can clear saved progress.','On a Mac, iPhone, or iPad, Safari may erase a site’s saved data if you do not visit it for about a week. Chrome, Firefox, and Edge keep it longer. In any browser, export a backup from Settings now and then.'],
+    ['Saving files may not work everywhere.','If a download is blocked, the app shows the text so that you can copy it.']
+  ];
+  return h('section',{class:'panel limits','aria-labelledby':'lim-h'},
+    h('h3',{id:'lim-h',text:'Before you start: what to know'}),
+    h('ul',null,items.map(function(i){return h('li',null,h('b',{text:i[0]+' '}),i[1]);})));
+}
+function renderSetup(m){
+  var st=computeStats();
+  var name=store.settings.name?store.settings.name+', you':'You';
+  m.appendChild(h('h2',{text:'Study'}));
+  m.appendChild(h('p',{class:'muted',text:name+' have '+st.due+' card'+(st.due===1?'':'s')+' due and '+st.fresh+' new card'+(st.fresh===1?'':'s')+'. Pick a mode, then start.'}));
+  m.appendChild(limitsPanel());
+  var form=h('form',{class:'grid g2','aria-label':'Session setup'});
+  form.addEventListener('submit',function(e){e.preventDefault();begin();});
+  var left=h('div',{class:'panel'});
+  var modes=h('fieldset',null,h('legend',{class:'legend',text:'Mode'}));
+  MODES.forEach(function(md){
+    var inp=h('input',{type:'radio',name:'mode',value:md[0]});if(setup.mode===md[0])inp.checked=true;
+    inp.addEventListener('change',function(){setup.mode=md[0];preview();});
+    modes.appendChild(h('label',{class:'choice'},inp,h('span',null,h('b',{text:md[1]}),h('span',{class:'muted small',text:md[2]}))));
+  });
+  left.appendChild(modes);
+  var right=h('div',{class:'panel'});
+  var dom=h('fieldset',null,h('legend',{class:'legend',text:'Exam domains'}));
+  var chips=h('div',{class:'chips'});
+  DOMAINS.forEach(function(d){
+    var cnt=allCards().filter(function(c){return c.d===d.id;}).length;
+    var inp=h('input',{type:'checkbox',value:d.id});inp.checked=setup.domains.indexOf(d.id)>=0;
+    inp.addEventListener('change',function(){
+      var v=[];Array.prototype.forEach.call(chips.querySelectorAll('input'),function(x){if(x.checked)v.push(Number(x.value));});
+      setup.domains=v;fillTopics();preview();
+    });
+    chips.appendChild(h('label',{class:'chk'},inp,h('span',null,'D'+d.id+' '+d.short+' ('+d.weight+'%) · '+cnt)));
+  });
+  dom.appendChild(chips);right.appendChild(dom);
+  var topicSel=h('select',{id:'f-topic'});
+  var lvlSel=h('select',{id:'f-level'});
+  [[0,'Any level'],[1,'Foundation'],[2,'Core'],[3,'Advanced']].forEach(function(o){var op=h('option',{value:o[0],text:o[1]});if(Number(setup.level)===o[0])op.selected=true;lvlSel.appendChild(op);});
+  lvlSel.addEventListener('change',function(){setup.level=Number(lvlSel.value);preview();});
+  function fillTopics(){
+    topicSel.replaceChildren(h('option',{value:'',text:'All topics'}));
+    var topics={};filteredCards({domains:setup.domains,topic:'',level:0,type:setup.type}).forEach(function(c){topics[c.t]=true;});
+    Object.keys(topics).sort().forEach(function(t){var op=h('option',{value:t,text:t});if(setup.topic===t)op.selected=true;topicSel.appendChild(op);});
+    if(setup.topic&&!topics[setup.topic])setup.topic='';
+  }
+  topicSel.addEventListener('change',function(){setup.topic=topicSel.value;preview();});
+  fillTopics();
+  right.appendChild(h('div',{class:'field'},h('label',{for:'f-topic',text:'Topic'}),topicSel));
+  right.appendChild(h('div',{class:'field'},h('label',{for:'f-level',text:'Difficulty'}),lvlSel));
+  var typeSel=h('select',{id:'f-type'});
+  [['','All card types'],['concept','Concept cards'],['scenario','Scenario cards']].forEach(function(o){var op=h('option',{value:o[0],text:o[1]});if((setup.type||'')===o[0])op.selected=true;typeSel.appendChild(op);});
+  typeSel.addEventListener('change',function(){setup.type=typeSel.value;fillTopics();preview();});
+  right.appendChild(h('div',{class:'field'},h('label',{for:'f-type',text:'Card type'}),typeSel));
+  var sizeSel=h('select',{id:'f-size'});
+  [[10,'10 cards'],[20,'20 cards'],[30,'30 cards'],[50,'50 cards'],[0,'All matching cards']].forEach(function(o){var op=h('option',{value:o[0],text:o[1]});if(Number(setup.size)===o[0])op.selected=true;sizeSel.appendChild(op);});
+  sizeSel.addEventListener('change',function(){setup.size=Number(sizeSel.value);preview();});
+  right.appendChild(h('div',{class:'field'},h('label',{for:'f-size',text:'Session length'}),sizeSel));
+  var shuf=h('input',{type:'checkbox',id:'f-shuf'});shuf.checked=!!setup.shuffle;
+  shuf.addEventListener('change',function(){setup.shuffle=shuf.checked;});
+  right.appendChild(h('label',{class:'chk',for:'f-shuf'},shuf,h('span',{text:'Shuffle (for “All cards in order”)'})));
+  var info=h('p',{class:'muted',id:'preview',style:'margin-top:.9rem'});
+  var go=h('button',{class:'btn primary',type:'submit'},'Start session');
+  right.appendChild(info);
+  right.appendChild(h('div',{class:'row'},go,h('span',{class:'muted small'},'Keys: ',h('kbd',{text:'Space'}),' flip, ',h('kbd',{text:'1–4'}),' rate, ',h('kbd',{text:'F'}),' flag')));
+  form.appendChild(left);form.appendChild(right);m.appendChild(form);
+  function preview(){
+    var n=buildQueue(Object.assign({},setup)).length;
+    info.textContent=n?n+' card'+(n===1?'':'s')+' in this session.':'No cards match these choices. Try another mode or more domains.';
+    go.disabled=!n;
+  }
+  function begin(){
+    store.settings.setup=Object.assign({},setup);store.settings.size=setup.size;save();
+    startSession(Object.assign({},setup));
+  }
+  preview();
+  // quick links
+  var base={domains:[1,2,3,4],topic:'',level:0,type:'',shuffle:true};
+  function quick(label,count,opts,why){
+    var btn=h('button',{class:'btn',type:'button',disabled:count===0,'aria-describedby':count===0?'qs-'+opts.mode:null,onclick:function(){startSession(Object.assign({},base,opts));}},label);
+    return h('div',{style:'max-width:260px'},btn,count===0?h('p',{class:'muted small',id:'qs-'+opts.mode,style:'margin:.3rem 0 0',text:why}):null);
+  }
+  var q=h('div',{class:'panel'},h('h3',{text:'Quick starts'}),
+    h('div',{class:'row',style:'align-items:flex-start'},
+      quick('Review due cards ('+st.due+')',st.due,{mode:'smart',dueOnly:true,size:20},'Nothing is due yet. Cards you have studied come back on a schedule.'),
+      quick('20-card exam-weighted drill',st.cards,{mode:'weighted',size:20},''),
+      quick('Practice weak cards ('+st.weak+')',st.weak,{mode:'weak',size:20},'No weak cards yet. Cards you miss will show up here.')),
+    h('p',{class:'muted small',style:'margin-bottom:0',text:'Quick starts use up to 20 cards at a time.'}));
+  m.appendChild(q);
+}
+function renderCard(m){
+  var c=cardById(S.queue[S.i]);
+  if(!c){S.i+=1;next();return;}
+  var p=prog(c.id);var total=S.queue.length;
+  m.appendChild(h('div',{class:'row between'},
+    h('h2',{text:'Card '+(S.i+1)+' of '+total}),
+    h('div',{class:'row'},h('span',{class:'muted',id:'timer','aria-label':'Time spent in this session'},'0:00'),h('button',{class:'btn sm',type:'button',onclick:function(){confirmQuit();}},'End session'))));
+  m.appendChild(h('div',{class:'progress',role:'progressbar','aria-valuemin':'0','aria-valuemax':String(total),'aria-valuenow':String(S.i),'aria-label':'Session progress'},h('span',{style:'width:'+Math.round(S.i/total*100)+'%'})));
+  var flag=h('button',{class:'btn sm ghost',type:'button','aria-pressed':p&&p.flag?'true':'false',onclick:function(){var pp=getP(c.id);pp.flag=!pp.flag;save();flag.setAttribute('aria-pressed',pp.flag?'true':'false');flag.textContent=pp.flag?'Flagged':'Flag card';toast(pp.flag?'Card flagged':'Flag removed');}},p&&p.flag?'Flagged':'Flag card');
+  var card=h('article',{class:'flash','aria-label':'Flashcard'});
+  card.appendChild(h('div',{class:'row between'},h('div',{class:'row'},chipD(c.d),h('span',{class:'chip plain',text:c.t}),h('span',{class:'chip plain',text:LEVELS[c.l]}),c.k==='scenario'?h('span',{class:'chip plain',text:'Scenario'}):null,c.custom?h('span',{class:'chip plain',text:'My card'}):null),flag));
+  card.appendChild(h('div',{class:'side',text:'Question'}));
+  card.appendChild(h('div',{class:'q'+(c.k==='scenario'?' scn':''),text:c.q}));
+  var ans=h('div',{id:'ansbox',tabindex:'-1'});
+  if(S.flipped){
+    ans.appendChild(h('div',{class:'side',text:'Answer'}));
+    ans.appendChild(h('div',{class:'a',text:c.a}));
+    if(c.x)ans.appendChild(h('div',{class:'tip',style:'margin-top:.7rem'},h('b',{text:c.k==='scenario'?'Why not the alternatives: ':'Exam tip: '}),c.x));
+  }
+  card.appendChild(ans);
+  m.appendChild(card);
+  if(!S.flipped){
+    m.appendChild(h('div',{class:'row'},h('button',{class:'btn primary',type:'button',id:'flipbtn',onclick:function(){flip();}},'Show answer'),h('span',{class:'muted small'},'Try to answer in your head first. Press ',h('kbd',{text:'Space'}),'.')));
+  }else{
+    var labels=[['Missed it','r0'],['Hard','r1'],['Got it','r2'],['Easy','r3']];
+    m.appendChild(h('p',{class:'muted small',style:'margin-bottom:.4rem',text:'How well did you recall it?'}));
+    m.appendChild(h('div',{class:'rate'},labels.map(function(l,i){
+      return h('button',{class:'btn '+l[1],type:'button',onclick:function(){rate(i);}},h('span',null,l[0]+' ',h('kbd',{text:String(i+1)})),h('small',{text:previewLabel(p,i)}));
+    })));
+  }
+  var note=h('textarea',{id:'notebox','aria-label':'Your note for this card',placeholder:'Add a memory hook or a reminder for yourself'});note.value=p&&p.note?p.note:'';
+  note.addEventListener('change',function(){getP(c.id).note=note.value.slice(0,1000);save();});
+  m.appendChild(h('details',{class:'panel',style:'margin-top:1rem'},h('summary',{text:'My note'+(p&&p.note?' (saved)':'')}),note));
+  var t0=S.start;var tm=$('#timer');
+  function tick(){if(tm&&document.body.contains(tm))tm.textContent=fmtDur(Date.now()-t0);}
+  tick();timerId=setInterval(tick,1000);
+  if(S.flipped){var ab=$('#ansbox');if(ab)ab.focus({preventScroll:true});}
+}
+function flip(){if(!S||S.done||S.flipped)return;S.flipped=true;renderStudy();}
+function confirmQuit(){
+  confirmBox('End this session?',S.res.length?'You have reviewed '+S.res.length+' card'+(S.res.length===1?'':'s')+'. Your progress is already saved, and you will see a summary.':'You have not rated any cards yet, so nothing will be saved.','End session',false).then(function(ok){if(ok)quitSession();});
+}
+function renderSummary(m){
+  var r=S.done;var p=pct(r.ok,r.n);
+  m.appendChild(h('h2',{text:'Session summary'}));
+  m.appendChild(h('div',{class:'grid g3'},
+    tile(p==null?'–':p+'%','Score on first attempts'),
+    tile(r.ok+' of '+r.n,'Cards recalled'),
+    tile(fmtDur(r.ms),'Time')));
+  var tbl=h('table',null,h('caption',{class:'small muted',style:'text-align:left',text:'Score by exam domain'}),h('thead',null,h('tr',null,h('th',{text:'Domain'}),h('th',{text:'Cards'}),h('th',{text:'Score'}))),h('tbody'));
+  DOMAINS.forEach(function(d){var e=r.by[d.id];if(!e)return;tbl.lastChild.appendChild(h('tr',null,h('td',null,chipD(d.id)),h('td',{text:String(e[0])}),h('td',null,bar(e[1],e[0]))));});
+  m.appendChild(h('div',{class:'panel scroll'},tbl));
+  var miss=r.missed.map(cardById).filter(Boolean);
+  var pn=h('div',{class:'panel'},h('h3',{text:miss.length?'Cards to review again':'No missed cards'}));
+  if(miss.length){
+    var ul=h('ul');miss.forEach(function(c){ul.appendChild(h('li',null,chipD(c.d),' ',c.q));});pn.appendChild(ul);
+    pn.appendChild(h('button',{class:'btn primary',type:'button',onclick:function(){var ids=r.missed.slice();var o=Object.assign({},S.opts,{mode:'drill'});startSession(o,ids);}},'Review these '+miss.length+' now'));
+  }else pn.appendChild(h('p',{class:'muted',text:'Every card was recalled on the first attempt. Nice work.'}));
+  m.appendChild(pn);
+  m.appendChild(h('div',{class:'row'},
+    h('button',{class:'btn primary',type:'button',onclick:function(){S=null;renderStudy();}},'New session'),
+    h('a',{class:'btn',href:'#dashboard',style:'text-decoration:none;display:inline-flex;align-items:center'},'See dashboard'),
+    h('a',{class:'btn',href:'#history',style:'text-decoration:none;display:inline-flex;align-items:center'},'See history')));
+}
+function tile(v,l){return h('div',{class:'tile'},h('div',{class:'v',text:String(v)}),h('div',{class:'l',text:l}));}
+
+/* ---------- View: Dashboard ---------- */
+var trend={domain:0,days:14};
+function renderDashboard(){
+  var m=main();m.replaceChildren();clearTimer();
+  var st=computeStats();var t=today();var goal=store.settings.goal;
+  var todayN=store.daily[t]?store.daily[t].n:0;
+  m.appendChild(h('div',{class:'row between'},
+    h('div',null,h('h2',{text:'Dashboard'}),h('p',{class:'muted',text:(store.settings.name?store.settings.name+' · ':'')+'Progress report for the SAA-C03 deck'})),
+    h('div',{class:'row noprint'},h('button',{class:'btn',type:'button',onclick:exportReport},'Export report (CSV)'))));
+  if(!st.reviews){
+    m.appendChild(h('div',{class:'panel'},h('h3',{text:'No reviews yet'}),h('p',{text:'Finish a study session and your reports will appear here: accuracy by domain, weak topics, trends, and achievements.'}),h('a',{class:'btn primary',href:'#study',style:'text-decoration:none;display:inline-flex;align-items:center'},'Start studying')));
+  }
+  // goal + KPIs
+  var goalPanel=h('div',{class:'panel row'},ring(todayN,goal),h('div',null,h('h3',{text:'Daily goal'}),h('p',{class:'muted',style:'margin:0',text:todayN>=goal?'Goal reached. Great work!':(goal-todayN)+' more card'+(goal-todayN===1?'':'s')+' to reach '+goal+' today.'}),h('p',{class:'muted small',style:'margin:.2rem 0 0',text:'Change the goal in Settings.'})));
+  var last7=lastDays(7).reduce(function(a,k){var e=store.daily[k];if(e){a.n+=e.n;a.ok+=e.ok;}return a;},{n:0,ok:0});
+  var kp=h('div',{class:'grid g3'},
+    tile(st.reviews,'Total reviews'),
+    tile(pctTxt(st.ok,st.reviews),'Accuracy, all time'),
+    tile(pctTxt(last7.ok,last7.n),'Accuracy, last 7 days'),
+    tile(st.mastered+' / '+st.cards,'Cards mastered'),
+    tile(pctTxt(st.scen.ok,st.scen.reviews),'Accuracy on scenario cards'),
+    tile(st.streak.cur+' day'+(st.streak.cur===1?'':'s'),'Current streak (best '+st.streak.best+')'),
+    tile(mins(st.ms)+' min','Study time'));
+  m.appendChild(h('div',{class:'grid g2'},goalPanel,h('div',{class:'panel'},h('h3',{text:'Exam-weighted mastery'}),h('div',{class:'tile',style:'box-shadow:none;border:0;padding:0'},h('div',{class:'v',text:st.weighted+'%'})),h('p',{class:'muted small',text:'Share of cards at mastery level (box 4 or 5), weighted by the exam domain weights. It is a study measure, not a prediction of your exam score.'}),
+    h('div',{class:'row'},h('button',{class:'btn primary',type:'button',disabled:!st.due,onclick:function(){startSession({mode:'smart',dueOnly:true,domains:[1,2,3,4],topic:'',level:0,type:'',size:20,shuffle:true});}},'Review '+st.due+' due card'+(st.due===1?'':'s'))))));
+  m.appendChild(kp);
+  // domain table
+  var tb=h('tbody');
+  DOMAINS.forEach(function(d){
+    var D=st.dom[d.id];
+    tb.appendChild(h('tr',null,
+      h('td',null,chipD(d.id),h('div',{class:'small muted',text:d.name})),
+      h('td',{text:d.weight+'%'}),
+      h('td',{text:D.seen+' / '+D.total}),
+      h('td',null,bar(D.mastered,D.total)),
+      h('td',null,bar(D.ok,D.reviews)),
+      h('td',{text:String(D.reviews)})));
+  });
+  m.appendChild(h('div',{class:'panel scroll'},h('h3',{text:'Performance by exam domain'}),h('table',null,
+    h('thead',null,h('tr',null,['Domain','Exam weight','Cards seen','Mastered','Accuracy','Reviews'].map(function(x){return h('th',{text:x});}))),tb)));
+  // focus areas
+  var weak=Object.keys(st.topics).map(function(k){return st.topics[k];}).filter(function(x){return x.reviews>=3;}).sort(function(a,b){return (a.ok/a.reviews)-(b.ok/b.reviews);}).slice(0,6);
+  var fp=h('div',{class:'panel'},h('h3',{text:'Where to focus next'}));
+  if(!weak.length)fp.appendChild(h('p',{class:'muted',text:'Review at least three cards in a topic and it will show here if it needs work.'}));
+  else{
+    var ftb=h('tbody');
+    weak.forEach(function(x){
+      ftb.appendChild(h('tr',null,h('td',null,h('b',{text:x.t}),' ',chipD(x.d)),h('td',null,bar(x.ok,x.reviews)),h('td',{text:x.reviews+' reviews'}),
+        h('td',null,h('button',{class:'btn sm',type:'button',onclick:function(){startSession({mode:'drill',domains:[x.d],topic:x.t,level:0,size:20,shuffle:true});}},'Drill'))));
+    });
+    fp.appendChild(h('div',{class:'scroll'},h('table',null,ftb)));
+  }
+  m.appendChild(fp);
+  // trend
+  var tp=h('div',{class:'panel'},h('h3',{text:'Trend'}));
+  var dsel=h('select',{id:'t-dom','aria-label':'Domain for trend'});
+  dsel.appendChild(h('option',{value:'0',text:'All domains'}));DOMAINS.forEach(function(d){var o=h('option',{value:d.id,text:'D'+d.id+' '+d.short});if(trend.domain===d.id)o.selected=true;dsel.appendChild(o);});
+  var rsel=h('select',{id:'t-days','aria-label':'Date range'});[[14,'Last 14 days'],[30,'Last 30 days']].forEach(function(o){var op=h('option',{value:o[0],text:o[1]});if(trend.days===o[0])op.selected=true;rsel.appendChild(op);});
+  var holder=h('div');
+  function drawTrend(){holder.replaceChildren(trendChart());}
+  dsel.addEventListener('change',function(){trend.domain=Number(dsel.value);drawTrend();});
+  rsel.addEventListener('change',function(){trend.days=Number(rsel.value);drawTrend();});
+  tp.appendChild(h('div',{class:'row'},dsel,rsel));tp.appendChild(holder);drawTrend();
+  m.appendChild(tp);
+  // mastery distribution
+  var names=['New','Box 1','Box 2','Box 3','Box 4 (mastered)','Box 5 (mastered)'];
+  var cols=['var(--heat0)','var(--heat1)','var(--heat2)','var(--heat3)','var(--heat4)','var(--brand)'];
+  var stack=h('div',{class:'stack',role:'img','aria-label':'Cards by mastery box: '+names.map(function(n,i){return n+' '+st.boxes[i];}).join(', ')});
+  st.boxes.forEach(function(n,i){if(n)stack.appendChild(h('span',{style:'width:'+(n/st.cards*100)+'%;background:'+cols[i]}));});
+  var lg=h('div',{class:'legend-row'});names.forEach(function(n,i){lg.appendChild(h('span',null,h('i',{class:'sw',style:'background:'+cols[i]}),n+': '+st.boxes[i]));});
+  m.appendChild(h('div',{class:'panel'},h('h3',{text:'Mastery levels'}),stack,lg,h('p',{class:'muted small',style:'margin-top:.6rem',text:'Cards move up a box when you recall them and back to box 1 when you miss them. Higher boxes come back less often.'})));
+  // heatmap
+  m.appendChild(h('div',{class:'panel'},h('h3',{text:'Study activity, last 13 weeks'}),heatmap(),h('div',{class:'legend-row'},h('span',null,'Fewer'),[0,1,2,3,4].map(function(l){return h('i',{class:'sw',style:'background:var(--heat'+l+')'});}),h('span',null,'More cards per day'))));
+  // badges
+  m.appendChild(h('div',{class:'panel'},h('h3',{text:'Achievements'}),badges(st)));
+}
+function trendChart(){
+  var days=lastDays(trend.days);var dom=trend.domain;
+  var pts=days.map(function(k){
+    var e=store.daily[k];var n=0,ok=0;
+    if(e){if(dom){var x=e.d&&e.d[dom];if(x){n=x[0];ok=x[1];}}else{n=e.n;ok=e.ok;}}
+    return {k:k,n:n,ok:ok,acc:n?Math.round(ok/n*100):null};
+  });
+  var W=640,H=230,L=38,R=10,T=14,B=34,pw=W-L-R,ph=H-T-B;
+  var maxN=Math.max(5,Math.max.apply(null,pts.map(function(p){return p.n;})));
+  var g=svg('svg',{class:'chart',viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'Reviews per day as bars and accuracy as a line for '+(dom?'domain '+dom:'all domains')+' over the last '+trend.days+' days. A table with the same data follows.'});
+  [0,50,100].forEach(function(v){var y=T+ph-ph*v/100;g.appendChild(svg('line',{class:'grid',x1:L,x2:W-R,y1:y,y2:y}));g.appendChild(svg('text',{class:'axis',x:L-6,y:y+4,'text-anchor':'end'},v+'%'));});
+  var bw=pw/pts.length;
+  pts.forEach(function(p,i){
+    var x=L+i*bw;var bh=p.n/maxN*ph*0.9;
+    if(p.n){g.appendChild(svg('rect',{class:'barfill',x:x+bw*0.2,y:T+ph-bh,width:bw*0.6,height:bh,opacity:'0.35'}));g.appendChild(svg('text',{class:'val',x:x+bw/2,y:T+ph-5,'text-anchor':'middle'},String(p.n)));}
+    if(i%(pts.length>16?3:2)===0)g.appendChild(svg('text',{class:'axis',x:x+bw/2,y:H-12,'text-anchor':'middle'},shortDate(p.k)));
+  });
+  var seg=[];
+  pts.forEach(function(p,i){
+    if(p.acc==null){if(seg.length){drawSeg(seg);seg=[];}return;}
+    seg.push({x:L+i*bw+bw/2,y:T+ph-ph*p.acc/100,acc:p.acc});
+  });
+  if(seg.length)drawSeg(seg);
+  function drawSeg(s){
+    if(s.length>1)g.appendChild(svg('polyline',{class:'line',points:s.map(function(q){return q.x+','+q.y;}).join(' ')}));
+    s.forEach(function(q){g.appendChild(svg('circle',{class:'dot',cx:q.x,cy:q.y,r:'4.5'}));});
+  }
+  var rows=pts.filter(function(p){return p.n;});
+  var det=h('details',{style:'margin-top:.5rem'},h('summary',{text:'View as a table'}));
+  if(!rows.length)det.appendChild(h('p',{class:'muted',text:'No reviews in this range.'}));
+  else det.appendChild(h('table',null,h('thead',null,h('tr',null,h('th',{text:'Date'}),h('th',{text:'Reviews'}),h('th',{text:'Accuracy'}))),h('tbody',null,rows.map(function(p){return h('tr',null,h('td',{text:shortDate(p.k)}),h('td',{text:String(p.n)}),h('td',{text:p.acc+'%'}));}))));
+  return h('div',null,g,h('div',{class:'legend-row'},h('span',null,h('i',{class:'sw',style:'background:var(--brand);opacity:.35'}),'Reviews per day'),h('span',null,h('i',{class:'sw',style:'background:var(--d2)'}),'Accuracy')),det);
+}
+function heatmap(){
+  var t=today();var start=addDays(t,-12*7);var sd=parseD(start);start=addDays(start,-sd.getDay());
+  var g=h('div',{class:'heat',role:'img','aria-label':'Calendar of cards reviewed per day over the last 13 weeks'});
+  var total=0;
+  for(var k=start;k<=t||daysBetween(t,k)<=(6-parseD(t).getDay());k=addDays(k,1)){
+    var future=k>t;var n=!future&&store.daily[k]?store.daily[k].n:0;total+=n;
+    var l=n===0?0:n<5?1:n<10?2:n<20?3:4;
+    var cell=h('i',{'data-l':String(l),title:shortDate(k)+': '+n+' card'+(n===1?'':'s')});
+    if(future)cell.setAttribute('data-future','1');
+    g.appendChild(cell);
+    if(daysBetween(t,k)>14)break;
+  }
+  return g;
+}
+function badges(st){
+  var best=st.streak.best;
+  var perfect=store.sessions.some(function(s){return s.n>=10&&s.ok===s.n;});
+  var everyDomain=DOMAINS.every(function(d){return st.dom[d.id].reviews>=10;});
+  var list=[
+    ['First session','Finish a study session.',store.sessions.length>=1],
+    ['100 reviews','Review 100 cards in total.',st.reviews>=100],
+    ['500 reviews','Review 500 cards in total.',st.reviews>=500],
+    ['3-day streak','Study three days in a row.',best>=3],
+    ['7-day streak','Study seven days in a row.',best>=7],
+    ['20 cards mastered','Move 20 cards to box 4 or 5.',st.mastered>=20],
+    ['All four domains','Review at least 10 cards in every domain.',everyDomain],
+    ['Perfect session','Recall every card in a session of 10 or more.',perfect],
+    ['Exam-weighted drill','Finish an exam-weighted drill.',store.sessions.some(function(s){return s.mode==='weighted';})],
+    ['Author','Add a card of your own.',store.custom.length>=1]
+  ];
+  return h('div',{class:'grid g3'},list.map(function(b){return h('div',{class:'badge'+(b[2]?' on':'')},h('b',{text:b[0]}),h('span',{text:b[1]}),h('div',null,h('em',{text:b[2]?'Earned':'Not yet'})));}));
+}
+function exportReport(){
+  var st=computeStats();var rows=[['Section','Name','Exam weight %','Cards','Cards seen','Mastered','Reviews','Correct','Accuracy %']];
+  DOMAINS.forEach(function(d){var D=st.dom[d.id];rows.push(['Domain','D'+d.id+' '+d.name,d.weight,D.total,D.seen,D.mastered,D.reviews,D.ok,pct(D.ok,D.reviews)==null?'':pct(D.ok,D.reviews)]);});
+  Object.keys(st.topics).sort().forEach(function(k){var T=st.topics[k];rows.push(['Topic',T.t+' (D'+T.d+')','',T.total,'','',T.reviews,T.ok,pct(T.ok,T.reviews)==null?'':pct(T.ok,T.reviews)]);});
+  rows.push(['Summary','Learner '+(store.settings.name||'(not set)'),'','','','',st.reviews,st.ok,pct(st.ok,st.reviews)==null?'':pct(st.ok,st.reviews)]);
+  exportFile('saa-c03-report-'+today()+'.csv',csv(rows));
+}
+
+/* ---------- View: History ---------- */
+var HF={domain:0,mode:''};
+function sessionScope(s){
+  var d=(s.domains&&s.domains.length===4)?'All domains':(s.domains||[]).map(function(x){return 'D'+x;}).join(', ');
+  return d+(s.topic?' · '+s.topic:'');
+}
+function modeName(id){var x=MODES.filter(function(m){return m[0]===id;})[0];return x?x[1]:id;}
+function renderHistory(){
+  var m=main();m.replaceChildren();clearTimer();
+  m.appendChild(h('div',{class:'row between'},h('div',null,h('h2',{text:'History'}),h('p',{class:'muted',text:'Every finished session, with the cards you missed.'})),
+    h('div',{class:'row noprint'},h('button',{class:'btn',type:'button',onclick:exportSessions},'Export sessions (CSV)'),h('button',{class:'btn',type:'button',onclick:exportDaily},'Export daily log (CSV)'),h('button',{class:'btn danger',type:'button',onclick:clearHistory},'Clear history'))));
+  var fd=h('select',{id:'h-dom','aria-label':'Filter by domain'});fd.appendChild(h('option',{value:'0',text:'All domains'}));DOMAINS.forEach(function(d){var o=h('option',{value:d.id,text:'D'+d.id+' '+d.short});if(HF.domain===d.id)o.selected=true;fd.appendChild(o);});
+  var fm=h('select',{id:'h-mode','aria-label':'Filter by mode'});fm.appendChild(h('option',{value:'',text:'All modes'}));MODES.forEach(function(x){var o=h('option',{value:x[0],text:x[1]});if(HF.mode===x[0])o.selected=true;fm.appendChild(o);});
+  var list=h('div');
+  fd.addEventListener('change',function(){HF.domain=Number(fd.value);draw();});
+  fm.addEventListener('change',function(){HF.mode=fm.value;draw();});
+  m.appendChild(h('div',{class:'panel row'},h('label',{for:'h-dom',class:'legend',text:'Show'}),fd,fm));
+  m.appendChild(list);
+  var daily=h('div',{class:'panel'});m.appendChild(daily);
+  function draw(){
+    list.replaceChildren();
+    var ss=store.sessions.filter(function(s){return (!HF.domain||(s.domains||[]).indexOf(HF.domain)>=0)&&(!HF.mode||s.mode===HF.mode);});
+    if(!ss.length){list.appendChild(h('div',{class:'panel'},h('p',{class:'muted',text:store.sessions.length?'No sessions match these filters.':'No sessions yet. Finish a study session to see it here.'})));return;}
+    ss.slice(0,60).forEach(function(s){
+      var p=pct(s.ok,s.n);
+      var det=h('div',{style:'margin-top:.6rem'});
+      det.appendChild(h('p',{class:'small muted',text:'Ratings: Missed '+s.ratings[0]+' · Hard '+s.ratings[1]+' · Got it '+s.ratings[2]+' · Easy '+s.ratings[3]}));
+      var tb=h('tbody');DOMAINS.forEach(function(d){var e=s.by&&s.by[d.id];if(e)tb.appendChild(h('tr',null,h('td',null,chipD(d.id)),h('td',{text:e[0]+' cards'}),h('td',null,bar(e[1],e[0]))));});
+      det.appendChild(h('table',null,tb));
+      var miss=(s.missed||[]).map(cardById).filter(Boolean);
+      if(miss.length){det.appendChild(h('h3',{style:'margin-top:.8rem',text:'Missed or hard on first attempt'}));var ul=h('ul');miss.forEach(function(c){ul.appendChild(h('li',null,chipD(c.d),' ',c.q));});det.appendChild(ul);
+        det.appendChild(h('button',{class:'btn sm',type:'button',onclick:function(){startSession({mode:'drill',domains:s.domains||[1,2,3,4],topic:'',level:0,size:0,shuffle:true},(s.missed||[]).filter(cardById));}},'Practice these again'));}
+      list.appendChild(h('details',{class:'item'},h('summary',null,h('div',{class:'head'},h('b',{text:fmtTs(s.ts)}),h('span',{class:'chip plain',text:modeName(s.mode)}),h('span',{class:'muted',text:sessionScope(s)}),h('span',{text:s.n+' cards'}),h('b',{text:p==null?'–':p+'%'}),h('span',{class:'muted',text:fmtDur(s.ms)}))),det));
+    });
+    if(ss.length>60)list.appendChild(h('p',{class:'muted small',text:'Showing the 60 most recent sessions. Export to CSV for the full list.'}));
+  }
+  draw();
+  daily.appendChild(h('h3',{text:'Daily log, last 14 days'}));
+  var rows=lastDays(14).reverse().map(function(k){var e=store.daily[k];return h('tr',null,h('td',{text:shortDate(k)}),h('td',{text:e?String(e.n):'0'}),h('td',{text:e?pctTxt(e.ok,e.n):'–'}),h('td',{text:e?mins(e.ms)+' min':'–'}));});
+  daily.appendChild(h('div',{class:'scroll'},h('table',null,h('thead',null,h('tr',null,['Date','Cards reviewed','Accuracy','Time'].map(function(x){return h('th',{text:x});}))),h('tbody',null,rows))));
+}
+function exportSessions(){
+  var rows=[['Date','Mode','Domains','Topic','Cards','Correct','Accuracy %','Minutes','Missed card IDs']];
+  store.sessions.forEach(function(s){rows.push([new Date(s.ts).toISOString(),modeName(s.mode),(s.domains||[]).join(' '),s.topic,s.n,s.ok,pct(s.ok,s.n)==null?'':pct(s.ok,s.n),mins(s.ms),(s.missed||[]).join(' ')]);});
+  exportFile('saa-c03-sessions-'+today()+'.csv',csv(rows));
+}
+function exportDaily(){
+  var rows=[['Date','Cards reviewed','Correct','Accuracy %','Minutes']];
+  Object.keys(store.daily).sort().forEach(function(k){var e=store.daily[k];rows.push([k,e.n,e.ok,pct(e.ok,e.n)==null?'':pct(e.ok,e.n),mins(e.ms)]);});
+  exportFile('saa-c03-daily-log-'+today()+'.csv',csv(rows));
+}
+function clearHistory(){
+  confirmBox('Clear history?','This removes the session list and the daily log. Your card progress, notes, and custom cards stay. Streaks and charts will start over.','Clear history',true).then(function(ok){if(ok){store.sessions=[];store.daily={};save();renderHistory();toast('History cleared');}});
+}
+
+/* ---------- View: Cards ---------- */
+var CF={q:'',d:0,topic:'',status:'all',limit:40};
+var editing=null;
+function matchStatus(c,s){
+  var p=prog(c.id);var t=today();
+  if(s==='all')return true;
+  if(s==='new')return !p||!p.seen;
+  if(s==='learning')return p&&p.seen&&p.box<4;
+  if(s==='mastered')return p&&p.box>=4;
+  if(s==='due')return p&&p.seen&&p.due<=t;
+  if(s==='flagged')return p&&p.flag;
+  if(s==='weak')return p&&p.seen&&p.box<=2&&p.bad>0;
+  if(s==='scenario')return c.k==='scenario';
+  if(s==='custom')return !!c.custom;
+  return true;
+}
+function renderCards(){
+  var m=main();m.replaceChildren();clearTimer();
+  m.appendChild(h('h2',{text:'Cards'}));
+  m.appendChild(h('p',{class:'muted',text:'Browse the deck, check how each card is going, and add your own cards.'}));
+  var topics={};allCards().forEach(function(c){topics[c.t]=true;});
+  var q=h('input',{type:'search',id:'c-q','aria-label':'Search cards',placeholder:'Search questions and answers'});q.value=CF.q;
+  var dsel=h('select',{'aria-label':'Domain'});dsel.appendChild(h('option',{value:'0',text:'All domains'}));DOMAINS.forEach(function(d){var o=h('option',{value:d.id,text:'D'+d.id+' '+d.short});if(CF.d===d.id)o.selected=true;dsel.appendChild(o);});
+  var tsel=h('select',{'aria-label':'Topic'});tsel.appendChild(h('option',{value:'',text:'All topics'}));Object.keys(topics).sort().forEach(function(t){var o=h('option',{value:t,text:t});if(CF.topic===t)o.selected=true;tsel.appendChild(o);});
+  var ssel=h('select',{'aria-label':'Status'});[['all','Any status'],['new','New'],['learning','Learning'],['mastered','Mastered'],['due','Due now'],['weak','Weak'],['flagged','Flagged'],['scenario','Scenario cards'],['custom','My cards']].forEach(function(o){var op=h('option',{value:o[0],text:o[1]});if(CF.status===o[0])op.selected=true;ssel.appendChild(op);});
+  var count=h('p',{class:'muted small',role:'status'});
+  var list=h('div');
+  function draw(){
+    list.replaceChildren();
+    var term=CF.q.toLowerCase();
+    var cs=allCards().filter(function(c){return (!CF.d||c.d===CF.d)&&(!CF.topic||c.t===CF.topic)&&matchStatus(c,CF.status)&&(!term||(c.q+' '+c.a+' '+c.t).toLowerCase().indexOf(term)>=0);});
+    count.textContent=cs.length+' card'+(cs.length===1?'':'s')+' match.';
+    cs.slice(0,CF.limit).forEach(function(c){list.appendChild(cardRow(c,draw));});
+    if(cs.length>CF.limit)list.appendChild(h('button',{class:'btn',type:'button',onclick:function(){CF.limit+=40;draw();}},'Show more'));
+  }
+  q.addEventListener('input',function(){CF.q=q.value;CF.limit=40;draw();});
+  dsel.addEventListener('change',function(){CF.d=Number(dsel.value);CF.limit=40;draw();});
+  tsel.addEventListener('change',function(){CF.topic=tsel.value;CF.limit=40;draw();});
+  ssel.addEventListener('change',function(){CF.status=ssel.value;CF.limit=40;draw();});
+  m.appendChild(h('div',{class:'panel'},h('div',{class:'grid g3'},q,dsel,tsel,ssel)));
+  m.appendChild(cardForm(draw,Object.keys(topics).sort()));
+  m.appendChild(count);m.appendChild(list);draw();
+}
+function cardRow(c,redraw){
+  var p=prog(c.id);var s=statusOf(c);
+  var body=h('div',{style:'margin-top:.6rem'});
+  body.appendChild(h('div',{class:'a flash-a',style:'border-left:5px solid var(--brand);padding:.4rem .8rem;background:var(--surface2);border-radius:0 10px 10px 0',text:c.a}));
+  if(c.x)body.appendChild(h('div',{class:'tip',style:'margin-top:.6rem'},h('b',{text:c.k==='scenario'?'Why not the alternatives: ':'Exam tip: '}),c.x));
+  body.appendChild(h('p',{class:'small muted',style:'margin-top:.6rem',text:p&&p.seen?'Seen '+p.seen+' times · recalled '+p.ok+' · missed '+p.bad+' · box '+p.box+' · '+dueLabel(p):'Not studied yet.'}));
+  if(p&&p.note)body.appendChild(h('p',{class:'small',text:'Your note: '+p.note}));
+  var acts=h('div',{class:'row'});
+  acts.appendChild(h('button',{class:'btn sm',type:'button',onclick:function(){var pp=getP(c.id);pp.flag=!pp.flag;save();redraw();}},p&&p.flag?'Remove flag':'Flag card'));
+  if(p&&p.seen)acts.appendChild(h('button',{class:'btn sm',type:'button',onclick:function(){confirmBox('Reset this card?','Its progress and note will be cleared. Your history is not changed.','Reset',true).then(function(ok){if(ok){delete store.progress[c.id];save();redraw();toast('Card reset');}});}},'Reset progress'));
+  if(c.custom){
+    acts.appendChild(h('button',{class:'btn sm',type:'button',onclick:function(){editing=c.id;renderCards();var f=$('#cardForm');if(f){f.open=true;f.scrollIntoView({block:'start'});}}},'Edit'));
+    acts.appendChild(h('button',{class:'btn sm danger',type:'button',onclick:function(){confirmBox('Delete this card?','The card and its progress will be removed.','Delete',true).then(function(ok){if(ok){store.custom=store.custom.filter(function(x){return x.id!==c.id;});delete store.progress[c.id];save();redraw();toast('Card deleted');}});}},'Delete'));
+  }
+  body.appendChild(acts);
+  return h('details',{class:'item'},h('summary',null,h('div',{class:'head'},chipD(c.d),h('span',{class:'chip plain',text:c.t}),h('span',{class:'chip plain',text:LEVELS[c.l]}),c.k==='scenario'?h('span',{class:'chip plain',text:'Scenario'}):null,c.custom?h('span',{class:'chip plain',text:'My card'}):null,h('span',{class:'chip plain',text:s==='new'?'New':s==='mastered'?'Mastered':'Learning'}),p&&p.flag?h('span',{class:'chip plain',text:'Flagged'}):null),h('div',{style:'margin-top:.35rem;font-weight:700',text:c.q})),body);
+}
+function cardForm(redraw,topicList){
+  var ex=editing?store.custom.filter(function(c){return c.id===editing;})[0]:null;
+  var det=h('details',{class:'panel',id:'cardForm'});
+  if(ex)det.open=true;
+  det.appendChild(h('summary',{style:'cursor:pointer;font-weight:700',text:ex?'Edit your card':'Add your own card'}));
+  var dsel=h('select',{id:'n-d'});DOMAINS.forEach(function(d){var o=h('option',{value:d.id,text:'D'+d.id+' '+d.name});if(ex&&ex.d===d.id)o.selected=true;dsel.appendChild(o);});
+  var topic=h('input',{type:'text',id:'n-t',list:'topics-list',maxlength:'40',placeholder:'For example: S3 or My notes'});if(ex)topic.value=ex.t;
+  var dl=h('datalist',{id:'topics-list'},topicList.map(function(t){return h('option',{value:t});}));
+  var lsel=h('select',{id:'n-l'});[[1,'Foundation'],[2,'Core'],[3,'Advanced']].forEach(function(o){var op=h('option',{value:o[0],text:o[1]});if((ex?ex.l:2)===o[0])op.selected=true;lsel.appendChild(op);});
+  var q=h('textarea',{id:'n-q',maxlength:'600'});if(ex)q.value=ex.q;
+  var a=h('textarea',{id:'n-a',maxlength:'1200'});if(ex)a.value=ex.a;
+  var x=h('textarea',{id:'n-x',maxlength:'600',style:'min-height:60px'});if(ex)x.value=ex.x;
+  var err=h('p',{class:'small',role:'alert',style:'color:var(--bad)'});
+  det.appendChild(h('div',{class:'grid g2',style:'margin-top:.7rem'},
+    h('div',{class:'field'},h('label',{for:'n-d',text:'Exam domain'}),dsel),
+    h('div',{class:'field'},h('label',{for:'n-t',text:'Topic'}),topic,dl),
+    h('div',{class:'field'},h('label',{for:'n-l',text:'Difficulty'}),lsel)));
+  det.appendChild(h('div',{class:'field'},h('label',{for:'n-q',text:'Question'}),q));
+  det.appendChild(h('div',{class:'field'},h('label',{for:'n-a',text:'Answer'}),a));
+  det.appendChild(h('div',{class:'field'},h('label',{for:'n-x',text:'Exam tip (optional)'}),x));
+  det.appendChild(err);
+  det.appendChild(h('div',{class:'row'},
+    h('button',{class:'btn primary',type:'button',onclick:function(){
+      var qq=q.value.trim(),aa=a.value.trim();
+      if(qq.length<5||aa.length<2){err.textContent='Please fill in both the question and the answer.';return;}
+      var rec={id:ex?ex.id:'c'+Date.now().toString(36)+Math.floor(Math.random()*1000),d:Number(dsel.value),t:(topic.value.trim()||'My cards').slice(0,40),l:Number(lsel.value),q:qq,a:aa,x:x.value.trim()};
+      if(ex){store.custom=store.custom.map(function(c){return c.id===ex.id?rec:c;});}else store.custom.unshift(rec);
+      editing=null;save();toast(ex?'Card updated':'Card added');renderCards();
+    }},ex?'Save changes':'Add card'),
+    ex?h('button',{class:'btn',type:'button',onclick:function(){editing=null;renderCards();}},'Cancel'):null));
+  return det;
+}
+
+/* ---------- View: Settings ---------- */
+function renderSettings(){
+  var m=main();m.replaceChildren();clearTimer();
+  m.appendChild(h('h2',{text:'Settings'}));
+  var name=h('input',{type:'text',id:'s-name',maxlength:'60',placeholder:'Optional'});name.value=store.settings.name;
+  var goal=h('input',{type:'number',id:'s-goal',min:'1',max:'500'});goal.value=store.settings.goal;
+  var theme=h('select',{id:'s-theme'});[['auto','Match my device'],['light','Light'],['dark','Dark']].forEach(function(o){var op=h('option',{value:o[0],text:o[1]});if(store.settings.theme===o[0])op.selected=true;theme.appendChild(op);});
+  name.addEventListener('change',function(){store.settings.name=name.value.trim().slice(0,60);save();toast('Saved');});
+  goal.addEventListener('change',function(){store.settings.goal=num(goal.value,1,500,20);goal.value=store.settings.goal;save();toast('Saved');});
+  theme.addEventListener('change',function(){store.settings.theme=theme.value;applyTheme();save();});
+  m.appendChild(h('div',{class:'panel'},h('h3',{text:'Profile and preferences'}),
+    h('div',{class:'grid g3'},
+      h('div',{class:'field'},h('label',{for:'s-name',text:'Your name'}),name),
+      h('div',{class:'field'},h('label',{for:'s-goal',text:'Daily goal (cards)'}),goal),
+      h('div',{class:'field'},h('label',{for:'s-theme',text:'Theme'}),theme)),
+    h('p',{class:'muted small',text:'Your name appears on the dashboard and in exported reports. It never leaves this browser unless you export a file.'})));
+  var ta=h('textarea',{id:'s-json','aria-label':'Backup text',placeholder:'Paste a backup here to restore it',style:'min-height:110px'});
+  var file=h('input',{type:'file',id:'s-file',accept:'.json,application/json','aria-label':'Choose a backup file'});
+  file.addEventListener('change',function(){var f=file.files&&file.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){ta.value=String(rd.result||'');};rd.readAsText(f);});
+  m.appendChild(h('div',{class:'panel'},h('h3',{text:'Backup and restore'}),
+    h('p',{text:'Progress lives in this browser. Export a backup to move to another device or to keep a safe copy.'}),
+    h('div',{class:'row'},h('button',{class:'btn primary',type:'button',onclick:function(){
+      var data=JSON.stringify(Object.assign({exported:new Date().toISOString()},store),null,1);
+      exportFile('saa-c03-flashcards-backup-'+today()+'.json',data);
+    }},'Export backup (JSON)')),
+    h('div',{class:'field',style:'margin-top:1rem'},h('label',{for:'s-file',text:'Restore from a backup file'}),file),
+    h('div',{class:'field'},h('label',{for:'s-json',text:'Or paste backup text'}),ta),
+    h('button',{class:'btn',type:'button',onclick:function(){
+      var o;try{o=JSON.parse(ta.value);}catch(e){toast('That is not valid backup text');return;}
+      if(!o||typeof o!=='object'||Array.isArray(o)||!o.progress||typeof o.progress!=='object'||Array.isArray(o.progress)){toast('That does not look like a backup');return;}
+      var next;try{next=normalize(o);}catch(e){toast('That backup could not be read');return;}
+      var nCards=Object.keys(next.progress).length,nSess=next.sessions.length,nCust=next.custom.length;
+      confirmBox('Restore this backup?','It contains progress for '+nCards+' card'+(nCards===1?'':'s')+', '+nSess+' session'+(nSess===1?'':'s')+', and '+nCust+' custom card'+(nCust===1?'':'s')+'. Restoring replaces what is in this browser now.','Restore',true).then(function(ok){
+        if(!ok)return;store=next;save();applyTheme();setup=Object.assign(defaultSetup(),store.settings.setup||{});S=null;toast('Backup restored');renderSettings();
+      });
+    }},'Restore backup')));
+  m.appendChild(h('div',{class:'panel'},h('h3',{text:'Reset'}),
+    h('p',{text:'Start again from zero. This clears progress, history, notes, and custom cards in this browser.'}),
+    h('button',{class:'btn danger',type:'button',onclick:function(){
+      confirmBox('Reset everything?','All progress, history, notes, and custom cards in this browser will be deleted. Export a backup first if you might want them back.','Reset everything',true).then(function(ok){
+        if(!ok)return;store=defaults();save();applyTheme();setup=defaultSetup();S=null;toast('Everything was reset');renderSettings();
+      });
+    }},'Reset everything')));
+  m.appendChild(h('div',{class:'panel'},h('h3',{text:'How the spaced repetition works'}),
+    h('ul',null,
+      h('li',{text:'New cards start in box 0. Rate each card after you flip it.'}),
+      h('li',{text:'Missed it sends the card to box 1 and shows it again soon in the same session.'}),
+      h('li',{text:'Hard keeps the card in its box and brings it back in about half the usual time.'}),
+      h('li',{text:'Got it moves the card up one box. Easy moves it up two boxes.'}),
+      h('li',{text:'Boxes 1 to 5 come back after 1, 3, 7, 14, and 30 days. Boxes 4 and 5 count as mastered.'}),
+      h('li',{text:'Accuracy counts Hard, Got it, and Easy as recalled.'})),
+    h('p',{class:'muted small',text:'To save the dashboard as a PDF, use Export, then PDF, in the artifact menu.'})));
+}
+
+/* ---------- Router and keyboard ---------- */
+var routes={study:renderStudy,dashboard:renderDashboard,history:renderHistory,cards:renderCards,settings:renderSettings};
+function route(){
+  var r=(location.hash||'#study').slice(1);
+  if(!routes[r])r='study';
+  setNav(r);
+  if(r!=='cards')editing=null;
+  try{routes[r]();}catch(err){showRenderError(err);}
+}
+function showRenderError(err){
+  clearTimer();
+  main().replaceChildren(h('div',{class:'panel',role:'alert'},h('h2',{text:'Something went wrong'}),h('p',{text:'This page could not be shown, which can happen when saved data is damaged. Nothing was deleted. Open Settings to restore a backup or reset the app.'}),h('a',{class:'btn primary',href:'#settings',style:'text-decoration:none;display:inline-flex;align-items:center'},'Open Settings')));
+  if(window.console&&console.error)console.error(err);
+}
+window.addEventListener('hashchange',function(){route();window.scrollTo(0,0);});
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if((location.hash||'#study')!=='#study'||!S||S.done)return;
+  if($('#modalRoot').firstChild)return;
+  var tg=e.target;
+  if(tg&&tg.closest&&tg.closest('button,input,textarea,select,a,summary'))return;
+  var k=e.key;
+  if(k===' '||k==='Enter'){e.preventDefault();if(!S.flipped)flip();}
+  else if(S.flipped&&k>='1'&&k<='4'){e.preventDefault();rate(Number(k)-1);}
+  else if(k==='f'||k==='F'){var c=cardById(S.queue[S.i]);if(c){var pp=getP(c.id);pp.flag=!pp.flag;save();toast(pp.flag?'Card flagged':'Flag removed');renderStudy();}}
+  else if(k==='Escape'){confirmQuit();}
+});
+showBanner();
+route();
+})();
+</script>
+</body>
+</html>
