@@ -23,7 +23,16 @@ Spaced-repetition flashcards for the AWS Certified Solutions Architect Associate
 
 1. Replace `index.html` with the new version.
 2. In `sw.js`, change `VERSION` (for example `saa-c03-v2`). Without this, learners keep seeing the cached old deck.
-3. Commit. Learners get the update the next time they open the app online, after one reload.
+3. Commit. Learners get the update the next time they open the app online. A banner tells them new cards are available, and they reload to get them.
+
+## Share link and QR code
+
+Settings has a Share this app panel with the link, a QR code, and install steps. The QR code is built for this address: `https://platformps.github.io/UCI-1043---AWS-Solutions-Architect-with-AI-Tools/saa-c03-flashcards-pages/`. If the address changes (repo rename or custom domain), the QR code is hidden until it is regenerated. The files `qr-code.png` and `qr-code.svg` are for lesson pages and facilitator guides.
+
+## Reminders
+
+- The app reminds learners to export a backup after 3 days without one, then every 7 days. Learners can snooze it for 3 days.
+- No analytics or tracking are included.
 
 ## Things to know
 

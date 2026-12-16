@@ -69,6 +69,10 @@ nav a[aria-current="page"]{background:#fff;color:#611940;font-weight:700}
 :root[data-theme="dark"] nav a[aria-current="page"]{color:#3b1027}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav a[aria-current="page"]{color:#3b1027}}
 .banner{max-width:1100px;margin:.75rem auto 0;padding:.6rem .9rem;border:1px solid var(--warn);background:var(--surface);color:var(--text);border-radius:10px}
+.notice{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;border-color:var(--brand)}
+.notice-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.qr{display:block;width:220px;max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
+.sharelink{word-break:break-all}
 main{max-width:1100px;margin:0 auto;padding:1rem 1rem 3rem}
 main:focus{outline:none}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;box-shadow:var(--shadow);margin-bottom:1rem}
@@ -199,6 +203,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);fon
   </div>
 </header>
 <div id="banner" class="banner" hidden role="status"></div>
+<div id="notice"></div>
 <main id="main" tabindex="-1"></main>
 <footer>Cards were written for this course. Check details such as limits and prices against the current AWS documentation. Your progress is saved in this browser only, so export a backup from Settings before you switch devices.</footer>
 <div id="modalRoot"></div>
@@ -1835,9 +1840,11 @@ function renderSettings(){
   file.addEventListener('change',function(){var f=file.files&&file.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){ta.value=String(rd.result||'');};rd.readAsText(f);});
   m.appendChild(h('div',{class:'panel'},h('h3',{text:'Backup and restore'}),
     h('p',{text:'Progress lives in this browser. Export a backup to move to another device or to keep a safe copy.'}),
+    h('p',{id:'s-lastbk',class:'muted small',text:lastBackupText()}),
     h('div',{class:'row'},h('button',{class:'btn primary',type:'button',onclick:function(){
       var data=JSON.stringify(Object.assign({exported:new Date().toISOString()},store),null,1);
       exportFile('saa-c03-flashcards-backup-'+today()+'.json',data);
+      markBackup();var lb=document.getElementById('s-lastbk');if(lb)lb.textContent=lastBackupText();
     }},'Export backup (JSON)')),
     h('div',{class:'field',style:'margin-top:1rem'},h('label',{for:'s-file',text:'Restore from a backup file'}),file),
     h('div',{class:'field'},h('label',{for:'s-json',text:'Or paste backup text'}),ta),
@@ -1850,6 +1857,7 @@ function renderSettings(){
         if(!ok)return;store=next;save();applyTheme();setup=Object.assign(defaultSetup(),store.settings.setup||{});S=null;toast('Backup restored');renderSettings();
       });
     }},'Restore backup')));
+  var sp=sharePanel();if(sp)m.appendChild(sp);
   m.appendChild(h('div',{class:'panel'},h('h3',{text:'Reset'}),
     h('p',{text:'Start again from zero. This clears progress, history, notes, and custom cards in this browser.'}),
     h('button',{class:'btn danger',type:'button',onclick:function(){
@@ -1895,12 +1903,79 @@ document.addEventListener('keydown',function(e){
   else if(k==='f'||k==='F'){var c=cardById(S.queue[S.i]);if(c){var pp=getP(c.id);pp.flag=!pp.flag;save();toast(pp.flag?'Card flagged':'Flag removed');renderStudy();}}
   else if(k==='Escape'){confirmQuit();}
 });
+/* ---------- Deployed-site extras: backup reminder, update notice, share ---------- */
+var META_KEY=KEY+'-meta';
+var SITE_URL="https://platformps.github.io/UCI-1043---AWS-Solutions-Architect-with-AI-Tools/saa-c03-flashcards-pages/";
+var QR_SVG="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\" shape-rendering=\"crispEdges\"><rect width=\"45\" height=\"45\" fill=\"#fff\"/><path fill=\"#000\" d=\"M4 4h7v1h-7zM12 4h4v1h-4zM17 4h2v1h-2zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h2v1h-2zM20 5h1v1h-1zM23 5h4v1h-4zM29 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM28 6h5v1h-5zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h4v1h-4zM19 7h2v1h-2zM23 7h3v1h-3zM27 7h6v1h-6zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM14 8h5v1h-5zM21 8h3v1h-3zM31 8h2v1h-2zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM21 9h2v1h-2zM25 9h1v1h-1zM27 9h2v1h-2zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM12 11h2v1h-2zM15 11h1v1h-1zM17 11h3v1h-3zM23 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM4 12h2v1h-2zM7 12h2v1h-2zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h2v1h-2zM18 12h2v1h-2zM23 12h2v1h-2zM31 12h2v1h-2zM34 12h1v1h-1zM40 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM13 13h4v1h-4zM18 13h6v1h-6zM27 13h1v1h-1zM36 13h1v1h-1zM39 13h1v1h-1zM4 14h1v1h-1zM7 14h5v1h-5zM13 14h1v1h-1zM15 14h1v1h-1zM18 14h2v1h-2zM21 14h2v1h-2zM27 14h1v1h-1zM30 14h3v1h-3zM35 14h1v1h-1zM37 14h4v1h-4zM4 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h2v1h-2zM27 15h1v1h-1zM33 15h1v1h-1zM38 15h1v1h-1zM4 16h2v1h-2zM7 16h1v1h-1zM10 16h1v1h-1zM12 16h2v1h-2zM15 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM30 16h2v1h-2zM34 16h1v1h-1zM37 16h1v1h-1zM39 16h2v1h-2zM5 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM36 17h4v1h-4zM4 18h2v1h-2zM7 18h1v1h-1zM10 18h2v1h-2zM19 18h1v1h-1zM23 18h3v1h-3zM28 18h4v1h-4zM33 18h3v1h-3zM39 18h2v1h-2zM7 19h2v1h-2zM13 19h2v1h-2zM19 19h2v1h-2zM23 19h1v1h-1zM30 19h2v1h-2zM33 19h1v1h-1zM36 19h1v1h-1zM38 19h1v1h-1zM40 19h1v1h-1zM4 20h1v1h-1zM9 20h2v1h-2zM12 20h2v1h-2zM15 20h3v1h-3zM19 20h1v1h-1zM21 20h1v1h-1zM25 20h2v1h-2zM28 20h3v1h-3zM34 20h2v1h-2zM37 20h4v1h-4zM6 21h3v1h-3zM11 21h2v1h-2zM17 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h2v1h-2zM26 21h1v1h-1zM30 21h4v1h-4zM35 21h1v1h-1zM37 21h1v1h-1zM4 22h4v1h-4zM10 22h2v1h-2zM13 22h3v1h-3zM17 22h3v1h-3zM21 22h1v1h-1zM23 22h1v1h-1zM25 22h3v1h-3zM30 22h2v1h-2zM33 22h1v1h-1zM36 22h1v1h-1zM40 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM11 23h3v1h-3zM15 23h1v1h-1zM17 23h2v1h-2zM20 23h1v1h-1zM22 23h2v1h-2zM26 23h2v1h-2zM29 23h1v1h-1zM31 23h4v1h-4zM37 23h1v1h-1zM40 23h1v1h-1zM6 24h2v1h-2zM9 24h2v1h-2zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM20 24h2v1h-2zM27 24h2v1h-2zM32 24h5v1h-5zM39 24h2v1h-2zM5 25h2v1h-2zM9 25h1v1h-1zM13 25h3v1h-3zM18 25h7v1h-7zM27 25h1v1h-1zM29 25h3v1h-3zM33 25h1v1h-1zM35 25h2v1h-2zM38 25h2v1h-2zM4 26h1v1h-1zM7 26h2v1h-2zM10 26h1v1h-1zM15 26h1v1h-1zM17 26h4v1h-4zM24 26h1v1h-1zM27 26h1v1h-1zM31 26h2v1h-2zM34 26h1v1h-1zM37 26h1v1h-1zM40 26h1v1h-1zM6 27h2v1h-2zM9 27h1v1h-1zM15 27h2v1h-2zM18 27h1v1h-1zM20 27h2v1h-2zM24 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM32 27h3v1h-3zM37 27h4v1h-4zM4 28h2v1h-2zM7 28h2v1h-2zM10 28h1v1h-1zM14 28h3v1h-3zM19 28h2v1h-2zM23 28h1v1h-1zM27 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM34 28h1v1h-1zM37 28h1v1h-1zM40 28h1v1h-1zM4 29h1v1h-1zM6 29h4v1h-4zM13 29h3v1h-3zM17 29h6v1h-6zM30 29h3v1h-3zM36 29h4v1h-4zM4 30h3v1h-3zM8 30h1v1h-1zM10 30h1v1h-1zM16 30h2v1h-2zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h2v1h-2zM26 30h1v1h-1zM29 30h4v1h-4zM36 30h5v1h-5zM4 31h1v1h-1zM11 31h1v1h-1zM13 31h1v1h-1zM16 31h1v1h-1zM20 31h1v1h-1zM23 31h2v1h-2zM31 31h1v1h-1zM34 31h2v1h-2zM37 31h2v1h-2zM40 31h1v1h-1zM4 32h2v1h-2zM9 32h2v1h-2zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h3v1h-3zM32 32h8v1h-8zM12 33h1v1h-1zM14 33h1v1h-1zM18 33h2v1h-2zM22 33h5v1h-5zM28 33h2v1h-2zM32 33h1v1h-1zM36 33h1v1h-1zM38 33h2v1h-2zM4 34h7v1h-7zM13 34h1v1h-1zM15 34h1v1h-1zM18 34h2v1h-2zM21 34h1v1h-1zM23 34h1v1h-1zM25 34h3v1h-3zM29 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h1v1h-1zM40 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM17 35h3v1h-3zM22 35h2v1h-2zM27 35h3v1h-3zM32 35h1v1h-1zM36 35h2v1h-2zM39 35h1v1h-1zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM12 36h1v1h-1zM15 36h2v1h-2zM18 36h2v1h-2zM21 36h1v1h-1zM23 36h1v1h-1zM29 36h8v1h-8zM39 36h2v1h-2zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM12 37h1v1h-1zM15 37h2v1h-2zM18 37h2v1h-2zM23 37h1v1h-1zM25 37h2v1h-2zM30 37h1v1h-1zM33 37h2v1h-2zM37 37h2v1h-2zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM13 38h1v1h-1zM15 38h1v1h-1zM19 38h2v1h-2zM22 38h1v1h-1zM24 38h2v1h-2zM27 38h1v1h-1zM30 38h2v1h-2zM35 38h3v1h-3zM40 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h2v1h-2zM16 39h1v1h-1zM19 39h1v1h-1zM21 39h1v1h-1zM24 39h1v1h-1zM30 39h1v1h-1zM34 39h1v1h-1zM36 39h5v1h-5zM4 40h7v1h-7zM12 40h4v1h-4zM20 40h1v1h-1zM22 40h2v1h-2zM27 40h1v1h-1zM29 40h1v1h-1zM32 40h1v1h-1zM34 40h1v1h-1zM36 40h2v1h-2zM40 40h1v1h-1z\"/></svg>";
+var DAY=86400000;
+function isDeployed(){return !!document.querySelector('link[rel="manifest"]')&&location.protocol!=='file:';}
+function readMeta(){try{var m=JSON.parse(localStorage.getItem(META_KEY)||'{}');return(m&&typeof m==='object'&&!Array.isArray(m))?m:{};}catch(e){return {};}}
+function writeMeta(m){try{localStorage.setItem(META_KEY,JSON.stringify(m));}catch(e){}}
+function removeNotice(id){var n=document.getElementById('notice-'+id);if(n&&n.parentNode)n.parentNode.removeChild(n);}
+function showNotice(id,text,actions){
+  removeNotice(id);
+  var box=h('div',{class:'banner notice',id:'notice-'+id,role:'status'},
+    h('span',{text:text}),
+    h('span',{class:'notice-actions'},actions.map(function(a){return h('button',{class:'btn'+(a.primary?' primary':''),type:'button',onclick:a.run},a.label);})));
+  $('#notice').appendChild(box);
+}
+function markBackup(){var m=readMeta();m.lastBackup=Date.now();m.snoozeUntil=0;writeMeta(m);removeNotice('backup');}
+function lastBackupText(){var m=readMeta();return m.lastBackup?'Last backup from this browser: '+ymd(new Date(m.lastBackup))+'.':'No backup has been made from this browser yet.';}
+function hasProgress(){return Object.keys(store.progress).length>=5||store.custom.length>0;}
+function checkBackupReminder(){
+  if(!storageOK||!hasProgress())return;
+  var m=readMeta(),now=Date.now();
+  if(!m.firstSeen){m.firstSeen=now;writeMeta(m);}
+  if(m.snoozeUntil&&now<m.snoozeUntil)return;
+  var ref=m.lastBackup||m.firstSeen,limit=m.lastBackup?7*DAY:3*DAY;
+  if(now-ref<limit)return;
+  var msg=m.lastBackup
+    ?'It has been '+Math.floor((now-m.lastBackup)/DAY)+' days since your last backup. Your progress is saved in this browser only, and clearing browser data erases it.'
+    :'You have not backed up your progress yet. It is saved in this browser only, and clearing browser data erases it.';
+  showNotice('backup',msg,[
+    {label:'Open backup',primary:true,run:function(){location.hash='#settings';}},
+    {label:'Remind me in 3 days',run:function(){var mm=readMeta();mm.snoozeUntil=Date.now()+3*DAY;writeMeta(mm);removeNotice('backup');}}
+  ]);
+}
+function sharePanel(){
+  if(!isDeployed())return null;
+  var url=location.origin+location.pathname.replace(/index\.html$/,'');
+  var kids=[h('h3',{text:'Share this app'}),
+    h('p',{text:'Send learners this link, or have them scan the code with a phone camera.'}),
+    h('p',{class:'sharelink'},h('a',{href:url,text:url}))];
+  if(url===SITE_URL){
+    kids.push(h('img',{class:'qr',alt:'QR code that opens the SAA-C03 Flashcards web page',src:'data:image/svg+xml;utf8,'+encodeURIComponent(QR_SVG)}));
+  }
+  kids.push(h('div',{class:'row',style:'margin-top:.75rem'},h('button',{class:'btn',type:'button',onclick:function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('Link copied');},function(){toast('Copy the link from the text above');});}
+    else toast('Copy the link from the text above');
+  }},'Copy link')));
+  kids.push(h('ul',{style:'margin-top:.75rem'},
+    h('li',null,h('b',{text:'Android or desktop Chrome and Edge: '}),'open the browser menu, then choose Install app.'),
+    h('li',null,h('b',{text:'iPhone or iPad: '}),'open the page in Safari, tap Share, then Add to Home Screen.')));
+  kids.push(h('p',{class:'muted small',text:'Progress is saved separately on each device and cannot be shared by this link.'}));
+  return h('div',{class:'panel'},kids);
+}
+(function(){
+  if(!isDeployed()||!('serviceWorker' in navigator))return;
+  var had=!!navigator.serviceWorker.controller,shown=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!had||shown)return;shown=true;
+    showNotice('update','New cards or fixes are available. Reload to get them. If you are in the middle of a session, finish it first.',[
+      {label:'Reload now',primary:true,run:function(){location.reload();}},
+      {label:'Later',run:function(){removeNotice('update');}}
+    ]);
+  });
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').then(function(reg){
+      document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}}});
+    }).catch(function(){});
+  });
+})();
 showBanner();
 route();
+checkBackupReminder();
 })();
-</script>
-<script>
-if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 </script>
 </body>
 </html>
