@@ -76,7 +76,7 @@
   .tab-btn {
     display: block; width: 100%; text-align: left; background: none; border: none;
     border-left: 5px solid transparent; border-radius: 6px; padding: 10px 12px; margin: 0 0 2px;
-    font: inherit; font-size: 15px; color: var(--text); cursor: pointer;
+    font: inherit; font-size: 16px; color: var(--text); cursor: pointer;
   }
   .tab-btn:hover { background: var(--hover); }
   .tab-btn[aria-selected="true"] { background: #611940; color: #ffffff; font-weight: 700; border-left-color: #71E2FD; }
@@ -98,10 +98,10 @@
   ul, ol { margin: 0 0 16px; padding-left: 26px; max-width: 76ch; }
   li { margin-bottom: 6px; }
   a { color: var(--link); }
-  code { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 0.88em; }
-  pre.flowcode { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 14.5px; overflow-x: auto; margin: 6px 0 18px; white-space: pre; }
+  code { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 16px; }
+  pre.flowcode { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 16px; overflow-x: auto; margin: 6px 0 18px; white-space: pre; }
   .table-scroll { overflow-x: auto; margin: 6px 0 22px; }
-  table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
   th, td { border: 1px solid var(--rule); padding: 9px 12px; text-align: left; vertical-align: top; }
   th { background: #611940; color: #ffffff; font-weight: 600; border-color: #611940; }
   tbody tr:nth-child(even) { background: var(--table-alt); }
@@ -120,7 +120,7 @@
   .overview-box h2 { margin-top: 20px; }
   figure.diagram { margin: 14px 0 26px; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 14px 8px; overflow-x: auto; background: var(--card); }
   figure.diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
-  figure.diagram figcaption { color: var(--muted); font-size: 14.5px; padding: 8px 4px 6px; }
+  figure.diagram figcaption { color: var(--muted); font-size: 16px; padding: 8px 4px 6px; }
   .s-box { fill: var(--svg-box); stroke: var(--svg-stroke); stroke-width: 1.5; }
   .s-hot { fill: var(--svg-hot); stroke: var(--svg-hot-stroke); stroke-width: 1.5; }
   .s-line { stroke: var(--svg-stroke); stroke-width: 2; fill: none; }
@@ -130,7 +130,7 @@
   .s-m { fill: var(--muted); font-size: 13.5px; }
   .exam-question { background: var(--q-bg); border: 2px solid var(--q-border); border-radius: 8px; padding: 16px 22px; margin: 22px 0; max-width: 880px; }
   .exam-question .label { font-weight: 700; margin-bottom: 2px; }
-  .exam-question .note { color: var(--muted); font-size: 14.5px; }
+  .exam-question .note { color: var(--muted); font-size: 16px; }
   .exam-question details { border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 10px; }
   .exam-question summary, .kc-list summary { cursor: pointer; font-weight: 700; color: var(--link); }
   .lab-box { border: 2px dashed #333333; background: #fdf3d7; color: #1c2733; border-radius: 4px; padding: 20px 24px 18px; margin: 30px 0 0; max-width: 880px; }
@@ -141,7 +141,7 @@
   .lab-expect p:last-child { margin-bottom: 0; }
   .lab-expect a { color: #611940; font-weight: 700; }
   .resources ul { list-style: none; padding-left: 0; }
-  .rtype { display: inline-block; font-size: 13px; font-weight: 700; color: #ffffff; background: #611940; border-radius: 4px; padding: 1px 8px; margin-right: 8px; }
+  .rtype { display: inline-block; font-size: 16px; font-weight: 700; color: #ffffff; background: #611940; border-radius: 4px; padding: 1px 8px; margin-right: 8px; }
   .kc-list { list-style: none; padding-left: 0; max-width: none; counter-reset: kc; }
   .kc-list > li { counter-increment: kc; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; }
   .kc-list .q { font-weight: 600; margin-bottom: 8px; }
@@ -149,9 +149,9 @@
   .kc-list details { background: var(--exam-bg); border-left: 4px solid var(--exam-bar); border-radius: 0 6px 6px 0; padding: 10px 14px; }
   .kc-list details p:first-of-type { margin-top: 10px; }
   .panel-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--rule); }
-  .panel-nav button { background: var(--card); border: 1px solid var(--card-border); border-radius: 6px; padding: 10px 16px; font: inherit; font-size: 15px; font-weight: 600; color: var(--link); cursor: pointer; max-width: 48%; text-align: left; }
+  .panel-nav button { background: var(--card); border: 1px solid var(--card-border); border-radius: 6px; padding: 10px 16px; font: inherit; font-size: 16px; font-weight: 600; color: var(--link); cursor: pointer; max-width: 48%; text-align: left; }
   .panel-nav button:hover { background: var(--hover); }
-  footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--rule); color: var(--muted); font-size: 14.5px; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--rule); color: var(--muted); font-size: 16px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 900px) {
     .layout { display: block; padding: 16px 14px 50px; }
@@ -246,8 +246,10 @@
         <tr><td>EBS</td><td>Amazon Elastic Block Store</td></tr>
         <tr><td>EC2</td><td>Amazon Elastic Compute Cloud</td></tr>
         <tr><td>ECS</td><td>Amazon Elastic Container Service</td></tr>
+        <tr><td>ITSM</td><td>IT service management</td></tr>
         <tr><td>NAT</td><td>Network address translation</td></tr>
         <tr><td>RDS</td><td>Amazon Relational Database Service</td></tr>
+        <tr><td>S3</td><td>Amazon Simple Storage Service</td></tr>
         <tr><td>SAA-C03</td><td>Exam code of the AWS Certified Solutions Architect – Associate exam</td></tr>
         <tr><td>SNS</td><td>Amazon Simple Notification Service</td></tr>
         <tr><td>SQS</td><td>Amazon Simple Queue Service</td></tr>
@@ -274,14 +276,37 @@
       </ul>
   </div>
 
-  <h2>1.1 What AWS Health Is</h2>
+  <h2>1.1 Overview of the AWS Health Dashboard</h2>
   <p>AWS Health gives you ongoing visibility into the state of AWS services and of the resources in your account. It delivers alerts and notifications when the health of AWS resources changes. The AWS Health Dashboard is powered by the AWS Health application programming interface (API), it is available to all signed-in AWS users, and it needs no setup. It has two views: service health for everyone, and account health for you.</p>
+
+  <p>The AWS Health Dashboard helps a team with three kinds of situations:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">Scenario</th><th scope="col">Questions the dashboard helps answer</th></tr></thead>
+    <tbody>
+      <tr><td>A. Your application is throwing errors.</td><td>Is the problem your code or your configuration, or is there an ongoing AWS service disruption in your Region?</td></tr>
+      <tr><td>B. Your Amazon EC2 instance is behaving strangely.</td><td>Is a host maintenance event scheduled for that instance? Is AWS retiring the underlying hardware? Will AWS stop the instance automatically?</td></tr>
+      <tr><td>C. Your team is planning a critical deployment.</td><td>Is any scheduled AWS maintenance planned in your Region?</td></tr>
+    </tbody>
+  </table></div>
+  <p>Without the AWS Health Dashboard, a team might:</p>
+  <ul>
+    <li>Check social media and third-party status pages.</li>
+    <li>Call AWS Support and wait for an answer.</li>
+    <li>Guess and debug its own code first.</li>
+    <li>Miss a scheduled maintenance event that causes an outage.</li>
+  </ul>
+  <p>With the AWS Health Dashboard, a team gets:</p>
+  <ul>
+    <li>One authoritative source for all AWS health information.</li>
+    <li>A view that is personalized to your resources and your account.</li>
+    <li>Proactive notifications before maintenance events.</li>
+  </ul>
 
   <h2>1.2 Service Health</h2>
   <p>AWS Health Dashboard – Service health shows the current and historical status of all AWS services. You can view it without an AWS account, because it lists public events.</p>
   <ul>
     <li>It shows open and recent issues, such as an operational issue that raises API error rates in a Region.</li>
-    <li>Its service history table shows the status of each service, by Region, for the past 12 months.</li>
+    <li>Its service history table is a running log of AWS service interruptions for the past 12 months, and you can filter it by service, Region, and date.</li>
     <li>It is general: it tells you what AWS is experiencing, not which of your resources are affected.</li>
   </ul>
   <figure class="diagram">
@@ -311,9 +336,57 @@
       </tbody>
   </table></div>
   <ul>
+    <li>The AWS Health EventBridge schema also lists an investigation category, but the AWS Health API reference says that this value is not supported at this time.</li>
     <li>Each event has a status of open, closed, or upcoming.</li>
     <li>You can view Health events in the Health Dashboard or through the Health API for up to 90 days.</li>
+    <li>Planned lifecycle events for resources that are not resolved are an exception: AWS Health keeps them open for four years instead of 90 days.</li>
     <li>Each event lists the affected resources, so you can find the instance, the database, or the volume that needs action.</li>
+  </ul>
+
+  <h3>1.4.1 Issue Events: Active Disruption</h3>
+  <p>An issue event is an active or recently resolved problem with AWS services. It is unplanned, because something went wrong. Illustrative examples include:</p>
+  <ul>
+    <li>Amazon EC2 instances in us-east-1 that have connectivity issues.</li>
+    <li>Degraded Amazon Simple Storage Service (Amazon S3) PUT operations in eu-west-1.</li>
+    <li>AWS Lambda invocations that fail intermittently in ap-southeast-1.</li>
+    <li>Amazon RDS database failovers that take longer than expected.</li>
+  </ul>
+  <p>In your account view, an issue event can show:</p>
+  <ul>
+    <li>Which of your specific resources are affected.</li>
+    <li>A description of the event, with a timeline of updates.</li>
+    <li>Any recommended actions.</li>
+  </ul>
+  <p>For significant events, AWS commits to publishing a Post-Event Summary after the issue closes. The summary describes the scope of impact, the factors that contributed to the issue, and the actions that AWS took to address the risks.</p>
+
+  <h3>1.4.2 Scheduled Change Events: Planned Events</h3>
+  <p>A scheduled change event is a planned activity, and AWS notifies you upfront. Examples include:</p>
+  <ul>
+    <li>Amazon EC2 host retirement, when AWS retires the physical server that your instance runs on.</li>
+    <li>Scheduled Amazon EC2 network maintenance.</li>
+    <li>A planned lifecycle event, such as the end of support for an Amazon RDS engine version.</li>
+    <li>An AWS Lambda planned lifecycle event.</li>
+  </ul>
+  <p>Scheduled change events are powerful for three reasons:</p>
+  <ul>
+    <li><strong>Proactive:</strong> you are notified in advance. Events for scheduled Amazon EC2 maintenance are generally sent about two weeks before the start time, and planned lifecycle events are designed to give at least 90 days of notice for minor changes and 180 days for major changes, where possible.</li>
+    <li><strong>Actionable:</strong> the event gives clear steps to avoid disruption.</li>
+    <li><strong>Specific:</strong> the event tells you which resources are affected.</li>
+  </ul>
+
+  <h3>1.4.3 Account Notification Events: Your Account</h3>
+  <p>An account notification event is a notification that is specific to your AWS account. It covers account status, security, or resource-specific communications. Examples include:</p>
+  <ul>
+    <li>A notice that an Amazon S3 bucket might allow public access.</li>
+    <li>A notice that the account has outstanding charges and has been suspended.</li>
+    <li>A content removal report that warns the account might be suspended if you do not take action.</li>
+  </ul>
+  <p>The key distinction from the other two event types is:</p>
+  <ul>
+    <li>These are notifications about your account.</li>
+    <li>They are not about global service health.</li>
+    <li>AWS recommends that you pay attention to them and review all recommended actions.</li>
+    <li>They are specific to your account configuration.</li>
   </ul>
 
   <div class="callout warn">
@@ -327,24 +400,23 @@
 
   <div class="exam-question">
     <p class="label">Exam-Style Question</p>
-    <p class="note">Written for this course. This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company wants to see scheduled retirement events for its own Amazon EC2 instances, with a list of the affected resources. Where should the team look?</p>
     <ol type="A">
-      <li>The Your account health page of the AWS Health Dashboard</li>
       <li>The public Service health page</li>
-      <li>Amazon CloudWatch metrics for the instances</li>
       <li>AWS CloudTrail event history</li>
+      <li>The Your account health page of the AWS Health Dashboard</li>
+      <li>Amazon CloudWatch metrics for the instances</li>
       </ol>
     <details>
       <summary>Show the answer</summary>
-      <p><strong>Correct answer: A.</strong> Your account health shows events that affect your own resources, including scheduled changes, and lists the affected resources.</p>
+      <p><strong>Correct answer: C.</strong> Your account health shows events that affect your own resources, including scheduled changes, and lists the affected resources.</p>
       <div class="table-scroll"><table>
         <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
         <tbody>
-          <tr><td>A</td><td>Yes — it is the personalized view of scheduled changes and affected resources.</td></tr>
-          <tr><td>B</td><td>No — it shows general AWS service status, not your resources.</td></tr>
-          <tr><td>C</td><td>No — metrics show performance, not AWS scheduled events.</td></tr>
-          <tr><td>D</td><td>No — CloudTrail records API calls, not AWS-initiated events.</td></tr>
+          <tr><td>A</td><td>No — it shows general AWS service status, not your resources.</td></tr>
+          <tr><td>B</td><td>No — CloudTrail records API calls, not AWS-initiated events.</td></tr>
+          <tr><td>C</td><td>Yes — it is the personalized view of scheduled changes and affected resources.</td></tr>
+          <tr><td>D</td><td>No — metrics show performance, not AWS scheduled events.</td></tr>
           </tbody>
       </table></div>
     </details>
@@ -356,6 +428,8 @@
     <p><strong>Trigger 2:</strong> “Events that affect my own resources, such as a scheduled instance retirement”<br>→ AWS Health Dashboard – Your account health.</p>
     <p><strong>Trigger 3:</strong> “The old name Personal Health Dashboard”<br>→ Your account health in the AWS Health Dashboard.</p>
     <p><strong>Trigger 4:</strong> “How long Health events stay available in the dashboard and the API”<br>→ Up to 90 days.</p>
+    <p><strong>Trigger 5:</strong> “AWS service disruption”, “ongoing outage”, or “AWS experiencing issues”<br>→ Issue events.</p>
+    <p><strong>Trigger 6:</strong> “Account-specific notifications” or “security recommendations for your account”<br>→ Account notification events.</p>
     </div>
 
   <div class="resources">
@@ -402,51 +476,80 @@
 }</pre>
   <p>This pattern matches scheduled changes for Amazon EC2. Confirm the exact fields in the AWS Health documentation before you use it. You can also receive Health notifications through AWS User Notifications.</p>
   <figure class="diagram">
-    <svg viewBox="0 0 720 305" role="img" aria-labelledby="t2a d2a" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 720 340" role="img" aria-labelledby="t2a d2a" xmlns="http://www.w3.org/2000/svg">
       <title id="t2a">How AWS Health events reach automatic responses</title>
-      <desc id="d2a">AWS Health publishes events to Amazon EventBridge. A rule filters them by service, Region, and event type category, and sends matching events to targets such as Amazon SNS, AWS Lambda, Systems Manager Automation, and Amazon SQS. The organizational view collects events from member accounts into one place.</desc>
+      <desc id="d2a">AWS Health publishes events to the default Amazon EventBridge event bus. A rule filters them and sends matches to Amazon SNS, AWS Lambda, Systems Manager Automation, or Amazon SQS. Member accounts feed the organizational view.</desc>
       <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
-      <rect x="15" y="105" width="150" height="90" rx="8" class="s-box"/>
-      <text x="90" y="140" text-anchor="middle" class="s-b">AWS Health</text>
-      <text x="90" y="164" text-anchor="middle" class="s-b">events</text>
-      <line x1="165" y1="150" x2="208" y2="150" class="s-line" marker-end="url(#ar2)"/>
-      <rect x="210" y="85" width="170" height="130" rx="8" class="s-hot"/>
-      <text x="295" y="116" text-anchor="middle" class="s-b">EventBridge rule</text>
-      <text x="295" y="142" text-anchor="middle" class="s-t">filters by service,</text>
-      <text x="295" y="162" text-anchor="middle" class="s-t">Region, and event</text>
-      <text x="295" y="182" text-anchor="middle" class="s-t">type category</text>
-      <line x1="380" y1="110" x2="428" y2="50" class="s-line" marker-end="url(#ar2)"/>
-      <line x1="380" y1="135" x2="428" y2="112" class="s-line" marker-end="url(#ar2)"/>
-      <line x1="380" y1="165" x2="428" y2="178" class="s-line" marker-end="url(#ar2)"/>
-      <line x1="380" y1="190" x2="428" y2="242" class="s-line" marker-end="url(#ar2)"/>
-      <rect x="430" y="20" width="275" height="60" rx="8" class="s-box"/>
-      <text x="567" y="48" text-anchor="middle" class="s-b">Amazon SNS</text>
-      <text x="567" y="69" text-anchor="middle" class="s-m">notify people</text>
-      <rect x="430" y="88" width="275" height="50" rx="8" class="s-box"/>
-      <text x="567" y="119" text-anchor="middle" class="s-b">AWS Lambda</text>
-      <rect x="430" y="150" width="275" height="60" rx="8" class="s-box"/>
-      <text x="567" y="178" text-anchor="middle" class="s-b">Systems Manager Automation</text>
-      <text x="567" y="199" text-anchor="middle" class="s-m">runbooks and OpsItems</text>
-      <rect x="430" y="222" width="275" height="50" rx="8" class="s-box"/>
-      <text x="567" y="253" text-anchor="middle" class="s-b">Amazon SQS</text>
-      <rect x="15" y="225" width="150" height="60" rx="8" class="s-box"/>
-      <text x="90" y="252" text-anchor="middle" class="s-b">Member accounts</text>
-      <text x="90" y="273" text-anchor="middle" class="s-m">organizational view</text>
-      <line x1="90" y1="225" x2="90" y2="197" class="s-line" marker-end="url(#ar2)"/>
+      <rect x="5" y="100" width="170" height="120" rx="8" class="s-box"/>
+      <text x="90" y="126" text-anchor="middle" class="s-b">AWS Health</text>
+      <text x="90" y="146" text-anchor="middle" class="s-b">events</text>
+      <text x="90" y="172" text-anchor="middle" class="s-m">Issue, scheduled</text>
+      <text x="90" y="190" text-anchor="middle" class="s-m">change, or account</text>
+      <text x="90" y="208" text-anchor="middle" class="s-m">notification</text>
+      <text x="227" y="128" text-anchor="middle" class="s-m">publishes</text>
+      <text x="227" y="146" text-anchor="middle" class="s-m">automatically</text>
+      <line x1="177" y1="160" x2="278" y2="160" class="s-line" marker-end="url(#ar2)"/>
+      <rect x="280" y="60" width="160" height="212" rx="8" class="s-hot"/>
+      <text x="360" y="86" text-anchor="middle" class="s-b">Amazon</text>
+      <text x="360" y="106" text-anchor="middle" class="s-b">EventBridge</text>
+      <text x="360" y="132" text-anchor="middle" class="s-m">Events appear on</text>
+      <text x="360" y="150" text-anchor="middle" class="s-m">the default</text>
+      <text x="360" y="168" text-anchor="middle" class="s-m">event bus</text>
+      <text x="360" y="196" text-anchor="middle" class="s-t">A rule filters by</text>
+      <text x="360" y="215" text-anchor="middle" class="s-t">service, Region,</text>
+      <text x="360" y="234" text-anchor="middle" class="s-t">and event type</text>
+      <text x="360" y="253" text-anchor="middle" class="s-t">category</text>
+      <line x1="440" y1="100" x2="483" y2="48" class="s-line" marker-end="url(#ar2)"/>
+      <line x1="440" y1="150" x2="483" y2="137" class="s-line" marker-end="url(#ar2)"/>
+      <line x1="440" y1="200" x2="483" y2="229" class="s-line" marker-end="url(#ar2)"/>
+      <line x1="440" y1="250" x2="483" y2="298" class="s-line" marker-end="url(#ar2)"/>
+      <rect x="485" y="10" width="230" height="72" rx="8" class="s-box"/>
+      <text x="600" y="34" text-anchor="middle" class="s-b">Amazon SNS</text>
+      <text x="600" y="54" text-anchor="middle" class="s-m">notify the team by email,</text>
+      <text x="600" y="72" text-anchor="middle" class="s-m">SMS, or chat</text>
+      <rect x="485" y="92" width="230" height="90" rx="8" class="s-box"/>
+      <text x="600" y="116" text-anchor="middle" class="s-b">AWS Lambda</text>
+      <text x="600" y="138" text-anchor="middle" class="s-m">custom response logic,</text>
+      <text x="600" y="156" text-anchor="middle" class="s-m">for example, failover</text>
+      <text x="600" y="174" text-anchor="middle" class="s-m">to a backup Region</text>
+      <rect x="485" y="192" width="230" height="74" rx="8" class="s-box"/>
+      <text x="600" y="216" text-anchor="middle" class="s-b">Systems Manager</text>
+      <text x="600" y="236" text-anchor="middle" class="s-m">Automation runbooks</text>
+      <text x="600" y="254" text-anchor="middle" class="s-m">and OpsItems</text>
+      <rect x="485" y="276" width="230" height="44" rx="8" class="s-box"/>
+      <text x="600" y="304" text-anchor="middle" class="s-b">Amazon SQS</text>
+      <rect x="5" y="270" width="170" height="60" rx="8" class="s-box"/>
+      <text x="90" y="297" text-anchor="middle" class="s-b">Member accounts</text>
+      <text x="90" y="318" text-anchor="middle" class="s-m">organizational view</text>
+      <line x1="90" y1="270" x2="90" y2="222" class="s-line" marker-end="url(#ar2)"/>
     </svg>
     <figcaption>Image 2a — AWS Health events reach people and systems through EventBridge. (Original diagram for this course.)</figcaption>
   </figure>
 
   <h2>2.2 The Organizational View</h2>
   <p>If your account is part of an AWS Organizations organization, you can turn on the AWS Health organizational view. It collects Health events from all accounts in the organization in one place, so a central team does not need to open 14 dashboards. A delegated administrator can manage it for the organization.</p>
+  <p>The organizational view has these conditions:</p>
+  <ul>
+    <li>The organization needs all features enabled.</li>
+    <li>The view shows only events that AWS Health delivers after you turn it on, and it keeps them for 90 days.</li>
+    <li>You can register up to five member accounts as delegated administrators, so the team does not need the management account for daily work.</li>
+  </ul>
 
   <h2>2.3 The Health API and Support Plans</h2>
   <ul>
     <li>Service health is public. Your account health is available to every signed-in AWS user and needs no setup.</li>
     <li>To use the AWS Health API, you need a paid AWS Support plan: Business Support+, Enterprise Support, or Unified Operations. With Basic Support, the call fails with a <code>SubscriptionRequiredException</code> error.</li>
-    <li>AWS describes the Health API, but not EventBridge, as requiring AWS Premium Support.</li>
-    <li>Older study materials may use different plan names, so match the idea (a paid plan) and not the name.</li>
+    <li>All AWS customers can receive AWS Health events through Amazon EventBridge at no additional cost, so the Health API is the part that needs a paid plan.</li>
+    <li>Accounts in a Region that does not offer these plans, or that have not moved to them, use the Health API with a Business, Enterprise On-Ramp, or Enterprise Support plan. Older study materials may use those names, so match the idea (a paid plan) and not the name.</li>
   </ul>
+  <p>The AWS Health Dashboard is powered by the AWS Health API, so the API returns the same Health events as the dashboard. It lets a team build custom tooling and connect events to the operations platforms that it already uses. Common use cases include:</p>
+  <ul>
+    <li>Integrating health events into an IT service management (ITSM) or ticketing system, such as ServiceNow, PagerDuty, or Jira.</li>
+    <li>Building custom dashboards that show AWS health next to application metrics.</li>
+    <li>Running automated health monitoring scripts.</li>
+    <li>Producing historical reports and audit trails of health events, within the 90 days that AWS Health keeps them.</li>
+  </ul>
+  <p>AWS also documents a ready-made integration with Jira and ServiceNow through the AWS Service Management Connector. The connector uses Health events that AWS Health sends through EventBridge, not the Health API. AWS will end support for the connector on March 31, 2027.</p>
 
   <div class="callout warn">
     <span class="label">Exam trap</span>
@@ -459,7 +562,6 @@
 
   <div class="exam-question">
     <p class="label">Exam-Style Question</p>
-    <p class="note">Written for this course. This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company wants an automatic email whenever AWS schedules maintenance that affects its Amazon EC2 instances. Which solution meets the requirement with the least effort?</p>
     <ol type="A">
       <li>An EventBridge rule for AWS Health scheduled change events for EC2, with an Amazon SNS topic as the target</li>
@@ -482,12 +584,44 @@
     </details>
   </div>
 
+  <div class="exam-question">
+    <p class="label">Exam-Style Question</p>
+    <p><strong>Scenario:</strong> A company uses AWS Organizations with 30 member accounts. The operations team often learns about AWS-scheduled maintenance, such as Amazon EC2 instance retirements, only at the last minute, which causes unplanned disruptions. The team has three requirements:</p>
+    <ol>
+      <li>A unified view of scheduled events across all 30 accounts.</li>
+      <li>An automatic email as soon as an EC2 instance retirement event is detected in any member account.</li>
+      <li>Minimal setup, with no changes in the member accounts.</li>
+    </ol>
+    <p>Which solution meets these requirements?</p>
+    <ol type="A">
+      <li>Create an Amazon CloudWatch alarm in each of the 30 accounts that monitors EC2 instance status check changes. Send each alarm notification to an Amazon Simple Notification Service (Amazon SNS) topic that emails the operations team, and combine the results with CloudWatch cross-account observability.</li>
+      <li>Use AWS Trusted Advisor in the management account to check for EC2 instance retirement events across all accounts. Configure Trusted Advisor to send email notifications for any findings.</li>
+      <li>Create an AWS Lambda function in each of the 30 accounts that calls the AWS Health API every hour to check for EC2 instance retirement events. Configure each function to send an Amazon SNS email when events are found.</li>
+      <li>Enable AWS Health organizational view. In the management account (or a delegated administrator account), create an Amazon EventBridge rule for the aws.health source that matches EC2 scheduled change events. Set the rule target to an Amazon SNS topic that emails the operations team.</li>
+      </ol>
+    <details>
+      <summary>Show the answer</summary>
+      <p><strong>Correct answer: D.</strong> With organizational view enabled, one EventBridge rule in the management account (or a delegated administrator account) receives AWS Health events from every member account and routes them to Amazon SNS, with no changes in the member accounts.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>No — status check alarms do not report AWS-scheduled retirement events, and the setup is repeated in every account.</td></tr>
+          <tr><td>B</td><td>No — Trusted Advisor checks best practices, not AWS Health scheduled events.</td></tr>
+          <tr><td>C</td><td>No — hourly polling is not immediate, the Health API needs a paid AWS Support plan, and deploying in all 30 accounts breaks the minimal-setup requirement.</td></tr>
+          <tr><td>D</td><td>Yes — it gives one organization-wide feed with event-driven email and no member account changes.</td></tr>
+          </tbody>
+      </table></div>
+    </details>
+  </div>
+
   <div class="callout exam">
     <span class="label">SAA-C03 Keyword Triggers</span>
     <p><strong>Trigger 1:</strong> “React automatically to AWS Health events”<br>→ EventBridge rule on events from aws.health.</p>
     <p><strong>Trigger 2:</strong> “One place for Health events from all accounts”<br>→ AWS Health organizational view.</p>
     <p><strong>Trigger 3:</strong> “Script that reads Health events fails with SubscriptionRequiredException”<br>→ The Health API needs a paid AWS Support plan.</p>
     <p><strong>Trigger 4:</strong> “Create a ticket automatically for a Health event”<br>→ EventBridge rule with a Systems Manager OpsItem target.</p>
+    <p><strong>Trigger 5:</strong> “Single view of health events across the whole organization”<br>→ AWS Health organizational view.</p>
+    <p><strong>Trigger 6:</strong> “Integrate health events with ServiceNow”<br>→ AWS Health API for custom integrations, or an EventBridge rule (the route that the AWS Service Management Connector uses).</p>
     </div>
 
   <div class="resources">
@@ -527,24 +661,24 @@
       <tr><td>Amazon Elastic Block Store (Amazon EBS) volumes</td><td>Volume type and size settings.</td><td>Lesson 271.1</td></tr>
       <tr><td>AWS Lambda functions</td><td>A memory size for the function.</td><td>Lesson 273.1</td></tr>
       <tr><td>Amazon Elastic Container Service (Amazon ECS) services on AWS Fargate</td><td>Task-level CPU and memory sizes.</td><td>Lesson 273.5</td></tr>
-      <tr><td>Other resources</td><td>Commercial software licenses, Amazon Aurora and Amazon RDS DB instances, and idle resources, such as idle network address translation (NAT) gateways.</td><td>Lessons 272.1 and 269.2</td></tr>
+      <tr><td>Other resources</td><td>Commercial software licenses, Amazon Aurora and Amazon RDS DB instances, and idle or unused resources, such as unattached Amazon EBS volumes and unused network address translation (NAT) gateways.</td><td>Lessons 272.1 and 269.2</td></tr>
       </tbody>
   </table></div>
 
   <h2>3.3 Findings and Data</h2>
   <ul>
-    <li><strong>Findings:</strong> for each resource, Compute Optimizer reports whether it is under-provisioned (it needs more capacity), over-provisioned (it has more than it needs), or optimized.</li>
-    <li><strong>Data it uses:</strong> specifications and CloudWatch metrics from the last 14 days. It uses the maximum utilization point in each five-minute interval.</li>
-    <li><strong>Data it needs:</strong> at least 30 hours of CloudWatch metric data in the past 14 days for Amazon EC2 instances and Auto Scaling groups, and at least 24 hours for Amazon ECS services on Fargate.</li>
-    <li><strong>Memory:</strong> memory is not a default EC2 metric. If the CloudWatch agent publishes memory utilization (lesson 274.1, tab 4), Compute Optimizer analyzes it automatically. Collecting memory with the agent is charged.</li>
+    <li><strong>Findings:</strong> for Amazon EC2 instances, Compute Optimizer reports whether the instance is under-provisioned (it needs more capacity), over-provisioned (it has more than it needs), or optimized. For Amazon EBS volumes and Lambda functions, the findings are optimized and not optimized, and a Lambda function that does not meet the data requirements is unavailable.</li>
+    <li><strong>Data it uses:</strong> specifications and CloudWatch metrics from the last 14 days. It uses the maximum utilization point in each five-minute interval (each one-minute interval for Amazon ECS services on Fargate).</li>
+    <li><strong>Data it needs:</strong> at least 30 hours of CloudWatch metric data in the past 14 days for Amazon EC2 instances and Auto Scaling groups, and at least 24 hours for Amazon ECS services on Fargate. Amazon EBS volumes need to be attached to a running instance for at least 30 consecutive hours. Lambda functions need at least 50 invocations in the last 14 days and do not need CloudWatch metric data.</li>
+    <li><strong>Memory:</strong> memory is not a default EC2 metric. If the CloudWatch agent publishes memory utilization (lesson 274.1, tab 4), Compute Optimizer analyzes it automatically.</li>
     <li><strong>Longer history:</strong> enhanced infrastructure metrics is a paid option that extends the look-back period to 93 days.</li>
-    <li><strong>Cost:</strong> Compute Optimizer is free to use, apart from the enhanced option. Check the pricing page.</li>
+    <li><strong>Cost:</strong> Compute Optimizer has no additional charge, and you pay for the resources and for CloudWatch monitoring fees. Enhanced infrastructure metrics is a paid feature. Check the pricing page.</li>
   </ul>
   <p>Compute Optimizer only recommends. It does not resize anything for you. Trusted Advisor, covered in lesson 275.1, reports low-utilization checks, but Compute Optimizer recommends specific sizes.</p>
 
   <div class="callout warn">
     <span class="label">Exam trap</span>
-    <p>Compute Optimizer is opt-in and needs enough metric data before it recommends anything. Without the CloudWatch agent, it has no memory data for instances. It recommends changes but does not make them, and for Lambda functions it recommends a memory size.</p>
+    <p>Compute Optimizer is opt-in and needs enough data before it recommends anything, such as 30 hours of metrics for EC2 instances or 50 invocations for Lambda functions. Without the CloudWatch agent, it has no memory data for instances. It recommends changes but does not make them, and for Lambda functions it recommends a memory size.</p>
   </div>
   <div class="callout tip">
     <span class="label">Memory hook</span>
@@ -553,22 +687,21 @@
 
   <div class="exam-question">
     <p class="label">Exam-Style Question</p>
-    <p class="note">Written for this course. This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company wants data-based recommendations for the instance types of its Amazon EC2 instances and the memory sizes of its Lambda functions. Which service provides them?</p>
     <ol type="A">
-      <li>AWS Compute Optimizer</li>
       <li>AWS Health Dashboard</li>
+      <li>AWS Compute Optimizer</li>
       <li>AWS CloudTrail</li>
       <li>Amazon Managed Grafana</li>
       </ol>
     <details>
       <summary>Show the answer</summary>
-      <p><strong>Correct answer: A.</strong> Compute Optimizer analyzes utilization metrics and recommends sizes for EC2 instances and Lambda functions.</p>
+      <p><strong>Correct answer: B.</strong> Compute Optimizer analyzes utilization metrics and recommends sizes for EC2 instances and Lambda functions.</p>
       <div class="table-scroll"><table>
         <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
         <tbody>
-          <tr><td>A</td><td>Yes — it recommends optimal sizes from measured utilization.</td></tr>
-          <tr><td>B</td><td>No — Health reports AWS events, not sizing.</td></tr>
+          <tr><td>A</td><td>No — Health reports AWS events, not sizing.</td></tr>
+          <tr><td>B</td><td>Yes — it recommends optimal sizes from measured utilization.</td></tr>
           <tr><td>C</td><td>No — CloudTrail records API activity.</td></tr>
           <tr><td>D</td><td>No — Grafana shows dashboards and makes no recommendations.</td></tr>
           </tbody>
@@ -727,12 +860,13 @@
       <tr><td>Health Dashboard – Service health</td><td>Nothing; it is public</td><td>Checking whether AWS has a problem</td></tr>
       <tr><td>Health Dashboard – Your account health</td><td>An AWS account; no setup</td><td>Events that affect your resources</td></tr>
       <tr><td>EventBridge rule</td><td>A rule that you create</td><td>Automatic notifications and responses</td></tr>
-      <tr><td>Organizational view</td><td>AWS Organizations</td><td>Events from all accounts in one place</td></tr>
-      <tr><td>AWS Health API</td><td>A paid AWS Support plan (Business Support+, Enterprise Support, or Unified Operations)</td><td>Scripts and tools</td></tr>
+      <tr><td>Organizational view</td><td>AWS Organizations with all features enabled</td><td>Events from all accounts in one place</td></tr>
+      <tr><td>AWS Health API</td><td>A paid AWS Support plan (Business Support+, Enterprise Support, or Unified Operations; Business, Enterprise On-Ramp, or Enterprise Support for accounts that have not moved to those plans)</td><td>Scripts and tools</td></tr>
       </tbody>
   </table></div>
 
   <h3>5.1.3 Compute Optimizer Findings</h3>
+  <p>These findings apply to Amazon EC2 instances. Amazon EBS volumes and Lambda functions use optimized and not optimized.</p>
   <div class="table-scroll wide"><table>
     <thead><tr><th scope="col">Finding</th><th scope="col">Meaning</th><th scope="col">Typical action</th></tr></thead>
     <tbody>
@@ -757,7 +891,7 @@
       <tr><td>9</td><td>Health API call fails with SubscriptionRequiredException</td><td>A paid AWS Support plan is required</td></tr>
       <tr><td>10</td><td>Does the Health Dashboard need a support plan or setup</td><td>No — it is available to every signed-in AWS user</td></tr>
       <tr><td>11</td><td>Recommend sizes for EC2, Auto Scaling, EBS, Lambda, and Fargate</td><td>AWS Compute Optimizer</td></tr>
-      <tr><td>12</td><td>Compute Optimizer findings</td><td>Under-provisioned, over-provisioned, and optimized</td></tr>
+      <tr><td>12</td><td>Compute Optimizer findings for EC2 instances</td><td>Under-provisioned, over-provisioned, and optimized</td></tr>
       <tr><td>13</td><td>Data Compute Optimizer analyzes</td><td>CloudWatch metrics and specifications from the last 14 days</td></tr>
       <tr><td>14</td><td>Minimum metric data for EC2 recommendations</td><td>30 hours in the past 14 days</td></tr>
       <tr><td>15</td><td>Memory data for instance recommendations</td><td>CloudWatch agent publishes memory</td></tr>
@@ -785,7 +919,7 @@
     <li>
       <p class="q">Name the three kinds of account events, give an example of each, and say how long events stay visible.</p>
       <details><summary>Show the model answer</summary>
-        <p>An issue is an unplanned problem with a service, such as higher launch failures for instances. A scheduled change is a planned activity, such as maintenance or the retirement of the hardware under an instance. An account notification is a notice about your account, such as a quota notice.</p><p>Events stay visible in the Health Dashboard or through the Health API for up to 90 days.</p>
+        <p>An issue is an unplanned problem with a service, such as higher launch failures for instances. A scheduled change is a planned activity, such as maintenance or the retirement of the hardware under an instance. An account notification is a notice about your account, such as a quota notice.</p><p>Events stay visible in the Health Dashboard or through the Health API for up to 90 days. Planned lifecycle events for resources that are not resolved stay open for four years.</p>
       </details>
     </li>
     <li>
@@ -797,19 +931,19 @@
     <li>
       <p class="q">FlashCart has 14 accounts. How can one team see the Health events of all of them, and what does an engineer need to call the Health API?</p>
       <details><summary>Show the model answer</summary>
-        <p>Turn on the AWS Health organizational view for the AWS Organizations organization, so that events from all accounts appear in one place. A delegated administrator can manage it.</p><p>To call the Health API, the account needs a paid AWS Support plan, such as Business Support+, Enterprise Support, or Unified Operations. With Basic Support, the call fails with SubscriptionRequiredException. The Health Dashboard itself needs no plan.</p>
+        <p>Turn on the AWS Health organizational view for the AWS Organizations organization, so that events from all accounts appear in one place. A delegated administrator can manage it.</p><p>To call the Health API, the account needs a paid AWS Support plan, such as Business Support+, Enterprise Support, or Unified Operations. Accounts that have not moved to those plans use Business, Enterprise On-Ramp, or Enterprise Support. With Basic Support, the call fails with SubscriptionRequiredException. The Health Dashboard itself needs no plan.</p>
       </details>
     </li>
     <li>
       <p class="q">What resources does AWS Compute Optimizer cover, and what data does it need?</p>
       <details><summary>Show the model answer</summary>
-        <p>It recommends sizes for Amazon EC2 instances, Auto Scaling groups, Amazon EBS volumes, Lambda functions, and Amazon ECS services on Fargate, and it also covers commercial software licenses, Aurora and RDS DB instances, and idle resources.</p><p>After you opt in, it analyzes specifications and CloudWatch metrics from the last 14 days. EC2 instances and Auto Scaling groups need at least 30 hours of metric data. Memory is included only when the CloudWatch agent publishes it.</p>
+        <p>It recommends sizes for Amazon EC2 instances, Auto Scaling groups, Amazon EBS volumes, Lambda functions, and Amazon ECS services on Fargate, and it also covers commercial software licenses, Aurora and RDS DB instances, and idle resources.</p><p>After you opt in, it analyzes specifications and CloudWatch metrics from the last 14 days. EC2 instances and Auto Scaling groups need at least 30 hours of metric data, EBS volumes need at least 30 consecutive hours attached to a running instance, and Lambda functions need at least 50 invocations in the last 14 days. Memory is included only when the CloudWatch agent publishes it.</p>
       </details>
     </li>
     <li>
       <p class="q">Explain the findings under-provisioned, over-provisioned, and optimized, and say what Compute Optimizer does after it makes a recommendation.</p>
       <details><summary>Show the model answer</summary>
-        <p>Under-provisioned means the resource lacks capacity and risks poor performance. Over-provisioned means it has more capacity than it uses and could be smaller and cheaper. Optimized means the size fits the measured use.</p><p>Compute Optimizer only recommends. People decide, and they apply the change through their normal process, such as changing an instance type.</p>
+        <p>Under-provisioned means the resource lacks capacity and risks poor performance. Over-provisioned means it has more capacity than it uses and could be smaller and cheaper. Optimized means the size fits the measured use. These are the EC2 instance findings. Amazon EBS volumes and Lambda functions are classified as optimized or not optimized.</p><p>Compute Optimizer only recommends. People decide, and they apply the change through their normal process, such as changing an instance type.</p>
       </details>
     </li>
   </ol>

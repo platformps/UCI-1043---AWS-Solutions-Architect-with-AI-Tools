@@ -76,7 +76,7 @@
   .tab-btn {
     display: block; width: 100%; text-align: left; background: none; border: none;
     border-left: 5px solid transparent; border-radius: 6px; padding: 10px 12px; margin: 0 0 2px;
-    font: inherit; font-size: 15px; color: var(--text); cursor: pointer;
+    font: inherit; font-size: 16px; color: var(--text); cursor: pointer;
   }
   .tab-btn:hover { background: var(--hover); }
   .tab-btn[aria-selected="true"] { background: #611940; color: #ffffff; font-weight: 700; border-left-color: #71E2FD; }
@@ -98,10 +98,10 @@
   ul, ol { margin: 0 0 16px; padding-left: 26px; max-width: 76ch; }
   li { margin-bottom: 6px; }
   a { color: var(--link); }
-  code { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 0.88em; }
-  pre.flowcode { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 14.5px; overflow-x: auto; margin: 6px 0 18px; white-space: pre; }
+  code { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 16px; }
+  pre.flowcode { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 16px; overflow-x: auto; margin: 6px 0 18px; white-space: pre; }
   .table-scroll { overflow-x: auto; margin: 6px 0 22px; }
-  table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
   th, td { border: 1px solid var(--rule); padding: 9px 12px; text-align: left; vertical-align: top; }
   th { background: #611940; color: #ffffff; font-weight: 600; border-color: #611940; }
   tbody tr:nth-child(even) { background: var(--table-alt); }
@@ -120,7 +120,7 @@
   .overview-box h2 { margin-top: 20px; }
   figure.diagram { margin: 14px 0 26px; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 14px 8px; overflow-x: auto; background: var(--card); }
   figure.diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
-  figure.diagram figcaption { color: var(--muted); font-size: 14.5px; padding: 8px 4px 6px; }
+  figure.diagram figcaption { color: var(--muted); font-size: 16px; padding: 8px 4px 6px; }
   .s-box { fill: var(--svg-box); stroke: var(--svg-stroke); stroke-width: 1.5; }
   .s-hot { fill: var(--svg-hot); stroke: var(--svg-hot-stroke); stroke-width: 1.5; }
   .s-line { stroke: var(--svg-stroke); stroke-width: 2; fill: none; }
@@ -130,7 +130,7 @@
   .s-m { fill: var(--muted); font-size: 13.5px; }
   .exam-question { background: var(--q-bg); border: 2px solid var(--q-border); border-radius: 8px; padding: 16px 22px; margin: 22px 0; max-width: 880px; }
   .exam-question .label { font-weight: 700; margin-bottom: 2px; }
-  .exam-question .note { color: var(--muted); font-size: 14.5px; }
+  .exam-question .note { color: var(--muted); font-size: 16px; }
   .exam-question details { border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 10px; }
   .exam-question summary, .kc-list summary { cursor: pointer; font-weight: 700; color: var(--link); }
   .lab-box { border: 2px dashed #333333; background: #fdf3d7; color: #1c2733; border-radius: 4px; padding: 20px 24px 18px; margin: 30px 0 0; max-width: 880px; }
@@ -141,7 +141,7 @@
   .lab-expect p:last-child { margin-bottom: 0; }
   .lab-expect a { color: #611940; font-weight: 700; }
   .resources ul { list-style: none; padding-left: 0; }
-  .rtype { display: inline-block; font-size: 13px; font-weight: 700; color: #ffffff; background: #611940; border-radius: 4px; padding: 1px 8px; margin-right: 8px; }
+  .rtype { display: inline-block; font-size: 16px; font-weight: 700; color: #ffffff; background: #611940; border-radius: 4px; padding: 1px 8px; margin-right: 8px; }
   .kc-list { list-style: none; padding-left: 0; max-width: none; counter-reset: kc; }
   .kc-list > li { counter-increment: kc; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; }
   .kc-list .q { font-weight: 600; margin-bottom: 8px; }
@@ -149,9 +149,9 @@
   .kc-list details { background: var(--exam-bg); border-left: 4px solid var(--exam-bar); border-radius: 0 6px 6px 0; padding: 10px 14px; }
   .kc-list details p:first-of-type { margin-top: 10px; }
   .panel-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--rule); }
-  .panel-nav button { background: var(--card); border: 1px solid var(--card-border); border-radius: 6px; padding: 10px 16px; font: inherit; font-size: 15px; font-weight: 600; color: var(--link); cursor: pointer; max-width: 48%; text-align: left; }
+  .panel-nav button { background: var(--card); border: 1px solid var(--card-border); border-radius: 6px; padding: 10px 16px; font: inherit; font-size: 16px; font-weight: 600; color: var(--link); cursor: pointer; max-width: 48%; text-align: left; }
   .panel-nav button:hover { background: var(--hover); }
-  footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--rule); color: var(--muted); font-size: 14.5px; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--rule); color: var(--muted); font-size: 16px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 900px) {
     .layout { display: block; padding: 16px 14px 50px; }
@@ -382,7 +382,6 @@
 
   <div class="exam-question">
     <p class="label">Exam-Style Question</p>
-    <p class="note">Written for this course. This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company wants to detect a broken sign-in and checkout flow within a minute, even at night when no customers are on the site, and to be notified by an alarm. Which solution meets the requirement?</p>
     <ol type="A">
       <li>A CloudWatch Synthetics canary that runs every minute, with an alarm on its success metric</li>
@@ -482,7 +481,7 @@
     <li><strong>Sampling:</strong> you set the percentage of user sessions to monitor. A lower percentage gives less data and a lower bill.</li>
     <li><strong>Authorization:</strong> a browser has no AWS credentials, so an Amazon Cognito identity pool (lesson 273.2) authorizes it to send data. You can use a new or existing pool, or another identity provider.</li>
     <li><strong>Cookies:</strong> if you allow the web client to set cookies, RUM can collect randomly generated user IDs and session IDs.</li>
-    <li><strong>Storage:</strong> RUM events go to a CloudWatch Logs log group. By default it keeps the data for 30 days, and you can change the retention (lesson 274.2, tab 1).</li>
+    <li><strong>Storage:</strong> RUM keeps the data that it collects for 30 days and then deletes it. You can also choose to send a copy of the events to a CloudWatch Logs log group in your account. By default that log group keeps the data for 30 days, and you can change the retention (lesson 274.2, tab 1).</li>
     <li><strong>Tracing:</strong> you can turn on AWS X-Ray tracing for the sampled sessions. RUM then adds a trace header to the allowed HTTP requests, so a slow page links to the backend trace (lesson 274.6).</li>
     <li><strong>Cost:</strong> you pay for every RUM event that CloudWatch receives, such as a page view, a JavaScript error, or an HTTP error.</li>
   </ul>
@@ -510,7 +509,6 @@
 
   <div class="exam-question">
     <p class="label">Exam-Style Question</p>
-    <p class="note">Written for this course. This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company wants page load times by browser and device, and the JavaScript errors that its real customers see, from a sample of user sessions. Which solution meets the requirement?</p>
     <ol type="A">
       <li>Create a CloudWatch RUM app monitor and add its snippet to the web application</li>
@@ -653,7 +651,6 @@
 
   <div class="exam-question">
     <p class="label">Exam-Style Question</p>
-    <p class="note">Written for this course. This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company runs services on Amazon ECS with AWS Fargate. It needs CPU and memory at the task and container level, with links to the logs. Which solution meets the requirement?</p>
     <ol type="A">
       <li>Turn on Container Insights, with enhanced observability, for the cluster</li>
@@ -752,7 +749,6 @@
 
   <div class="exam-question">
     <p class="label">Exam-Style Question</p>
-    <p class="note">Written for this course. This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company’s Amazon RDS database is slow at certain hours. The team needs to see the database load and the SQL statements and waits behind it. Which feature provides this?</p>
     <ol type="A">
       <li>CloudWatch Database Insights</li>
@@ -800,13 +796,13 @@
     <h2 class="ps-heading">Problem Statement</h2>
     <p>FlashCart’s store is now a set of services: cart, checkout, payments, and inventory, written in Java and Python and running on Amazon ECS and Amazon EKS (lesson 273.5). During a sale, the AWS X-Ray service map (lesson 274.6) shows that payments is slow, but the business wants more than a map. The product owner wants a promise that checkout stays available 99.9 percent of the time, and that 99 percent of payment calls finish in under one second.</p>
     <p>The developers do not want to add monitoring code to every service. They also want the canaries and the real-user data to appear in the same picture as the services, so that one view shows a slow page, the service behind it, and its dependencies.</p>
-    <p>An engineer asks whether this replaces AWS X-Ray, and whether the exam covers it.</p>
+    <p>An engineer asks whether this replaces AWS X-Ray, and where it fits in the SAA-C03 exam scope.</p>
     <p><strong>Your challenge:</strong></p>
     <ul>
       <li>Choose the feature that collects call volume, latency, faults, and errors automatically, and name the languages and platforms it supports.</li>
       <li>Explain how to express the product owner’s promises, using the terms service level indicator and service level objective.</li>
       <li>Describe how this feature relates to X-Ray, CloudWatch RUM, and Synthetics.</li>
-      <li>Say how much of the exam this feature is likely to cover, and why.</li>
+      <li>Say how this feature relates to the SAA-C03 in-scope service list.</li>
       </ul>
   </div>
 
@@ -877,7 +873,7 @@
 
   <div class="callout warn">
     <span class="label">Exam scope</span>
-    <p>Application Signals is not named in the SAA-C03 exam guide’s service list. Know what it is, but expect the exam to ask about X-Ray, CloudWatch metrics and alarms, and the other services in this module.</p>
+    <p>The SAA-C03 exam guide’s in-scope service list names Amazon CloudWatch and does not itemize its features. Know what Application Signals is and how it differs from AWS X-Ray.</p>
   </div>
   <div class="callout warn">
     <span class="label">Exam trap</span>
@@ -890,7 +886,6 @@
 
   <div class="exam-question">
     <p class="label">Exam-Style Question</p>
-    <p class="note">Written for this course. This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company runs Java services on Amazon ECS. It wants call volume, latency, and fault metrics, and a service level objective for availability, without adding monitoring code to each service. Which solution meets the requirement?</p>
     <ol type="A">
       <li>CloudWatch Application Signals</li>
@@ -1023,7 +1018,6 @@
 
   <div class="exam-question">
     <p class="label">Exam-Style Question</p>
-    <p class="note">Written for this course. This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company runs Prometheus on Amazon EKS and wants AWS to manage the metric storage while it keeps its existing PromQL queries. Which solution meets the requirement with the least change?</p>
     <ol type="A">
       <li>Send the metrics to an Amazon Managed Service for Prometheus workspace with remote write</li>
@@ -1101,7 +1095,7 @@
   <p>The VPN tunnel metric from lesson 274.1 shows whether a tunnel is up. A monitor shows how well it carries traffic.</p>
   <div class="callout warn">
     <span class="label">Exam scope</span>
-    <p>None of the three network monitoring features is named in the SAA-C03 exam guide’s service list. Know what each one measures, and use it as the answer when a question describes a “grey failure,” internet health for clients, or TCP flow statistics.</p>
+    <p>The SAA-C03 exam guide’s in-scope service list names Amazon CloudWatch and does not itemize its features. Know what each of the three network monitoring features measures, and use it as the answer when a question describes a “grey failure,” internet health for clients, or TCP flow statistics.</p>
   </div>
 
   <div class="callout warn">
@@ -1208,7 +1202,7 @@
   <h2>8.4 How the Tools Connect to Earlier Lessons</h2>
   <ul>
     <li><strong>Metrics and dashboards (lesson 274.1):</strong> Container Insights and Lambda Insights publish metrics that you can graph and put on dashboards, using the same namespaces and dimensions.</li>
-    <li><strong>Logs (lesson 274.2):</strong> Container Insights, Lambda Insights, and RUM store data in CloudWatch Logs, so Logs Insights queries, retention, and metric filters apply.</li>
+    <li><strong>Logs (lesson 274.2):</strong> Container Insights and Lambda Insights store data in CloudWatch Logs, and RUM can send a copy of its events there if you choose, so Logs Insights queries, retention, and metric filters apply.</li>
     <li><strong>Audit (lesson 274.3):</strong> CloudTrail records who turned these features on or changed them, and AWS Config can check that they are turned on.</li>
     <li><strong>Tracing (lesson 274.6):</strong> RUM and Application Signals can use X-Ray traces.</li>
     <li><strong>Services:</strong> API Gateway and Cognito (lesson 273.2), Lambda (lesson 273.1), containers (lesson 273.5), Route 53 (lesson 269.9), Direct Connect and VPN (lesson 269.6), and databases (lesson 272.1).</li>
@@ -1226,7 +1220,6 @@
 
   <div class="exam-question">
     <p class="label">Exam-Style Question</p>
-    <p class="note">Written for this course. This is not an AWS exam question.</p>
     <p><strong>Scenario:</strong> A company wants to know whether its checkout works at 3 a.m., and also how slow its pages feel to real customers during the day. Which combination meets both needs?</p>
     <ol type="A">
       <li>A Synthetics canary for the night and CloudWatch RUM for the real customers</li>
@@ -1355,7 +1348,7 @@
     <li>
       <p class="q">Describe how a RUM app monitor collects data from a browser, who authorizes the browser, and where the data is stored.</p>
       <details><summary>Show the model answer</summary>
-        <p>You create an app monitor and add its JavaScript snippet, or module, to your pages. The web client collects the performance, JavaScript error, and HTTP error data that you choose, from the share of sessions that you set.</p><p>An Amazon Cognito identity pool authorizes the browser to send data. The data goes to a CloudWatch Logs log group that keeps it for 30 days by default, and you pay for each RUM event.</p>
+        <p>You create an app monitor and add its JavaScript snippet, or module, to your pages. The web client collects the performance, JavaScript error, and HTTP error data that you choose, from the share of sessions that you set.</p><p>An Amazon Cognito identity pool authorizes the browser to send data. RUM keeps the data for 30 days, and you can choose to send a copy to a CloudWatch Logs log group, which keeps it for 30 days by default. You pay for each RUM event.</p>
       </details>
     </li>
     <li>
