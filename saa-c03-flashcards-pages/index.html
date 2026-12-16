@@ -73,6 +73,8 @@ nav a[aria-current="page"]{background:#fff;color:#611940;font-weight:700}
 .notice-actions{display:flex;flex-wrap:wrap;gap:.5rem}
 .qr{display:block;width:220px;max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
 .sharelink{word-break:break-all}
+.phone{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.phone .qr{width:150px}
 main{max-width:1100px;margin:0 auto;padding:1rem 1rem 3rem}
 main:focus{outline:none}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;box-shadow:var(--shadow);margin-bottom:1rem}
@@ -1378,6 +1380,7 @@ function renderSetup(m){
   var name=store.settings.name?store.settings.name+', you':'You';
   m.appendChild(h('h2',{text:'Study'}));
   m.appendChild(h('p',{class:'muted',text:name+' have '+st.due+' card'+(st.due===1?'':'s')+' due and '+st.fresh+' new card'+(st.fresh===1?'':'s')+'. Pick a mode, then start.'}));
+  var pp=phonePanel();if(pp)m.appendChild(pp);
   m.appendChild(limitsPanel());
   var form=h('form',{class:'grid g2','aria-label':'Session setup'});
   form.addEventListener('submit',function(e){e.preventDefault();begin();});
@@ -1936,6 +1939,16 @@ function checkBackupReminder(){
     {label:'Open backup',primary:true,run:function(){location.hash='#settings';}},
     {label:'Remind me in 3 days',run:function(){var mm=readMeta();mm.snoozeUntil=Date.now()+3*DAY;writeMeta(mm);removeNotice('backup');}}
   ]);
+}
+function phonePanel(){
+  if(!isDeployed())return null;
+  var url=location.origin+location.pathname.replace(/index\.html$/,'');
+  if(url!==SITE_URL)return null;
+  return h('section',{class:'panel phone','aria-labelledby':'phone-h'},
+    h('img',{class:'qr',alt:'QR code that opens the SAA-C03 Flashcards web page',src:'data:image/svg+xml;utf8,'+encodeURIComponent(QR_SVG)}),
+    h('div',null,h('h3',{id:'phone-h',text:'Study on your phone'}),
+      h('p',{text:'Scan this code with your phone camera to open the flashcards. Then use your browser menu to install the app, so it also works offline.'}),
+      h('p',{class:'muted small'},'Progress is saved separately on each device. Or open ',h('a',{href:url,text:url}),'.')));
 }
 function sharePanel(){
   if(!isDeployed())return null;
