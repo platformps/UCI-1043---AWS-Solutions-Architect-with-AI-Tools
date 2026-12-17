@@ -1,5 +1,5 @@
 // Cache-first service worker. Bump VERSION on every deploy so learners get the new deck.
-const VERSION = 'saa-c03-v3';
+const VERSION = 'saa-c03-v5';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
