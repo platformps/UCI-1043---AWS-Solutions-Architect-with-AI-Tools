@@ -73,7 +73,7 @@ p{margin:0 0 12px}
 ul,ol{margin:0 0 14px;padding-left:1.4rem}
 li{margin-bottom:6px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:1em}
 .tw{overflow-x:auto;margin:12px 0 18px;max-width:100%}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -141,14 +141,14 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .lab-box ul li{margin-bottom:10px}
 .lab-box ul li::before{content:"\2192\00a0 ";color:#8a1a1a;font-weight:700}
 .lab-box a.lab-link{color:#00a5a8;font-weight:700;text-decoration:underline}
-code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:1rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 </head>
 <body>
 <div class="wrap">
 <header class="pagehead">
   <div class="brand"><img src="data:image/webp;base64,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" alt="Per Scholas logo."></div>
   <h1 class="title">AWS Well-Architected Framework</h1>
-  <p>Design AWS solutions the way the exam expects: with the six pillars of the AWS Well-Architected Framework, a repeatable studio method, and real case work.</p>
+  <p>Design AWS solutions the way the exam expects: with the six pillars of the AWS Well-Architected Framework, review tools, and hands-on practice with a design review.</p>
 </header>
 
 <div class="layout">
@@ -160,12 +160,9 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab2" id="b2">2. The Six Pillars in Practice</button></li>
       <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab3" id="b3">3. Review Tools</button>
 <button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab4" id="b4">4. AWS Well-Architected Agent</button></li>
-      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab5" id="b5">5. The Studio Method</button></li>
-      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab6" id="b6">6. Guided Studio: FlashCart Checkout</button></li>
-      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab7" id="b7">7. Team Studio: CityCare Portal</button></li>
-      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab8" id="b8">8. Comparison &amp; Scenarios</button></li>
-      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab9" id="b9">9. AWS Skill Builder Courses</button>
-<button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab10" id="b10">10. Knowledge Check</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab5" id="b5">5. Comparison &amp; Scenarios</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab6" id="b6">6. AWS Skill Builder Courses</button>
+<button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab7" id="b7">7. Knowledge Check</button></li>
     </ul>
   </nav>
   <div class="pager" id="pagerTop">
@@ -183,26 +180,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>Lesson Overview</h2>
   <h3>Well-Architected Case Work</h3>
-  <p>This module brings the services of the course together in architecture design studios: case work judged with the AWS Well-Architected Framework.</p>
+  <p>This module brings the services of the course together in case work that you judge with the AWS Well-Architected Framework.</p>
   <figure>
     <div class="figwrap">
     <svg viewBox="0 0 960 300" role="img" aria-label="Diagram of the AWS Well-Architected Framework with its six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability, each with a one-line definition, on top of the general design principles."><rect x="20" y="10" width="920" height="46" rx="6" class="sv-boxw"/><text class="sv-tb" x="480" y="40" text-anchor="middle">AWS Well-Architected Framework: a consistent way to evaluate and improve architectures</text><rect x="20" y="70" width="145" height="170" rx="6" class="sv-boxg"/><text class="sv-tb" x="92" y="100" text-anchor="middle">Operational</text><text class="sv-tb" x="92" y="120" text-anchor="middle">excellence</text><text class="sv-tm" x="92" y="148" text-anchor="middle">Run and monitor</text><text class="sv-tm" x="92" y="163" text-anchor="middle">systems, and keep</text><text class="sv-tm" x="92" y="178" text-anchor="middle">improving processes</text><text class="sv-tm" x="92" y="193" text-anchor="middle">and procedures.</text><rect x="175" y="70" width="145" height="170" rx="6" class="sv-boxg"/><text class="sv-tb" x="247" y="100" text-anchor="middle">Security</text><text class="sv-tm" x="247" y="148" text-anchor="middle">Protect data,</text><text class="sv-tm" x="247" y="163" text-anchor="middle">systems, and assets,</text><text class="sv-tm" x="247" y="178" text-anchor="middle">and use cloud</text><text class="sv-tm" x="247" y="193" text-anchor="middle">technologies to</text><text class="sv-tm" x="247" y="208" text-anchor="middle">improve security.</text><rect x="330" y="70" width="145" height="170" rx="6" class="sv-boxg"/><text class="sv-tb" x="402" y="100" text-anchor="middle">Reliability</text><text class="sv-tm" x="402" y="148" text-anchor="middle">Perform the intended</text><text class="sv-tm" x="402" y="163" text-anchor="middle">function correctly</text><text class="sv-tm" x="402" y="178" text-anchor="middle">and consistently,</text><text class="sv-tm" x="402" y="193" text-anchor="middle">and recover from</text><text class="sv-tm" x="402" y="208" text-anchor="middle">failure.</text><rect x="485" y="70" width="145" height="170" rx="6" class="sv-boxg"/><text class="sv-tb" x="557" y="100" text-anchor="middle">Performance</text><text class="sv-tb" x="557" y="120" text-anchor="middle">efficiency</text><text class="sv-tm" x="557" y="148" text-anchor="middle">Use computing</text><text class="sv-tm" x="557" y="163" text-anchor="middle">resources</text><text class="sv-tm" x="557" y="178" text-anchor="middle">efficiently as</text><text class="sv-tm" x="557" y="193" text-anchor="middle">demand changes and</text><text class="sv-tm" x="557" y="208" text-anchor="middle">technologies evolve.</text><rect x="640" y="70" width="145" height="170" rx="6" class="sv-boxg"/><text class="sv-tb" x="712" y="100" text-anchor="middle">Cost</text><text class="sv-tb" x="712" y="120" text-anchor="middle">optimization</text><text class="sv-tm" x="712" y="148" text-anchor="middle">Run systems to</text><text class="sv-tm" x="712" y="163" text-anchor="middle">deliver business</text><text class="sv-tm" x="712" y="178" text-anchor="middle">value at the lowest</text><text class="sv-tm" x="712" y="193" text-anchor="middle">price point.</text><rect x="795" y="70" width="145" height="170" rx="6" class="sv-boxg"/><text class="sv-tb" x="867" y="100" text-anchor="middle">Sustainability</text><text class="sv-tm" x="867" y="148" text-anchor="middle">Reduce energy</text><text class="sv-tm" x="867" y="163" text-anchor="middle">consumption and</text><text class="sv-tm" x="867" y="178" text-anchor="middle">increase efficiency</text><text class="sv-tm" x="867" y="193" text-anchor="middle">across all</text><text class="sv-tm" x="867" y="208" text-anchor="middle">components.</text><rect x="20" y="252" width="920" height="40" rx="6" class="sv-boxb"/><text class="sv-t" x="480" y="278" text-anchor="middle">General design principles: stop guessing capacity, test at production scale, automate, evolve, use data, and run game days</text></svg>
     </div>
-    <figcaption>Image 0a — The six pillars of the AWS Well-Architected Framework, the lens for every studio in this module (Original diagram for this course.)</figcaption>
+    <figcaption>Image 0a — The six pillars of the AWS Well-Architected Framework, the lens for every case in this module (Original diagram for this course.)</figcaption>
   </figure>
-  <p>The AWS Certified Solutions Architect – Associate (SAA-C03) exam validates your ability to use AWS technologies to design solutions based on the AWS Well-Architected Framework. This lesson explains the framework, its six pillars and design principles, and the tools that support a review. It then teaches a repeatable studio method, works through a guided case, and gives your team a case to design, document, and defend. The last three tabs prepare you for the exam.</p>
+  <p>The AWS Certified Solutions Architect – Associate (SAA-C03) exam validates your ability to use AWS technologies to design solutions based on the AWS Well-Architected Framework. This lesson explains the framework, its six pillars and design principles, and the tools that support a review. It also includes two labs: a design review practice and a review of a workload with the AWS Well-Architected Tool. The last three tabs prepare you for the exam.</p>
   <p>The tabs in this lesson cover the following topics:</p>
   <ul>
     <li><strong>Tab 1:</strong> the framework, its key terms, the six pillars, the general design principles, how the framework is built, lenses, trade-offs, and the exam domains.</li>
     <li><strong>Tab 2:</strong> the best practice areas, design principles, and AWS services of each pillar.</li>
     <li><strong>Tab 3:</strong> how to run a Well-Architected review, the AWS Well-Architected Tool step by step, AWS Trusted Advisor, and reference architectures.</li>
-    <li><strong>Tab 4:</strong> the AWS Well-Architected Agent (preview): ongoing, AI-powered recommendations with ready-to-deploy fixes.</li>
-    <li><strong>Tab 5:</strong> the eight-step studio method, its deliverables, and how to read an exam question as a case.</li>
-    <li><strong>Tab 6:</strong> a guided case with a requirements matrix, a scorecard, a target architecture, and a risk review.</li>
-    <li><strong>Tab 7:</strong> a team case with tasks, an AI critique, submission instructions, and a rubric.</li>
-    <li><strong>Tab 8:</strong> the pillar cheat sheet and the SAA-C03 cheat sheet with decision rules.</li>
-    <li><strong>Tab 9:</strong> recommended AWS Skill Builder courses.</li>
-    <li><strong>Tab 10:</strong> open-ended Knowledge Check questions with model answers.</li>
+    <li><strong>Tab 4:</strong> the AWS Well-Architected Agent (preview): ongoing, AI-powered recommendations with ready-to-deploy fixes, and the two labs of this lesson.</li>
+    <li><strong>Tab 5:</strong> the pillar cheat sheet and the SAA-C03 cheat sheet with decision rules.</li>
+    <li><strong>Tab 6:</strong> recommended AWS Skill Builder courses.</li>
+    <li><strong>Tab 7:</strong> open-ended Knowledge Check questions with model answers.</li>
   </ul>
 
   <h2>Table of Contents</h2>
@@ -212,17 +206,14 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li><button type="button" class="linkbtn" data-go="2" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">The Six Pillars in Practice</button>.</li>
     <li><button type="button" class="linkbtn" data-go="3" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Review Tools</button>.</li>
     <li><button type="button" class="linkbtn" data-go="4" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">AWS Well-Architected Agent</button>.</li>
-    <li><button type="button" class="linkbtn" data-go="5" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">The Studio Method</button>.</li>
-    <li><button type="button" class="linkbtn" data-go="6" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Guided Studio: FlashCart Checkout</button>.</li>
-    <li><button type="button" class="linkbtn" data-go="7" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Team Studio: CityCare Portal</button>.</li>
-    <li><button type="button" class="linkbtn" data-go="8" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Comparison &amp; Scenarios</button>.</li>
-    <li><button type="button" class="linkbtn" data-go="9" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">AWS Skill Builder Courses</button>.</li>
-    <li><button type="button" class="linkbtn" data-go="10" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Knowledge Check</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="5" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Comparison &amp; Scenarios</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="6" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">AWS Skill Builder Courses</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="7" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Knowledge Check</button>.</li>
   </ol>
 
   <h2>Introduction</h2>
-  <p>Knowing the services is not enough. An architect must choose between them under real constraints: availability, latency, security, budget, and the size of the team. Every SAA-C03 question is a small case of this kind. The Well-Architected Framework gives a common language to judge designs, and the studio method gives a repeatable way to get from a case to a design that you can defend.</p>
-  <p>This lesson follows FlashCart Inc. through the Problem Statements, and adds a second case, CityCare, for team work. It assumes the services from Modules 268 to 273. It opens Module 275, Architecture Design Studios (Well-Architected Case Work).</p>
+  <p>Knowing the services is not enough. An architect must choose between them under real constraints: availability, latency, security, budget, and the size of the team. Every SAA-C03 question is a small case of this kind. The Well-Architected Framework gives a common language to judge designs, and the review tools show where a design falls short of it.</p>
+  <p>This lesson follows FlashCart Inc. through the Problem Statements. It assumes the services from Modules 268 to 273. It opens Module 275, Architecture Design Studios (Well-Architected Case Work).</p>
   <p>Use the tab list on the left, or the Previous and Next buttons, to move through the lesson. Each topic tab opens with a Problem Statement and ends with exam traps, keyword triggers, and resource links. The Knowledge Check is the last tab.</p>
 
   <h2>Learning Objectives</h2>
@@ -232,8 +223,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>Explain the six pillars, their design principles, and the AWS services that support them.</li>
     <li>Analyze trade-offs between pillars for a given business context.</li>
     <li>Conduct a Well-Architected review of a workload with the AWS Well-Architected Tool, and use AWS Trusted Advisor to check accounts.</li>
-    <li>Apply the studio method to turn a case or an exam question into a justified design.</li>
-    <li>Design, document, and defend an AWS architecture for a case with a team.</li>
+    <li>Evaluate the options of an exam-style scenario against the pillars and its stated constraints, and select the best design.</li>
+<li>Design an AWS solution for a small client case from its requirements, and defend the trade-offs in a design review.</li>
   </ol>
 
   <h2>Acronyms and Terminology</h2>
@@ -242,24 +233,56 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <tbody>
       <tr><td>ADR</td><td>Architecture decision record</td></tr>
       <tr><td>AI</td><td>Artificial intelligence</td></tr>
+      <tr><td>API</td><td>Application programming interface</td></tr>
       <tr><td>AWS</td><td>Amazon Web Services</td></tr>
       <tr><td>AZ</td><td>Availability Zone</td></tr>
+      <tr><td>BP</td><td>Best practice (in question IDs such as REL13-BP01)</td></tr>
+      <tr><td>CDK</td><td>AWS Cloud Development Kit</td></tr>
       <tr><td>CI/CD</td><td>Continuous integration and continuous delivery</td></tr>
+      <tr><td>CLI</td><td>AWS Command Line Interface</td></tr>
+      <tr><td>COST</td><td>Cost optimization (prefix of question IDs)</td></tr>
       <tr><td>CTO</td><td>Chief technology officer</td></tr>
+      <tr><td>DNS</td><td>Domain Name System</td></tr>
       <tr><td>DR</td><td>Disaster recovery</td></tr>
+      <tr><td>EBS</td><td>Amazon Elastic Block Store</td></tr>
+      <tr><td>EC2</td><td>Amazon Elastic Compute Cloud</td></tr>
+      <tr><td>ECS</td><td>Amazon Elastic Container Service</td></tr>
+      <tr><td>EKS</td><td>Amazon Elastic Kubernetes Service</td></tr>
+      <tr><td>ELB</td><td>Elastic Load Balancing</td></tr>
+      <tr><td>FedRAMP</td><td>Federal Risk and Authorization Management Program</td></tr>
+      <tr><td>GLAB</td><td>Guided lab</td></tr>
+      <tr><td>GPU</td><td>Graphics processing unit</td></tr>
+      <tr><td>HIPAA</td><td>Health Insurance Portability and Accountability Act</td></tr>
       <tr><td>HRI</td><td>High risk issue</td></tr>
+      <tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
       <tr><td>IaC</td><td>Infrastructure as code</td></tr><tr><td>IAM</td><td>AWS Identity and Access Management</td></tr>
+      <tr><td>ID</td><td>Identifier</td></tr>
+      <tr><td>IP</td><td>Internet Protocol</td></tr>
+      <tr><td>IPsec</td><td>Internet Protocol Security</td></tr>
+      <tr><td>JSON</td><td>JavaScript Object Notation</td></tr>
       <tr><td>MCP</td><td>Model Context Protocol</td></tr><tr><td>MFA</td><td>Multi-factor authentication</td></tr>
+
       <tr><td>KMS</td><td>AWS Key Management Service</td></tr>
       <tr><td>KPI</td><td>Key performance indicator</td></tr>
       <tr><td>MRI</td><td>Medium risk issue</td></tr>
       <tr><td>MTTD</td><td>Mean time to detect</td></tr>
       <tr><td>MTTR</td><td>Mean time to recovery</td></tr>
       <tr><td>ORR</td><td>Operational readiness review</td></tr>
+      <tr><td>PCI DSS</td><td>Payment Card Industry Data Security Standard</td></tr>
+      <tr><td>PDF</td><td>Portable Document Format</td></tr>
+      <tr><td>PERF</td><td>Performance efficiency (prefix of question IDs)</td></tr>
+      <tr><td>RDS</td><td>Amazon Relational Database Service</td></tr>
+      <tr><td>REL</td><td>Reliability (prefix of question IDs)</td></tr>
       <tr><td>RPO</td><td>Recovery point objective</td></tr>
       <tr><td>RTO</td><td>Recovery time objective</td></tr>
+      <tr><td>S3</td><td>Amazon Simple Storage Service</td></tr>
       <tr><td>SAA-C03</td><td>The exam code for the AWS Certified Solutions Architect – Associate exam</td></tr>
+      <tr><td>SaaS</td><td>Software as a service</td></tr>
+      <tr><td>SQS</td><td>Amazon Simple Queue Service</td></tr>
+      <tr><td>SUS</td><td>Sustainability (prefix of question IDs)</td></tr>
+      <tr><td>TLS</td><td>Transport Layer Security</td></tr>
       <tr><td>VPC</td><td>Amazon Virtual Private Cloud</td></tr>
+      <tr><td>VPN</td><td>Virtual private network</td></tr>
       <tr><td>WAF</td><td>AWS WAF, a web application firewall</td></tr><tr><td>WAFR</td><td>Well-Architected Framework Review</td></tr>
     </tbody>
   </table></div>
@@ -275,7 +298,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>1.1 Why a Framework for Architecture</h2>
-  <ul>
+  <p>These points explain why architects use a framework:</p>
+<ul>
     <li>The <strong>AWS Certified Solutions Architect – Associate (SAA-C03)</strong> exam validates your ability to use AWS technologies to <strong>design solutions based on the AWS Well-Architected Framework</strong>.</li>
     <li>Every exam question describes a case: a business need, some constraints, and a few options. To choose well, you need a consistent way to judge a design, not a list of memorized services.</li>
     <li>The <strong>AWS Well-Architected Framework</strong> is that way. AWS built it from experience with many customer architectures. It gives a consistent set of best practices to evaluate architectures, and a set of questions to check how well an architecture follows them.</li>
@@ -301,8 +325,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
         <tr><td>2015</td><td>AWS publishes a formal framework based on the four pillars.</td></tr>
         <tr><td>2016</td><td>The operational excellence pillar is added.</td></tr>
         <tr><td>2017</td><td>AWS trains selected AWS Partners to review customer workloads.</td></tr>
-        <tr><td>2018</td><td>The AWS Well-Architected Tool launches in the AWS Management Console for all customers.</td></tr>
-        <tr><td>2019</td><td>The tool and the Well-Architected Partner Program expand to more Regions.</td></tr>
+        <tr><td>2018</td><td>The AWS Well-Architected Tool launches in the AWS Management Console for all customers, and the AWS Well-Architected Partner Program is announced.</td></tr>
+        <tr><td>2019</td><td>The tool expands to more Regions, including Sydney, London, Tokyo, and Frankfurt.</td></tr>
         <tr><td>2020</td><td>The framework is updated, more lenses are added, and the tool gets an API.</td></tr>
         <tr><td>2021</td><td>The sustainability pillar and more lenses are added.</td></tr>
         <tr><td>2022</td><td>The tool launches in AWS GovCloud (US) Regions and integrates with AWS Trusted Advisor.</td></tr>
@@ -343,7 +367,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>1.4 General Design Principles</h2>
   <p>General design principles are applied across all workloads and all pillars. There are also design principles that are specific to each pillar.</p>
-  <ul>
+  <p>The six general design principles are:</p>
+<ul>
     <li><strong>Stop guessing your capacity needs:</strong> scale with demand instead of buying for the peak.</li>
     <li><strong>Test systems at production scale:</strong> create a production-like environment on demand, test it, and remove it.</li>
     <li><strong>Automate with architectural experimentation in mind:</strong> build and change the environment with code, and track every change.</li>
@@ -387,7 +412,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Best practice</td><td>One specific practice that answers part of a question. Each has its own ID and a level of risk if it is missing.</td><td>REL13-BP01 Define recovery objectives for downtime and data loss.</td></tr>
     </tbody>
   </table></div>
-  <ul>
+  <p>Keep these points in mind about how a review uses the best practices:</p>
+<ul>
     <li>Question REL 13 has five best practices: <strong>REL13-BP01</strong> define recovery objectives for downtime and data loss, <strong>REL13-BP02</strong> use defined recovery strategies to meet the recovery objectives, <strong>REL13-BP03</strong> test disaster recovery implementation to validate the implementation, <strong>REL13-BP04</strong> manage configuration drift at the DR site or Region, and <strong>REL13-BP05</strong> automate recovery.</li>
     <li>In a review, you answer each question by marking the best practices that your workload follows. Each best practice that you do not follow becomes a <strong>high risk issue (HRI)</strong> or a <strong>medium risk issue (MRI)</strong>, depending on the level of risk that AWS gives that best practice.</li>
     <li>This is why a review finds risks in a consistent way: the risks come from the questions, not from opinion.</li>
@@ -395,12 +421,13 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>1.6 Lenses</h2>
-  <ul>
+  <p>These points explain lenses:</p>
+<ul>
     <li>A <strong>lens</strong> is an extra set of questions, best practices, and improvement plan for a specific industry or type of technology. It adds to the framework; it does not replace it.</li>
     <li>The <strong>AWS Well-Architected Framework lens</strong> applies to every workload, and the Well-Architected Tool applies it by default.</li>
     <li>The <strong>Lens Catalog</strong> holds official lenses that AWS creates and maintains, such as the Serverless Applications, Container Build, SaaS, Data Analytics, Generative AI, Financial Services Industry, and Healthcare Industry lenses.</li>
     <li>A <strong>custom lens</strong> holds your own pillars, questions, best practices, and improvement plan, for example your company's internal standards. You can share it with other AWS accounts.</li>
-    <li>One workload can have several lenses, up to 20. Choose the lenses that match the workload: FlashCart's container checkout fits the Container Build lens, and CityCare's patient portal fits the Healthcare Industry lens.</li>
+    <li>One workload can have several lenses, up to 20. Choose the lenses that match the workload: FlashCart's container checkout fits the Container Build lens, and a patient portal for a health clinic network fits the Healthcare Industry lens.</li>
   </ul>
   <div class="tw"><table>
     <thead><tr><th>Lens</th><th>Example of a design principle that it adds</th></tr></thead>
@@ -413,7 +440,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </table></div>
 
   <h2>1.7 Trade-Offs Between Pillars</h2>
-  <ul>
+  <p>These points explain trade-offs between pillars:</p>
+<ul>
     <li>When you design a workload, you make <strong>trade-offs between pillars</strong> based on your business context.</li>
     <li>For example, you might accept lower reliability to reduce cost and environmental impact in a development environment. For a mission-critical system, you might accept a higher cost to get more reliability.</li>
     <li><strong>Security and operational excellence are generally not traded off</strong> against the other pillars.</li>
@@ -507,7 +535,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>2.1 Operational Excellence</h2>
-  <ul>
+  <p>The design principles of operational excellence are:</p>
+<ul>
     <li>Organize teams around business outcomes.</li>
     <li>Implement observability for actionable insights, with key performance indicators (KPIs) and telemetry.</li>
     <li>Safely automate where possible, applying the same engineering discipline as for application code, for example with infrastructure as code.</li>
@@ -523,7 +552,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <details>
     <summary>Deep dive: the four best practice areas of operational excellence</summary>
     <h3>2.1.1 Organization</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Set priorities together:</strong> involve business, development, and operations teams to weigh external and internal customer needs, governance requirements (the organization's own policies), compliance requirements (such as PCI DSS, FedRAMP, or HIPAA), and threats, kept in a risk registry.</li>
       <li><strong>Weigh trade-offs, benefits, and risks:</strong> for example, speed to market over cost, or launching with a known, mitigated issue to deliver an important feature. Review the priorities as needs change.</li>
       <li><strong>Know who owns what:</strong> an operating model shows which teams build and which teams run the applications and the platform.</li>
@@ -534,7 +564,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <figcaption>Image 2a — Operating models: who engineers and who operates the applications and the platform (Source: AWS Skill Builder, AWS Well-Architected Foundations, Module 4.)</figcaption>
     </figure>
     <h3>2.1.2 Prepare</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Design telemetry:</strong> the workload emits <strong>metrics</strong> (numbers that describe its state), <strong>logs</strong> (messages about events), and <strong>traces</strong> (the path of one request across components). Cover the application, the workload (such as API call volume and HTTP status codes), user activity (such as abandoned transactions), dependencies (such as DNS or an external database), and transaction traces.</li>
       <li><strong>Design for operations:</strong> keep everything in version control, test every change (code, infrastructure, configuration, security controls, and procedures), use configuration management and CI/CD, automate patching, prefer immutable infrastructure, share design standards, and use several environments with stricter controls closer to production.</li>
       <li><strong>Mitigate deployment risks:</strong> plan how to go back to a known good state, test with limited deployments such as canary or one-box deployments, deploy to a parallel environment and keep the old one until the new one is confirmed, and automate testing and rollback.</li>
@@ -553,7 +584,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </tbody>
     </table></div>
     <h3>2.1.3 Operate</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Understand workload health:</strong> define KPIs from business and customer outcomes, such as orders placed or abandoned carts. Collect the metrics in one place, set baselines, learn the normal patterns, and alert when outcomes are at risk or when anomalies appear.</li>
       <li><strong>Understand operations health:</strong> measure the operations work itself, for example successful and failed deployments, <strong>mean time to detect (MTTD)</strong>, and <strong>mean time to recovery (MTTR)</strong>. Every alert must be timely, actionable, and linked to a runbook or playbook; alerts with no action lead to alert fatigue.</li>
       <li><strong>Respond to events:</strong> give every alert an owner and a defined response, put events in order by business impact, define escalation paths, get decisions approved in advance where a person must decide, keep a tested communication plan and status dashboards for each audience, and automate responses where possible.</li>
@@ -567,7 +599,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </tbody>
     </table></div>
     <h3>2.1.4 Evolve</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Learn from every failure:</strong> run a post-incident analysis of customer-impacting events, find the contributing factors, and put in place actions that prevent them from happening again.</li>
       <li><strong>Improve continuously:</strong> review each workload against best practices at least once a year, build feedback loops into procedures and workloads, and plan improvements into the normal development cycle.</li>
       <li><strong>Share knowledge:</strong> keep information accurate and searchable, for example in a wiki; review results with other teams and business owners; and share lessons learned across the organization.</li>
@@ -575,7 +608,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </details>
 
   <h2>2.2 Security</h2>
-  <ul>
+  <p>The design principles of security are:</p>
+<ul>
     <li>Implement a strong identity foundation, with least privilege and separation of duties.</li>
     <li>Maintain traceability: monitor, alert, and audit actions and changes.</li>
     <li>Apply security at all layers: edge, VPC, subnet, load balancer, instance, application, and code.</li>
@@ -590,7 +624,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <details>
     <summary>Deep dive: the seven best practice areas of security</summary>
     <h3>2.2.1 Security Foundations</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Shared responsibility model:</strong> AWS is responsible for security <strong>of</strong> the cloud: the hardware, software, networking, and facilities that run AWS services. The customer is responsible for security <strong>in</strong> the cloud, and how much depends on the service.</li>
       <li><strong>Separate workloads with accounts:</strong> an AWS account is a hard boundary for security, billing, and access. Keep production apart from development and test, and manage the accounts and their guardrails centrally.</li>
       <li><strong>Protect the root user:</strong> it has full access to everything in the account and some policies cannot limit it. Turn off its programmatic access, put strong controls on it, and do not use it for daily work.</li>
@@ -608,42 +643,49 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </tbody>
     </table></div>
     <h3>2.2.2 Identity and Access Management</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Two kinds of identity:</strong> <strong>human identities</strong> (administrators, developers, operators, and users of the application) and <strong>machine identities</strong> (applications, tools, EC2 instances, and Lambda functions that call AWS services).</li>
       <li><strong>Manage identities:</strong> require strong sign-in with <strong>MFA</strong>; use temporary credentials instead of long-term ones; keep secrets such as API keys and passwords in a purpose-built service that rotates them; use one central identity provider for the workforce; audit and rotate any long-term credentials; and grant access through groups and attributes, not to individual users.</li>
       <li><strong>Manage permissions:</strong> grant only the actions needed, on specific resources, under specific conditions (for example, developers can create Lambda functions only in one Region). Set guardrails for the whole organization, remove unused permissions, plan an emergency access process, monitor public and cross-account access, share resources safely, and give third parties only temporary, just-in-time access.</li>
     </ul>
     <h3>2.2.3 Detection</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Detection finds two things: <strong>unexpected configuration changes</strong> and <strong>unexpected behavior</strong>.</li>
       <li>Keep the logs of services and applications, analyze logs, findings, and metrics in one central place, automate the response to events, and send alerts that a team can act on, each with a runbook or playbook.</li>
     </ul>
     <h3>2.2.4 Infrastructure Protection</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Protect networks with Zero Trust:</strong> no component trusts another just because it is on the same network. Group components with the same sensitivity into network layers, control traffic at every layer, inspect and filter it, and automate protection from threat intelligence.</li>
       <li><strong>Protect compute:</strong> scan and patch for vulnerabilities, reduce the attack surface by hardening and removing what is not needed, prefer managed services such as Amazon RDS, Lambda, and Amazon ECS, automate protection, remove interactive access so people act at a distance, and validate software with code signing.</li>
     </ul>
     <h3>2.2.5 Data Protection</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Classify data</strong> by sensitivity before you design: know what data the workload holds, where it is, who owns it, and which legal rules apply. Set controls and a lifecycle (retention, destruction, access, and sharing) for each level.</li>
       <li><strong>Data at rest:</strong> manage keys securely, enforce encryption, automate the checks, enforce access control with least privilege and no public access, and keep people away from the data.</li>
       <li><strong>Data in transit:</strong> manage keys and certificates securely, enforce encryption (only encrypted protocols for sensitive data leaving the VPC), detect unintended data access automatically, for example with Amazon GuardDuty, and authenticate communications with protocols such as TLS or IPsec.</li>
     </ul>
     <h3>2.2.6 Incident Response</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Even with strong prevention and detection, plan how to respond. Agree the goals with stakeholders and legal counsel: contain the issue, recover, preserve evidence for forensics, and find the cause.</li>
       <li>In the cloud, respond where the event happens, copy logs and snapshots to a central security account, fix misconfigurations by redeploying, automate the responses to repeated incidents, and keep people for new or sensitive ones.</li>
       <li><strong>Prepare, simulate, iterate:</strong> name the key people and outside help, write incident plans, prepare forensic tools, give responders access before an incident, turn playbooks into code that events can start, and run game days to practice. Train every user to report suspicious behavior.</li>
     </ul>
     <h3>2.2.7 Application Security</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Train builders in secure development, automate security testing through the whole release cycle, run regular penetration tests, and review code manually so the author is not the only checker.</li>
       <li>Get packages and dependencies from a central, validated source, deploy with code, secure the pipelines themselves, and give each builder team ownership of the security of what it builds.</li>
     </ul>
   </details>
 
   <h2>2.3 Reliability</h2>
-  <ul>
+  <p>The design principles of reliability are:</p>
+<ul>
     <li>Automatically recover from failure, based on KPIs and monitoring.</li>
     <li>Test recovery procedures.</li>
     <li>Scale horizontally to increase aggregate workload availability.</li>
@@ -665,24 +707,28 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </tbody>
     </table></div>
     <h3>2.3.1 Foundations</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Service quotas and constraints:</strong> every account has limits, such as the number of instances or API requests. Know them, monitor them, and raise them before a peak, with room for failover.</li>
       <li><strong>Network topology:</strong> plan IP address ranges that leave room to grow and do not overlap with other networks, use highly available connections to on-premises sites, and connect many VPCs in a way that scales.</li>
     </ul>
     <h3>2.3.2 Workload Architecture</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Service architecture:</strong> split the workload into smaller services, such as microservices, so a failure stays inside one service.</li>
       <li><strong>Prevent failures in interactions:</strong> define clear APIs, prefer loosely coupled dependencies such as queues, and make operations <strong>idempotent</strong>, so a repeated request does not repeat its effect.</li>
       <li><strong>Withstand failures in interactions:</strong> retry with backoff, set timeouts, use circuit breakers, shed load when overloaded, and degrade gracefully, for example by showing cached data when a dependency is down.</li>
     </ul>
     <h3>2.3.3 Change Management</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Monitor:</strong> collect metrics and logs for every component, alert on them, and automate the response.</li>
       <li><strong>Adapt to demand:</strong> scale automatically, and load test to know the limits.</li>
       <li><strong>Implement change safely:</strong> deploy with automation and tested runbooks, use immutable infrastructure, and roll back automatically when a deployment fails.</li>
     </ul>
     <h3>2.3.4 Failure Management</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Back up data</strong> automatically, encrypt the backups, and test that you can restore them within the RTO and RPO.</li>
       <li><strong>Isolate faults:</strong> run across several Availability Zones, and across Regions where the business needs it, so one failure does not take down everything. Inside the workload, use a <strong>bulkhead architecture</strong>: split it into isolated cells, like the sealed compartments of a ship, so a failure in one cell affects only the users of that cell.</li>
       <li><strong>Withstand component failures:</strong> monitor every component, fail over to healthy resources automatically, and design for static stability, so the workload keeps working without needing to make changes during a failure.</li>
@@ -699,7 +745,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </tbody>
     </table></div>
     <h3>2.3.5 Availability in Numbers</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Availability is the percentage of time a workload is usable. Each extra "nine" cuts the allowed downtime by ten: <strong>99.9 percent</strong> allows about 8.8 hours of downtime a year, <strong>99.99 percent</strong> about 53 minutes, and <strong>99.999 percent</strong> about 5 minutes.</li>
       <li><strong>Hard dependencies multiply:</strong> if a workload needs two components that are each 99.99 percent available, the workload can be at most about 99.98 percent available.</li>
       <li><strong>Redundancy adds nines:</strong> two independent copies that are each 99.9 percent available, where either one can serve, give about 99.9999 percent.</li>
@@ -707,7 +754,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </details>
 
   <h2>2.4 Performance Efficiency</h2>
-  <ul>
+  <p>The design principles of performance efficiency are:</p>
+<ul>
     <li>Democratize advanced technologies: use managed services instead of building them yourself.</li>
     <li>Go global in minutes, with Regions and edge locations.</li>
     <li>Use serverless architectures.</li>
@@ -730,31 +778,36 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </tbody>
     </table></div>
     <h3>2.4.1 Architecture Selection</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Learn the available services and features, and use guidance from AWS or a partner, such as reference architectures and patterns.</li>
       <li>Factor cost into the decision, and weigh how each trade-off affects customers and efficiency.</li>
       <li>Decide with data: <strong>benchmark</strong> the options and measure, instead of guessing.</li>
     </ul>
     <h3>2.4.2 Compute and Hardware</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Choose the type of compute that fits the work: instances (Amazon EC2), containers (Amazon ECS or Amazon EKS, with or without AWS Fargate), or functions (AWS Lambda).</li>
       <li>Know the configuration options, such as instance families and sizes, processors such as AWS Graviton, and accelerators such as GPUs.</li>
       <li>Use metrics to right-size, and scale the compute automatically with demand.</li>
     </ul>
     <h3>2.4.3 Data Management</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Use a <strong>purpose-built data store</strong> that matches how the data is accessed: relational, key-value, document, in-memory, graph, time series, or a data warehouse.</li>
       <li>Tune the store's configuration options, collect its performance metrics, and improve query performance, for example with indexes or partitioning.</li>
       <li>Use <strong>caching</strong> for data that is read often, for example Amazon ElastiCache or DynamoDB Accelerator (DAX).</li>
     </ul>
     <h3>2.4.4 Networking and Content Delivery</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Understand how the network affects performance, and use features such as Amazon CloudFront for content close to users and AWS Global Accelerator for a fast global entry point.</li>
       <li>Size private connections to on-premises sites correctly, with AWS Direct Connect or a VPN, and use load balancers to spread traffic and offload encryption.</li>
       <li>Choose the Regions and edge locations nearest to the users, and tune the network from metrics.</li>
     </ul>
     <h3>2.4.5 Process and Culture</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Set <strong>KPIs</strong> for performance, such as response time, and monitor the parts where performance matters most.</li>
       <li><strong>Load test</strong> the workload, review the metrics regularly, and automate fixes for known performance problems.</li>
       <li>Keep the workload and its services up to date, and have a process to try new services and features as they appear.</li>
@@ -763,7 +816,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </details>
 
   <h2>2.5 Cost Optimization</h2>
-  <ul>
+  <p>The design principles of cost optimization are:</p>
+<ul>
     <li>Implement cloud financial management.</li>
     <li>Adopt a consumption model: pay only for what you use.</li>
     <li>Measure overall efficiency: the business output compared with the cost.</li>
@@ -786,19 +840,22 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </tbody>
     </table></div>
     <h3>2.5.1 Practice Cloud Financial Management</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Give someone ownership of cost optimization, and build a partnership between finance and technology teams.</li>
       <li>Set cloud budgets and forecasts, monitor cost proactively, and report and alert on it.</li>
       <li>Build a cost-aware culture, keep up with new services, and measure the business value that cost optimization brings.</li>
     </ul>
     <h3>2.5.2 Expenditure and Usage Awareness</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Govern usage:</strong> write policies from the organization's needs, set goals and targets, structure accounts, control who can create resources, and track each project's lifecycle.</li>
       <li><strong>Monitor cost and usage:</strong> tag resources with <strong>cost allocation tags</strong>, so each cost can be linked to a team, project, or workload, and use tools such as AWS Cost Explorer and AWS Budgets.</li>
       <li><strong>Decommission resources:</strong> find and remove resources nobody uses anymore, and enforce data retention policies so old data does not pile up.</li>
     </ul>
     <h3>2.5.3 Cost-Effective Resources</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Select services with cost in mind:</strong> managed and serverless services often cost less in total, because they remove the work of running servers.</li>
       <li><strong>Right-size:</strong> pick the resource type, size, and number from real metrics, for example with AWS Compute Optimizer.</li>
       <li><strong>Choose pricing models and Regions:</strong> analyze which pricing model fits each component, apply them across the whole workload and at the level of the whole organization, and consider that prices differ between Regions when the requirements allow a choice.</li>
@@ -814,18 +871,21 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </tbody>
     </table></div>
     <h3>2.5.4 Manage Demand and Supply Resources</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Analyze the workload's demand first. Then shape the demand, for example with a queue that buffers requests or throttling, and supply resources dynamically, for example with Auto Scaling or a schedule that stops development servers at night.</li>
     </ul>
     <h3>2.5.5 Optimize Over Time</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Review and analyze each workload regularly, and evaluate new services and features that may cost less.</li>
       <li>Weigh the cost of the effort itself: a change that saves a little but takes weeks of work may not be worth it, while automating a frequent manual task often is.</li>
     </ul>
   </details>
 
   <h2>2.6 Sustainability</h2>
-  <ul>
+  <p>The design principles of sustainability are:</p>
+<ul>
     <li>Understand your impact.</li>
     <li>Establish sustainability goals.</li>
     <li>Maximize utilization.</li>
@@ -838,7 +898,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p>Sustainability is a continuous effort to <strong>reduce energy use and increase efficiency</strong> across every part of a workload: get the most from the resources you provision, and provision as little as possible.</p>
   <details>
     <summary>Deep dive: the six best practice areas of sustainability</summary>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li><strong>Understand, quantify, apply:</strong> understand the impact of the services you use, quantify it across the whole workload lifecycle, and apply the design principles and best practices to reduce it.</li>
       <li><strong>Shared responsibility for sustainability:</strong> AWS is responsible for building a sustainable cloud infrastructure. Customers are responsible for applying sustainability best practices in their workloads.</li>
       <li><strong>Measure per unit of work:</strong> track the resources and emissions per user or per transaction, so the workload can grow while its impact per unit goes down.</li>
@@ -857,34 +918,40 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </tbody>
     </table></div>
     <h3>2.6.1 Region Selection</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Choose a Region based on both the business requirements, such as latency and data rules, and the sustainability goals.</li>
     </ul>
     <h3>2.6.2 Alignment to Demand</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Scale the infrastructure dynamically, so that nothing runs idle, and scale down or stop resources that are not needed, such as development servers at night.</li>
       <li>Set service levels that match the real need: a slower, cheaper response is fine where users do not need speed.</li>
       <li>Use buffering or throttling to flatten demand peaks, place the workload close to its users to reduce network traffic, and decommission unused assets.</li>
     </ul>
     <h3>2.6.3 Software and Architecture</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Run asynchronous and scheduled jobs when it is efficient, remove components that are rarely used, and make code efficient, so the same work uses less compute.</li>
       <li>Reduce the load on users' devices, for example by sending only the data they need.</li>
     </ul>
     <h3>2.6.4 Data</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Classify data, and move it to more efficient storage as it ages, for example with S3 lifecycle rules.</li>
       <li>Delete data that is no longer needed, avoid unneeded copies with shared file systems or object storage, and reduce how much data moves across the network.</li>
       <li>Grow storage automatically as data grows instead of provisioning it in advance, and back up only data that has business value or a compliance need.</li>
     </ul>
     <h3>2.6.5 Hardware and Services</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Use the minimum hardware needed, and choose the instance types with the least impact, such as AWS Graviton.</li>
       <li>Prefer <strong>managed services</strong>: AWS keeps their hardware highly utilized and shares the impact across all customers.</li>
       <li>Run GPUs and other accelerators only for the time they are needed, and turn them off automatically afterward.</li>
     </ul>
     <h3>2.6.6 Process and Culture</h3>
-    <ul>
+    <p>The main points are:</p>
+<ul>
       <li>Adopt methods that bring sustainability improvements into production quickly, keep the workload up to date, and use build and test environments only when needed.</li>
       <li>Test new features on managed device farms that represent users' hardware, instead of buying many test devices.</li>
       <li>Measure the impact, for example with the AWS Customer Carbon Footprint Tool, set goals, and track progress.</li>
@@ -892,7 +959,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </details>
 
   <h2>2.7 The Twelve-Factor App and the Six Pillars</h2>
-  <ul>
+  <p>These points explain the twelve-factor app:</p>
+<ul>
     <li>The <strong>Twelve-Factor App</strong>, published in 2011 by Adam Wiggins with developers at Heroku, is a set of 12 principles for building applications that are portable and resilient, and that reduce the work across the software lifecycle.</li>
     <li>The twelve factors describe the <strong>application</strong>. The Well-Architected Framework gives <strong>architectural guidance</strong> for the whole workload. A Well-Architected review helps you meet the twelve factors more easily, and for some factors, the infrastructure takes over work that the application would otherwise do.</li>
   </ul>
@@ -912,7 +980,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Not a pillar: provided by AWS services</td><td>VII. Port binding, XI. Logs, XII. Admin processes</td><td>AWS services provide these: networking and dynamic port mapping, centralized logs, and the separation of the control plane from the data plane.</td><td>Amazon ECS, Amazon EKS, AWS Elastic Beanstalk, AWS App Runner, Amazon CloudWatch</td></tr>
     </tbody>
   </table></div>
-  <ul>
+  <p>Keep these points in mind about the mapping:</p>
+<ul>
     <li>Some factors appear under more than one pillar: <strong>backing services</strong> supports both reliability and performance efficiency, and <strong>disposability</strong> supports both reliability and sustainability.</li>
     <li>As with every Well-Architected review, use the framework during design, not as a checklist after development is finished.</li>
   </ul>
@@ -984,7 +1053,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>3.1 Well-Architected Framework Review (WAFR)</h2>
-  <ul>
+  <p>These points explain how to run a review:</p>
+<ul>
     <li>A review is <strong>a conversation, not an audit</strong>. It should be consistent, blame-free, and lightweight: hours, not days. Its result is a list of actions that improve the workload for its users.</li>
     <li><strong>When to review:</strong> early in the design phase, before the go-live date, and after significant changes in production. Better still, the team that builds the workload reviews it continuously and updates its answers as the architecture changes.</li>
     <li><strong>Who takes part:</strong> the people who build and run the workload own its quality, so they answer the questions. Make sure that everyone who knows a part of the workload is in the conversation. To review another team's workload, start with informal conversations, then hold one or two meetings for the unclear or risky areas.</li>
@@ -1009,7 +1079,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </table></div>
 
   <h2>3.2 AWS Well-Architected Tool</h2>
-  <ul>
+  <p>These points describe the AWS Well-Architected Tool:</p>
+<ul>
     <li>The <strong>AWS Well-Architected Tool</strong> is a free tool in the AWS Management Console to review your architectures against the six pillars and adopt architectural best practices.</li>
     <li>You <strong>define a workload</strong>, answer the questions of each pillar, and review your answers against the best practices.</li>
     <li>The tool identifies <strong>high risk issues (HRIs)</strong> and <strong>medium risk issues (MRIs)</strong>, and builds an <strong>improvement plan</strong> with videos and documentation for each improvement.</li>
@@ -1043,7 +1114,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <figcaption>Image 3c — Searching for the AWS Well-Architected Tool in the AWS Management Console (Source: AWS Well-Architected Tool Workshop, Navigating to the console.)</figcaption>
   </figure>
   <h3>3.3.2 Running a Review</h3>
-  <ol>
+  <p>To run a review, follow these steps:</p>
+<ol>
     <li><strong>Define the workload.</strong> Choose <strong>Define workload</strong>, and fill in the required fields:
       <ul>
         <li><strong>Name</strong> and <strong>description:</strong> a unique, descriptive name, and the scope and purpose of the workload.</li>
@@ -1053,21 +1125,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       </ul>
       The optional fields are the account IDs (the tool needs no IAM permissions in those accounts by default), a link to the architecture design so that everyone in the review works from the same picture, and the industry.</li>
     <li><strong>Apply the lenses.</strong> The AWS Well-Architected Framework lens is selected by default. Add the lenses from the Lens Catalog that fit the workload, up to five at a time. Then choose <strong>Start reviewing</strong>.</li>
-    <li><strong>Check the workload overview.</strong> The overview shows the questions answered, the risks found, the workload notes, the lenses applied, and the <strong>pillar priority</strong>. The default order is the order most customers follow, not a ranking of importance. If your workload has other priorities, such as security first for CityCare, edit the pillar priority: the tool reorders the questions and the improvement plan to match.</li>
+    <li><strong>Check the workload overview.</strong> The overview shows the questions answered, the risks found, the workload notes, the lenses applied, and the <strong>pillar priority</strong>. The default order is the order most customers follow, not a ranking of importance. If your workload has other priorities, such as security first for a patient portal, edit the pillar priority: the tool reorders the questions and the improvement plan to match.</li>
     <li><strong>Answer the questions.</strong> For each question, select the best practices that the workload follows. Use <strong>Info</strong> to read about a best practice. If you choose <strong>Question does not apply to this workload</strong> or <strong>None of these</strong>, write the reason in <strong>Notes</strong>. Choose <strong>Save and exit</strong> to continue later.</li>
     <li><strong>Save a milestone and generate a report.</strong> Choose <strong>Save milestone</strong> and give it a name, for example <code>v1 initial design review</code>. Then choose <strong>Generate report</strong> to create a PDF of the review.</li>
     <li><strong>Read the improvement plan.</strong> The <strong>Improvement plan</strong> lists the high and medium risks, in order, with recommended improvement items and links to guidance.</li>
     <li><strong>Improve and measure.</strong> Make the improvements, update your answers and notes, and save a new milestone. Compare the milestones to show the number of risks going down.</li>
   </ol>
   <h3>3.3.3 Reading a Question in the Tool</h3>
-  <ul>
+  <p>Keep these points in mind when you read a question:</p>
+<ul>
     <li>The top of the page shows the <strong>pillar and question number</strong>, and the question itself.</li>
     <li>Each question focuses on one <strong>key concept</strong> that puts a design principle into practice. For example, a cost optimization question about choosing the right type and size of resources (rightsizing) puts the principle "adopt a consumption model" into practice.</li>
     <li>Below the question, each <strong>check box is a best practice</strong>. Select the ones that the workload follows.</li>
     <li>The panel beside the question explains each best practice and links to <strong>helpful resources</strong> on how to put it in place.</li>
   </ul>
   <h3>3.3.4 Custom Lenses</h3>
-  <ul>
+  <p>These points explain custom lenses:</p>
+<ul>
     <li>A custom lens holds your organization's own pillars, questions, answer choices, helpful resources, and improvement plans.</li>
     <li>You write rules that decide which missing answers create a <strong>high or medium risk</strong>, and you add your own guidance to fix each risk.</li>
     <li>To build one, download the JSON template from the tool, fill it in, upload it, and apply it to a workload like any AWS lens. You can share it with other AWS accounts, a solutions architect, or a partner, so every team measures workloads the same way.</li>
@@ -1078,9 +1152,11 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <h2>3.4 AWS Trusted Advisor</h2>
-  <ul>
+  <p>These points describe AWS Trusted Advisor:</p>
+<ul>
     <li><strong>AWS Trusted Advisor</strong> needs nothing to install. It analyzes your AWS accounts and gives recommendations in six categories: cost optimization, performance, security, fault tolerance, service limits, and operational excellence.</li>
-    <li>The full set of checks, and programmatic access through the AWS Support API, come with the Business Support+, Enterprise Support, and Unified Operations plans. Basic Support includes six core security checks and the service limit checks.</li>
+    <li>The full set of checks, and programmatic access through the AWS Support API, come with the Business Support+, Enterprise Support, and Unified Operations plans. Basic Support includes all the service limit checks and a limited set of security and fault tolerance checks. Basic Support does not refresh checks automatically, so you refresh the security checks manually.</li>
+    <li>AWS will discontinue Developer Support, Business Support, and Enterprise On-Ramp on January 1, 2027. Trusted Advisor itself continues. Check the AWS Support documentation for the current plan details.</li>
     <li>Trusted Advisor checks resources in your accounts. The Well-Architected Tool reviews the design of a workload through questions. Use both.</li>
   </ul>
   <figure>
@@ -1089,13 +1165,144 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </figure>
 
   <h2>3.5 Reference Architectures and Whitepapers</h2>
-  <ul>
+  <p>AWS offers these sources of design guidance:</p>
+<ul>
     <li>The <strong>AWS Architecture Center</strong> has reference architectures, diagrams, and best practices for common workloads.</li>
     <li><strong>AWS Solutions</strong> provides vetted, deployable solutions, such as the Instance Scheduler on AWS, which starts and stops EC2 and RDS instances on a schedule to reduce costs.</li>
     <li>Whitepapers, such as <strong>Disaster Recovery of Workloads on AWS</strong>, go deeper into one topic.</li>
   </ul>
 
-  <h2>3.6 Hands-On Lab</h2>
+  <div class="callout warn">
+    <h4>Exam Trap</h4>
+    <p>Remember these points:</p>
+    <ul>
+      <li><strong>Well-Architected Tool</strong> = review a <strong>workload</strong> with questions, HRIs, MRIs, improvement plan, milestones. <strong>Trusted Advisor</strong> = automatic <strong>account checks</strong> in six categories.</li>
+      <li>The full Trusted Advisor checks need a paid Support plan: <strong>Business Support+, Enterprise Support, or Unified Operations</strong>.</li>
+    </ul>
+  </div>
+  <div class="callout tip">
+    <h4>Memory Hook</h4>
+    <p>The Tool asks about your design. Trusted Advisor checks your account.</p>
+  </div>
+  <div class="callout exam">
+    <h4>SAA-C03 Keyword Triggers</h4>
+    <p><strong>Trigger 1:</strong> "Review a workload against the six pillars"<br>→ AWS Well-Architected Tool</p>
+    <p><strong>Trigger 2:</strong> "Track high risk issues and an improvement plan"<br>→ Well-Architected Tool milestones and improvement plan</p>
+    <p><strong>Trigger 3:</strong> "Automatic checks for public snapshots, limits, and idle resources"<br>→ AWS Trusted Advisor</p>
+    <p><strong>Trigger 4:</strong> "Ready-made reference designs"<br>→ AWS Architecture Center</p>
+  </div>
+  <div class="res">
+    <h2>3.6 Useful Resources</h2>
+    <ul>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/wa-framework-review.html" target="_blank" rel="noopener">Well-Architected Framework Review (WAFR)</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/intro.html" target="_blank" rel="noopener">What is AWS Well-Architected Tool?</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/the-review-process.html" target="_blank" rel="noopener">The review process (AWS Well-Architected Framework)</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/tutorial.html" target="_blank" rel="noopener">Tutorial: Document a workload in the AWS Well-Architected Tool</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/premiumsupport/technology/trusted-advisor/" target="_blank" rel="noopener">AWS Trusted Advisor</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/architecture/" target="_blank" rel="noopener">AWS Architecture Center</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TAB 4 ============ -->
+<section class="tab" id="tab4" role="tabpanel" aria-labelledby="b4">
+  <h1 class="tabh">4. AWS Well-Architected Agent</h1>
+
+  <div class="problem">
+    <h2>Problem Statement</h2>
+    <p>FlashCart reviews its checkout workload with the Well-Architected Tool twice a year. Between the reviews, the teams change the environment every week, and the findings from Trusted Advisor pile up with no clear order. The architects want ongoing, prioritized recommendations that are tied to their business goals and come with fixes that they can deploy.</p>
+  </div>
+
+  <div class="callout warn">
+    <h4>Preview Service</h4>
+    <p>The AWS Well-Architected Agent is in preview release and is subject to change. Check the AWS documentation for its current features, Regions, and limits.</p>
+  </div>
+
+  <h2>4.1 What the AWS Well-Architected Agent Is</h2>
+  <p>These points describe the AWS Well-Architected Agent:</p>
+<ul>
+    <li><strong>AWS Well-Architected Agent (AWS WA Agent)</strong> is an AI-powered cloud optimization service that continuously analyzes your AWS environment and delivers personalized, prioritized recommendations across cost, security, performance, and resilience.</li>
+    <li>It generates recommendations at three levels, <strong>resource</strong>, <strong>application</strong>, and <strong>architecture</strong>, with ready-to-deploy automation scripts so that you can act immediately.</li>
+  </ul>
+
+  <h2>4.2 Key Capabilities</h2>
+  <p>The Agent has these key capabilities:</p>
+<ul>
+    <li><strong>Automated analysis:</strong> unlike point-in-time architecture reviews, AWS WA Agent analyzes your environment on an ongoing schedule. Scheduled recommendations are refreshed every week.</li>
+    <li><strong>Ready-to-deploy remediation:</strong> recommendations include prescriptive guidance and ready-to-implement fixes, such as updated infrastructure as code (IaC), not only findings.</li>
+    <li><strong>Goal-aligned prioritization:</strong> recommendations are ranked against the business goals that you define. For more information, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-concepts.html#agent-concept-goals" target="_blank" rel="noopener">Goals and optimization pillars</a>.</li>
+    <li><strong>Cross-pillar impacts:</strong> every recommendation shows how acting on it has a positive impact on the other pillars, with an impact category.</li>
+    <li><strong>Trade-off analysis:</strong> each recommendation describes the trade-offs of implementing it, including the pillar, the risk level, and a mitigation strategy.</li>
+    <li><strong>Scale:</strong> a single agent profile can analyze up to 100 AWS accounts and scan resources in all commercial AWS Regions. For limits, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-quotas.html" target="_blank" rel="noopener">AWS Well-Architected Agent quotas and limits</a>.</li>
+    <li><strong>Builds on existing AWS optimization services:</strong> AWS WA Agent ingests findings from services such as AWS Trusted Advisor, and adds personalization, goal-aligned prioritization, and automation-ready remediation. This reduces the manual triage of optimization findings. For more information, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-related-services.html" target="_blank" rel="noopener">Related services</a>.</li>
+  </ul>
+
+  <h2>4.3 How It Works</h2>
+  <p>The Agent works in these steps:</p>
+<ol>
+    <li>Create an <strong>agent profile</strong> that defines your accounts, Regions, optimization pillars, and business goals.</li>
+    <li>AWS WA Agent scans the resources in your configured accounts.</li>
+    <li>AWS WA Agent generates prioritized recommendations at the resource, application, and architecture levels.</li>
+    <li>You review the recommendations and deploy the remediations with the provided guidance.</li>
+  </ol>
+  <div class="tw"><table>
+    <thead><tr><th>Recommendation type</th><th>What it targets</th></tr></thead>
+    <tbody>
+      <tr><td>Resource</td><td>One specific resource, such as an Amazon EC2 instance, a Lambda function, or an Amazon RDS database.</td></tr>
+      <tr><td>Application</td><td>Several related resources in a discovered application, with guidance that accounts for how they interact.</td></tr>
+      <tr><td>Architecture</td><td>IaC templates (AWS CloudFormation, Terraform, or AWS CDK), with recommendations aligned to Well-Architected best practices and deployment-ready updated templates.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Keep these points in mind about the Agent:</p>
+<ul>
+    <li>You can also run <strong>architecture reviews</strong> of IaC templates on demand, before the resources are deployed, so that you find issues before they reach production. For more information, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-architecture-reviews.html" target="_blank" rel="noopener">Conducting architecture reviews</a>.</li>
+    <li>AWS WA Agent analyzes your infrastructure across <strong>four optimization pillars</strong>: cost optimization, security, resilience, and performance. Each business goal is linked to one of these pillars. For more information, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-concepts.html" target="_blank" rel="noopener">AWS Well-Architected Agent concepts and terminology</a>.</li>
+    <li>Note that these four optimization pillars are not the same list as the six pillars of the framework: operational excellence and sustainability are not among them.</li>
+  </ul>
+
+  <h2>4.4 Access and Permissions</h2>
+  <p>Keep these points in mind about access and permissions:</p>
+<ul>
+    <li><strong>Support plan:</strong> AWS WA Agent is available with a Business+, Enterprise On-Ramp, Enterprise Support, or Unified Operations support plan. Customers on the Developer or Business plans do not have access. AWS will discontinue Developer Support, Business Support, and Enterprise On-Ramp on January 1, 2027. Check the AWS documentation for the current plan requirements.</li>
+    <li><strong>AWS Well-Architected console:</strong> AWS WA Agent is available from the AWS Well-Architected console. For a step-by-step walkthrough of setting up your first agent profile, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-getting-started.html" target="_blank" rel="noopener">Getting started with AWS Well-Architected Agent</a>.</li>
+    <li><strong>APIs:</strong> programmatic access is available through the <code>wellarchitected</code> service namespace. For a CLI-based setup, see the <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-api-quickstart.html" target="_blank" rel="noopener">API quickstart</a>. For the available operations, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/wa-api-actions.html" target="_blank" rel="noopener">API actions</a>, and for the complete API documentation, see the <a href="https://docs.aws.amazon.com/wellarchitected/latest/APIReference/Welcome.html" target="_blank" rel="noopener">AWS Well-Architected API Reference</a>.</li>
+    <li><strong>AWS MCP Server:</strong> an AI agent configured with the AWS MCP Server can run the AWS WA Agent <code>wellarchitected</code> API operations with your IAM credentials, instead of running AWS CLI commands directly. For details, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-api-quickstart.html#agent-api-mcp" target="_blank" rel="noopener">(Optional) API quickstart using the AWS MCP Server</a>, and to set up and connect the server, see <a href="https://docs.aws.amazon.com/agent-toolkit/latest/userguide/mcp-server.html" target="_blank" rel="noopener">AWS MCP Server</a>.</li>
+    <li><strong>Read-only access:</strong> AWS WA Agent uses an <strong>execution role</strong> in the profile account and an <strong>access role</strong> in each account that it analyzes. Neither role lets AWS WA Agent modify your resources: the access roles give read-only access to resource metadata and configuration, and you deploy the fixes yourself.</li>
+    <li><strong>Two kinds of profiles:</strong> an AWS WA Agent profile is not the same as an AWS Well-Architected Tool profile, which is a questionnaire that prioritizes the review questions of a workload.</li>
+  </ul>
+
+  <figure>
+    <div class="figwrap" style="max-width:300px;margin:0 auto"><img src="data:image/webp;base64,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" alt="The navigation pane of the AWS Well-Architected console. Under the heading AWS Well-Architected, a section named Well-Architected Agent, outlined in red, has three pages: Dashboard, Architecture review, and Agent profiles, each marked Preview. Below it, the Well-Architected Tool section lists Dashboard, Custom lenses, Share invitations, Notifications, Workloads, Review templates, Profiles, and Settings." style="width:100%;max-width:209px;height:auto;display:block;margin:0 auto"></div>
+    <figcaption>Image 4a &mdash; In the AWS Well-Architected console, the Well-Architected Agent section, marked Preview, sits above the Well-Architected Tool section (Source: AWS.)</figcaption>
+  </figure>
+
+  <h2>4.5 Well-Architected Tool, Agent, and Trusted Advisor Compared</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>AWS Well-Architected Tool</th><th>AWS Well-Architected Agent (preview)</th><th>AWS Trusted Advisor</th></tr></thead>
+    <tbody>
+      <tr><td>How it works</td><td>Your team answers the pillar questions about a workload.</td><td>AI analysis of your resources and IaC templates on an ongoing schedule.</td><td>Automatic checks of the resources in your account.</td></tr>
+      <tr><td>When</td><td>Point in time, at reviews and milestones.</td><td>Ongoing, refreshed every week, plus on-demand IaC reviews.</td><td>Ongoing checks.</td></tr>
+      <tr><td>Result</td><td>High and medium risks, and an improvement plan.</td><td>Prioritized recommendations tied to your goals, with trade-offs and ready-to-deploy fixes.</td><td>Check results and recommendations.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>4.6 Hands-On Lab</h2>
+  <p><strong>Note:</strong> RLAB 275.1.1 is the graded lab.</p>
+  <div class="lab-box">
+    <p class="lab-title">Hands-On Lab</p>
+    <p class="lab-sub">Lab Overview:</p>
+    <p>This lab gives you practice with a design review: you write the requirements, choose an AWS design, draw it, review it against the six pillars, justify the trade-offs, and defend it on a small client case: you write the requirements, choose an AWS design, draw it, review it against the six pillars, justify the trade-offs, and defend it in a design review. No AWS account is needed.</p>
+    <p class="lab-sub">You can start the following lab:</p>
+    <ul>
+      <li><a class="lab-link" href="https://claude.ai/artifact/KCYpARJEFpmk1m2JTumFWr" target="_blank" rel="noopener">RLAB 275.1.1 &mdash; Well-Architected Design Review Practice</a> (2 hours and 30 minutes, in teams of about five learners; the instructor decides the teams based on the class size).</li>
+    </ul>
+  </div>
+  <div class="lab-expectation">
+    <p><strong>Important Lab Expectation</strong></p>
+    <p>Every team member must submit the assignment on Canvas: the team design document, with the names of all team members on the first page, and their own individual reflection, as described in the Submission section of the lab.</p>
+  </div>
+
+  <h2>4.7 Hands-On Lab: Workload Review</h2>
   <div class="lab-box">
     <p class="lab-title">Hands-On Lab</p>
     <p class="lab-sub">Lab Overview:</p>
@@ -1107,7 +1314,32 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </div>
 
   <div class="qbox">
-    <h2>3.7 Exam-Style Question</h2>
+    <h2>4.8 Exam-Style Question</h2>
+    <p class="origin">Written for this course.</p>
+    <p><strong>Scenario:</strong> A company already runs AWS Trusted Advisor, but its many findings are not prioritized. It wants ongoing recommendations, ranked against its business goals, that include updated infrastructure as code it can deploy. Which AWS service fits best?</p>
+    <ul class="opts">
+      <li><strong>A.</strong> AWS Well-Architected Agent.</li>
+      <li><strong>B.</strong> AWS Well-Architected Tool.</li>
+      <li><strong>C.</strong> AWS Config.</li>
+      <li><strong>D.</strong> Amazon Inspector.</li>
+    </ul>
+    <details>
+      <summary>Show Answer and Explanation</summary>
+      <p><strong>Correct answer: A.</strong> AWS WA Agent ingests findings from services such as Trusted Advisor, ranks recommendations against business goals, and provides ready-to-deploy fixes.</p>
+<div class="tw"><table>
+    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Correct</td><td>It adds goal-aligned prioritization and automation-ready remediation.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>The Tool records a team&rsquo;s answers at a point in time. It does not generate deployable fixes.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>AWS Config records configurations and evaluates rules.</td></tr>
+      <tr><td>D</td><td>Incorrect</td><td>Amazon Inspector scans for software vulnerabilities.</td></tr>
+    </tbody>
+  </table></div>
+    </details>
+  </div>
+
+  <div class="qbox">
+    <h2>4.9 Exam-Style Question</h2>
     <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> An architecture team wants to evaluate a new workload against AWS best practices, record the high risk issues it finds, and track an improvement plan over time. Which AWS service should it use?</p>
     <ul class="opts">
@@ -1135,139 +1367,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <h4>Exam Trap</h4>
     <p>Remember these points:</p>
     <ul>
-      <li><strong>Well-Architected Tool</strong> = review a <strong>workload</strong> with questions, HRIs, MRIs, improvement plan, milestones. <strong>Trusted Advisor</strong> = automatic <strong>account checks</strong> in six categories.</li>
-      <li>The full Trusted Advisor checks need a paid Support plan: <strong>Business Support+, Enterprise Support, or Unified Operations</strong>.</li>
-    </ul>
-  </div>
-  <div class="callout tip">
-    <h4>Memory Hook</h4>
-    <p>The Tool asks about your design. Trusted Advisor checks your account.</p>
-  </div>
-  <div class="callout exam">
-    <h4>SAA-C03 Keyword Triggers</h4>
-    <p><strong>Trigger 1:</strong> "Review a workload against the six pillars"<br>→ AWS Well-Architected Tool</p>
-    <p><strong>Trigger 2:</strong> "Track high risk issues and an improvement plan"<br>→ Well-Architected Tool milestones and improvement plan</p>
-    <p><strong>Trigger 3:</strong> "Automatic checks for public snapshots, limits, and idle resources"<br>→ AWS Trusted Advisor</p>
-    <p><strong>Trigger 4:</strong> "Ready-made reference designs"<br>→ AWS Architecture Center</p>
-  </div>
-  <div class="res">
-    <h2>3.8 Useful Resources</h2>
-    <ul>
-      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/wa-framework-review.html" target="_blank" rel="noopener">Well-Architected Framework Review (WAFR)</a></li>
-      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/intro.html" target="_blank" rel="noopener">What is AWS Well-Architected Tool?</a></li>
-      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/the-review-process.html" target="_blank" rel="noopener">The review process (AWS Well-Architected Framework)</a></li>
-      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/tutorial.html" target="_blank" rel="noopener">Tutorial: Document a workload in the AWS Well-Architected Tool</a></li>
-      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/premiumsupport/technology/trusted-advisor/" target="_blank" rel="noopener">AWS Trusted Advisor</a></li>
-      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/architecture/" target="_blank" rel="noopener">AWS Architecture Center</a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ TAB 4 ============ -->
-<section class="tab" id="tab4" role="tabpanel" aria-labelledby="b4">
-  <h1 class="tabh">4. AWS Well-Architected Agent</h1>
-
-  <div class="problem">
-    <h2>Problem Statement</h2>
-    <p>FlashCart reviews its checkout workload with the Well-Architected Tool twice a year. Between the reviews, the teams change the environment every week, and the findings from Trusted Advisor pile up with no clear order. The architects want ongoing, prioritized recommendations that are tied to their business goals and come with fixes that they can deploy.</p>
-  </div>
-
-  <div class="callout warn">
-    <h4>Preview Service</h4>
-    <p>The AWS Well-Architected Agent is in preview release and is subject to change. Check the AWS documentation for its current features, Regions, and limits.</p>
-  </div>
-
-  <h2>4.1 What the AWS Well-Architected Agent Is</h2>
-  <ul>
-    <li><strong>AWS Well-Architected Agent (AWS WA Agent)</strong> is an AI-powered cloud optimization service that continuously analyzes your AWS environment and delivers personalized, prioritized recommendations across cost, security, performance, and resilience.</li>
-    <li>It generates recommendations at three levels, <strong>resource</strong>, <strong>application</strong>, and <strong>architecture</strong>, with ready-to-deploy automation scripts so that you can act immediately.</li>
-  </ul>
-
-  <h2>4.2 Key Capabilities</h2>
-  <ul>
-    <li><strong>Automated analysis:</strong> unlike point-in-time architecture reviews, AWS WA Agent analyzes your environment on an ongoing schedule. Scheduled recommendations are refreshed every week.</li>
-    <li><strong>Ready-to-deploy remediation:</strong> recommendations include prescriptive guidance and ready-to-implement fixes, such as updated infrastructure as code (IaC), not only findings.</li>
-    <li><strong>Goal-aligned prioritization:</strong> recommendations are ranked against the business goals that you define. For more information, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-concepts.html#agent-concept-goals" target="_blank" rel="noopener">Goals and optimization pillars</a>.</li>
-    <li><strong>Cross-pillar impacts:</strong> every recommendation shows how acting on it has a positive impact on the other pillars, with an impact category.</li>
-    <li><strong>Trade-off analysis:</strong> each recommendation describes the trade-offs of implementing it, including the pillar, the risk level, and a mitigation strategy.</li>
-    <li><strong>Scale:</strong> a single agent profile can analyze up to 100 AWS accounts and scan resources in all commercial AWS Regions. For limits, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-quotas.html" target="_blank" rel="noopener">AWS Well-Architected Agent quotas and limits</a>.</li>
-    <li><strong>Builds on existing AWS optimization services:</strong> AWS WA Agent ingests findings from services such as AWS Trusted Advisor, and adds personalization, goal-aligned prioritization, and automation-ready remediation. This reduces the manual triage of optimization findings. For more information, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-related-services.html" target="_blank" rel="noopener">Related services</a>.</li>
-  </ul>
-
-  <h2>4.3 How It Works</h2>
-  <ol>
-    <li>Create an <strong>agent profile</strong> that defines your accounts, Regions, optimization pillars, and business goals.</li>
-    <li>AWS WA Agent scans the resources in your configured accounts.</li>
-    <li>AWS WA Agent generates prioritized recommendations at the resource, application, and architecture levels.</li>
-    <li>You review the recommendations and deploy the remediations with the provided guidance.</li>
-  </ol>
-  <div class="tw"><table>
-    <thead><tr><th>Recommendation type</th><th>What it targets</th></tr></thead>
-    <tbody>
-      <tr><td>Resource</td><td>One specific resource, such as an Amazon EC2 instance, a Lambda function, or an Amazon RDS database.</td></tr>
-      <tr><td>Application</td><td>Several related resources in a discovered application, with guidance that accounts for how they interact.</td></tr>
-      <tr><td>Architecture</td><td>IaC templates (AWS CloudFormation, Terraform, or AWS CDK), with recommendations aligned to Well-Architected best practices and deployment-ready updated templates.</td></tr>
-    </tbody>
-  </table></div>
-  <ul>
-    <li>You can also run <strong>architecture reviews</strong> of IaC templates on demand, before the resources are deployed, so that you find issues before they reach production. For more information, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-architecture-reviews.html" target="_blank" rel="noopener">Conducting architecture reviews</a>.</li>
-    <li>AWS WA Agent analyzes your infrastructure across <strong>four optimization pillars</strong>: cost optimization, security, resilience, and performance. Each business goal is linked to one of these pillars. For more information, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-concepts.html" target="_blank" rel="noopener">AWS Well-Architected Agent concepts and terminology</a>.</li>
-    <li>Note that these four optimization pillars are not the same list as the six pillars of the framework: operational excellence and sustainability are not among them.</li>
-  </ul>
-
-  <h2>4.4 Access and Permissions</h2>
-  <ul>
-    <li><strong>AWS Well-Architected console:</strong> AWS WA Agent is available from the AWS Well-Architected console. For a step-by-step walkthrough of setting up your first agent profile, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-getting-started.html" target="_blank" rel="noopener">Getting started with AWS Well-Architected Agent</a>.</li>
-    <li><strong>APIs:</strong> programmatic access is available through the <code>wellarchitected</code> service namespace. For a CLI-based setup, see the <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-api-quickstart.html" target="_blank" rel="noopener">API quickstart</a>. For the available operations, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/wa-api-actions.html" target="_blank" rel="noopener">API actions</a>, and for the complete API documentation, see the <a href="https://docs.aws.amazon.com/wellarchitected/latest/APIReference/Welcome.html" target="_blank" rel="noopener">AWS Well-Architected API Reference</a>.</li>
-    <li><strong>AWS MCP Server:</strong> an AI agent configured with the AWS MCP Server can run the AWS WA Agent <code>wellarchitected</code> API operations with your IAM credentials, instead of running AWS CLI commands directly. For details, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-api-quickstart.html#agent-api-mcp" target="_blank" rel="noopener">(Optional) API quickstart using the AWS MCP Server</a>, and to set up and connect the server, see <a href="https://docs.aws.amazon.com/agent-toolkit/latest/userguide/mcp-server.html" target="_blank" rel="noopener">AWS MCP Server</a>.</li>
-    <li><strong>Read-only access:</strong> AWS WA Agent uses an <strong>execution role</strong> in the profile account and an <strong>access role</strong> in each account that it analyzes. Neither role lets AWS WA Agent modify your resources: the access roles give read-only access to resource metadata and configuration, and you deploy the fixes yourself.</li>
-    <li><strong>Two kinds of profiles:</strong> an AWS WA Agent profile is not the same as an AWS Well-Architected Tool profile, which is a questionnaire that prioritizes the review questions of a workload.</li>
-  </ul>
-
-  <figure>
-    <div class="figwrap" style="max-width:300px;margin:0 auto"><img src="data:image/webp;base64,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" alt="The navigation pane of the AWS Well-Architected console. Under the heading AWS Well-Architected, a section named Well-Architected Agent, outlined in red, has three pages: Dashboard, Architecture review, and Agent profiles, each marked Preview. Below it, the Well-Architected Tool section lists Dashboard, Custom lenses, Share invitations, Notifications, Workloads, Review templates, Profiles, and Settings." style="width:100%;max-width:209px;height:auto;display:block;margin:0 auto"></div>
-    <figcaption>Image 4a &mdash; In the AWS Well-Architected console, the Well-Architected Agent section, marked Preview, sits above the Well-Architected Tool section (Source: AWS.)</figcaption>
-  </figure>
-
-  <h2>4.5 Well-Architected Tool, Agent, and Trusted Advisor Compared</h2>
-  <div class="tw"><table>
-    <thead><tr><th></th><th>AWS Well-Architected Tool</th><th>AWS Well-Architected Agent (preview)</th><th>AWS Trusted Advisor</th></tr></thead>
-    <tbody>
-      <tr><td>How it works</td><td>Your team answers the pillar questions about a workload.</td><td>AI analysis of your resources and IaC templates on an ongoing schedule.</td><td>Automatic checks of the resources in your account.</td></tr>
-      <tr><td>When</td><td>Point in time, at reviews and milestones.</td><td>Ongoing, refreshed every week, plus on-demand IaC reviews.</td><td>Ongoing checks.</td></tr>
-      <tr><td>Result</td><td>High and medium risks, and an improvement plan.</td><td>Prioritized recommendations tied to your goals, with trade-offs and ready-to-deploy fixes.</td><td>Check results and recommendations.</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="qbox">
-    <h2>4.6 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
-    <p><strong>Scenario:</strong> A company already runs AWS Trusted Advisor, but its many findings are not prioritized. It wants ongoing recommendations, ranked against its business goals, that include updated infrastructure as code it can deploy. Which AWS service fits best?</p>
-    <ul class="opts">
-      <li><strong>A.</strong> AWS Well-Architected Agent.</li>
-      <li><strong>B.</strong> AWS Well-Architected Tool.</li>
-      <li><strong>C.</strong> AWS Config.</li>
-      <li><strong>D.</strong> Amazon Inspector.</li>
-    </ul>
-    <details>
-      <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> AWS WA Agent ingests findings from services such as Trusted Advisor, ranks recommendations against business goals, and provides ready-to-deploy fixes.</p>
-<div class="tw"><table>
-    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
-    <tbody>
-      <tr><td>A</td><td>Correct</td><td>It adds goal-aligned prioritization and automation-ready remediation.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>The Tool records a team&rsquo;s answers at a point in time. It does not generate deployable fixes.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>AWS Config records configurations and evaluates rules.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>Amazon Inspector scans for software vulnerabilities.</td></tr>
-    </tbody>
-  </table></div>
-    </details>
-  </div>
-
-  <div class="callout warn">
-    <h4>Exam Trap</h4>
-    <p>Remember these points:</p>
-    <ul>
       <li><strong>Well-Architected Tool</strong> = your team answers questions at a point in time. <strong>Well-Architected Agent</strong> = ongoing AI analysis with prioritized, deployable fixes.</li>
       <li>The agent&rsquo;s four optimization pillars are cost optimization, security, resilience, and performance, not all six framework pillars.</li>
       <li>The agent is a <strong>preview</strong> service, so exam questions may still focus on the Tool and Trusted Advisor.</li>
@@ -1284,7 +1383,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <p><strong>Trigger 3:</strong> "Team answers the pillar questions about a workload"<br>→ AWS Well-Architected Tool</p>
   </div>
   <div class="res">
-    <h2>4.7 Useful Resources</h2>
+    <h2>4.10 Useful Resources</h2>
     <ul>
       <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-concepts.html" target="_blank" rel="noopener">AWS Well-Architected Agent concepts and terminology</a></li>
       <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-getting-started.html" target="_blank" rel="noopener">Getting started with AWS Well-Architected Agent</a></li>
@@ -1297,360 +1396,9 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
 <!-- ============ TAB 5 ============ -->
 <section class="tab" id="tab5" role="tabpanel" aria-labelledby="b5">
-  <h1 class="tabh">5. The Studio Method</h1>
+  <h1 class="tabh">5. Comparison &amp; Scenarios</h1>
 
-  <div class="problem">
-    <h2>Problem Statement</h2>
-    <p>In the first design meetings, the FlashCart architects jump to their favorite services before they agree on the requirements, and reviews turn into arguments. The team needs a repeatable method that turns a case into a defensible design, the same way an exam question should be solved.</p>
-  </div>
-
-  <h2>5.1 What an Architecture Design Studio Is</h2>
-  <ul>
-    <li>A <strong>design studio</strong> is a working session where a small team takes a realistic case, designs a solution, and presents and defends it, the way an architecture team works.</li>
-    <li>Each studio in this module follows the same method, uses the six pillars to judge the options, and produces the same set of deliverables.</li>
-    <li>The method also works for exam questions: each question is a small case with a business need, constraints, and options.</li>
-  </ul>
-
-  <h2>5.2 The Studio Method</h2>
-  <ol>
-    <li><strong>Understand</strong> the business context and the requirements: functional requirements, and non-functional requirements such as availability, recovery time objective (RTO), recovery point objective (RPO), latency, compliance, and budget.</li>
-    <li><strong>Extract</strong> the keywords and the constraints, such as "least operational overhead", "most cost-effective", "highly available", or "within 15 minutes".</li>
-    <li><strong>Map</strong> each requirement to a pillar.</li>
-    <li><strong>Draft</strong> at least two options.</li>
-    <li><strong>Evaluate</strong> the trade-offs with a pillar scorecard.</li>
-    <li><strong>Decide</strong>, and record the decision in an architecture decision record (ADR).</li>
-    <li><strong>Diagram</strong> the target architecture.</li>
-    <li><strong>Review</strong> the design against the Well-Architected questions, list the risks, and iterate.</li>
-  </ol>
-  <figure>
-    <div class="figwrap">
-    <svg viewBox="0 0 960 268" role="img" aria-label="Diagram of the studio method in eight steps: 1, understand the business context and requirements; 2, extract keywords and constraints; 3, map requirements to pillars; 4, draft two or more options; 5, evaluate trade-offs with a scorecard; 6, decide and record an ADR; 7, diagram the target architecture; and 8, review risks with the Well-Architected questions. Then present and defend the design, and iterate when a review finds a high risk."><defs><marker id="mt1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxg" x="15" y="30" width="190" height="76" rx="8"/><text class="sv-t" x="110" y="55.0" text-anchor="middle">1 Understand</text><text class="sv-t" x="110" y="73.0" text-anchor="middle">business context</text><text class="sv-t" x="110" y="91.0" text-anchor="middle">and requirements</text><line class="sv-line" x1="207" y1="68" x2="243" y2="68" marker-end="url(#mt1)"/><rect class="sv-boxg" x="245" y="30" width="190" height="76" rx="8"/><text class="sv-t" x="340" y="55.0" text-anchor="middle">2 Extract</text><text class="sv-t" x="340" y="73.0" text-anchor="middle">keywords and</text><text class="sv-t" x="340" y="91.0" text-anchor="middle">constraints</text><line class="sv-line" x1="437" y1="68" x2="473" y2="68" marker-end="url(#mt1)"/><rect class="sv-boxg" x="475" y="30" width="190" height="76" rx="8"/><text class="sv-t" x="570" y="55.0" text-anchor="middle">3 Map</text><text class="sv-t" x="570" y="73.0" text-anchor="middle">requirements</text><text class="sv-t" x="570" y="91.0" text-anchor="middle">to pillars</text><line class="sv-line" x1="667" y1="68" x2="703" y2="68" marker-end="url(#mt1)"/><rect class="sv-boxg" x="705" y="30" width="190" height="76" rx="8"/><text class="sv-t" x="800" y="55.0" text-anchor="middle">4 Draft</text><text class="sv-t" x="800" y="73.0" text-anchor="middle">two or more</text><text class="sv-t" x="800" y="91.0" text-anchor="middle">options</text><rect class="sv-boxb" x="15" y="150" width="190" height="76" rx="8"/><text class="sv-t" x="110" y="175.0" text-anchor="middle">5 Evaluate</text><text class="sv-t" x="110" y="193.0" text-anchor="middle">trade-offs with</text><text class="sv-t" x="110" y="211.0" text-anchor="middle">a scorecard</text><line class="sv-line" x1="207" y1="188" x2="243" y2="188" marker-end="url(#mt1)"/><rect class="sv-boxb" x="245" y="150" width="190" height="76" rx="8"/><text class="sv-t" x="340" y="175.0" text-anchor="middle">6 Decide</text><text class="sv-t" x="340" y="193.0" text-anchor="middle">and record an</text><text class="sv-t" x="340" y="211.0" text-anchor="middle">ADR</text><line class="sv-line" x1="437" y1="188" x2="473" y2="188" marker-end="url(#mt1)"/><rect class="sv-boxb" x="475" y="150" width="190" height="76" rx="8"/><text class="sv-t" x="570" y="175.0" text-anchor="middle">7 Diagram</text><text class="sv-t" x="570" y="193.0" text-anchor="middle">the target</text><text class="sv-t" x="570" y="211.0" text-anchor="middle">architecture</text><line class="sv-line" x1="667" y1="188" x2="703" y2="188" marker-end="url(#mt1)"/><rect class="sv-boxb" x="705" y="150" width="190" height="76" rx="8"/><text class="sv-t" x="800" y="175.0" text-anchor="middle">8 Review</text><text class="sv-t" x="800" y="193.0" text-anchor="middle">risks with the</text><text class="sv-t" x="800" y="211.0" text-anchor="middle">WA questions</text><path d="M 805 108 C 805 128, 110 116, 110 148" class="sv-line" marker-end="url(#mt1)" fill="none"/><text class="sv-tm" x="480" y="258" text-anchor="middle">Then present and defend the design, and iterate when a review finds a high risk.</text></svg>
-    </div>
-    <figcaption>Image 5a — The eight-step studio method, from requirements to a reviewed design (Original diagram for this course.)</figcaption>
-  </figure>
-
-  <h2>5.3 Studio Deliverables</h2>
-  <div class="tw"><table>
-    <thead><tr><th>Deliverable</th><th>What it contains</th></tr></thead>
-    <tbody>
-      <tr><td>Requirements matrix</td><td>Each requirement, its type (functional or non-functional), its measure, and its pillar.</td></tr>
-      <tr><td>Pillar scorecard</td><td>Each option scored from 1 to 5 against each pillar, with a one-line reason for each score.</td></tr>
-      <tr><td>Architecture decision record (ADR)</td><td>The context, the decision, the options considered, and the consequences, including the trade-offs accepted.</td></tr>
-      <tr><td>Architecture diagram</td><td>The target design, with the Regions, Availability Zones, VPC boundaries, services, and data flows labeled.</td></tr>
-      <tr><td>Risk list</td><td>The high and medium risks found in the review, with the planned improvement for each.</td></tr>
-    </tbody>
-  </table></div>
-  <pre class="flowcode"><code>ADR 001: Database for the checkout service
-Status: Accepted
-Context: Checkout needs relational transactions, must survive an Availability Zone
-  failure with no data loss, and traffic rises ten times during sales.
-Options considered: (1) RDS for MySQL Single-AZ, (2) Aurora MySQL Multi-AZ with replicas,
-  (3) DynamoDB.
-Decision: Aurora MySQL with a writer and two replicas across three AZs, behind RDS Proxy.
-Consequences: Higher cost than Single-AZ (cost optimization), accepted for reliability.
-  Read replicas absorb the sale traffic (performance efficiency). Schema stays relational.</code></pre>
-
-  <h2>5.4 Reading an Exam Question Like a Case</h2>
-  <div class="tw"><table>
-    <thead><tr><th>Keyword in the question</th><th>Pillar</th><th>What it usually points to</th></tr></thead>
-    <tbody>
-      <tr><td>Least operational overhead, fully managed</td><td>Operational excellence</td><td>Managed or serverless services instead of self-managed software.</td></tr>
-      <tr><td>Least privilege, encrypt, audit</td><td>Security</td><td>IAM roles and policies, AWS KMS, CloudTrail.</td></tr>
-      <tr><td>Highly available, fault tolerant, no single point of failure</td><td>Reliability</td><td>Multi-AZ, load balancing, Auto Scaling, decoupling with queues.</td></tr>
-      <tr><td>Lowest latency, millions of requests, global users</td><td>Performance efficiency</td><td>Caching, CloudFront, read replicas, the right database type.</td></tr>
-      <tr><td>Most cost-effective, minimize cost</td><td>Cost optimization</td><td>Right-sizing, purchase options, storage classes, serverless for spiky use.</td></tr>
-      <tr><td>Reduce energy use or resource waste</td><td>Sustainability</td><td>Higher utilization, Graviton, managed services, lifecycle rules.</td></tr>
-    </tbody>
-  </table></div>
-  <ul>
-    <li>Read the <strong>last sentence</strong> of the question first: it usually states the main constraint.</li>
-    <li><strong>Eliminate</strong> the options that break any stated requirement, then choose between the rest by the main constraint.</li>
-    <li>When two options both work, the question usually wants the one with the least operational overhead or the lowest cost, as stated.</li>
-  </ul>
-
-  <h2>5.5 Hands-On Lab</h2>
-  <div class="lab-box">
-    <p class="lab-title">Hands-On Lab</p>
-    <p class="lab-sub">Lab Overview:</p>
-    <p>This lab gives you practice with the whole studio method on a small client case: you write the requirements, choose an AWS design, draw it, review it against the six pillars, justify the trade-offs, and defend it in a design review. No AWS account is needed.</p>
-    <p class="lab-sub">You can start the following lab:</p>
-    <ul>
-      <li><a class="lab-link" href="https://claude.ai/artifact/KCYpARJEFpmk1m2JTumFWr" target="_blank" rel="noopener">RLAB 275.1.1 &mdash; Well-Architected Design Review Practice</a> (2 hours and 30 minutes, in teams of about five learners; the instructor decides the teams based on the class size).</li>
-    </ul>
-  </div>
-  <div class="lab-expectation">
-    <p><strong>Important Lab Expectation</strong></p>
-    <p>Every team member must submit the assignment on Canvas: the team design document, with the names of all team members on the first page, and their own individual reflection, as described in the Submission section of the lab.</p>
-  </div>
-
-  <div class="qbox">
-    <h2>5.6 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
-    <p><strong>Scenario:</strong> A question says: "The solution must be highly available and require the LEAST operational overhead." Two remaining options both meet the availability requirement: a self-managed MySQL cluster on EC2 across two Availability Zones, and Amazon Aurora Multi-AZ. Which should you choose?</p>
-    <ul class="opts">
-      <li><strong>A.</strong> Amazon Aurora Multi-AZ, because it is managed and meets the availability requirement.</li>
-      <li><strong>B.</strong> The self-managed cluster, because it gives more control.</li>
-      <li><strong>C.</strong> Either one, because both are highly available.</li>
-      <li><strong>D.</strong> Neither, because only DynamoDB is highly available.</li>
-    </ul>
-    <details>
-      <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> When both options meet the requirement, the stated constraint, least operational overhead, decides, and a managed service has less overhead.</p>
-<div class="tw"><table>
-    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
-    <tbody>
-      <tr><td>A</td><td>Correct</td><td>It meets the requirement with the least overhead.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>More control means more operational work.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>The constraint separates the two options.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>Aurora Multi-AZ is highly available.</td></tr>
-    </tbody>
-  </table></div>
-    </details>
-  </div>
-
-  <div class="callout warn">
-    <h4>Exam Trap</h4>
-    <p>Remember these points:</p>
-    <ul>
-      <li>Do not choose a service first. Start from the <strong>requirements and constraints</strong>.</li>
-      <li>The <strong>last sentence</strong> of an exam question usually holds the deciding constraint: least overhead, lowest cost, or highest availability.</li>
-    </ul>
-  </div>
-  <div class="callout tip">
-    <h4>Memory Hook</h4>
-    <p>Understand, extract, map, draft, evaluate, decide, diagram, review.</p>
-  </div>
-  <div class="callout exam">
-    <h4>SAA-C03 Keyword Triggers</h4>
-    <p><strong>Trigger 1:</strong> "Least operational overhead"<br>→ Managed or serverless services</p>
-    <p><strong>Trigger 2:</strong> "Record why a design was chosen"<br>→ Architecture decision record (ADR)</p>
-    <p><strong>Trigger 3:</strong> "Compare options across pillars"<br>→ Pillar scorecard</p>
-  </div>
-  <div class="res">
-    <h2>5.7 Useful Resources</h2>
-    <ul>
-      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected Framework</a></li>
-      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/welcome.html" target="_blank" rel="noopener">Using architectural decision records to streamline technical decision-making</a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ TAB 6 ============ -->
-<section class="tab" id="tab6" role="tabpanel" aria-labelledby="b6">
-  <h1 class="tabh">6. Guided Studio: FlashCart Checkout</h1>
-
-  <div class="problem">
-    <h2>Problem Statement</h2>
-    <p>This is the guided studio. The architecture team works through the FlashCart checkout redesign together, step by step, as a model for the studios that follow.</p>
-  </div>
-
-  <h2>6.1 The Case: FlashCart Checkout</h2>
-  <ul>
-    <li><strong>Today:</strong> checkout runs on two EC2 instances in one Availability Zone, with a self-managed MySQL database on a third instance. The email and loyalty services are called synchronously during checkout.</li>
-    <li><strong>Problems:</strong> an Availability Zone outage stopped all sales for two hours, traffic rises about ten times during flash sales and checkout times out, and the bill is high outside sales because the servers are sized for the peak.</li>
-    <li><strong>Requirements:</strong> survive the loss of an Availability Zone with no lost orders, keep checkout under 2 seconds during sales, protect card and personal data, reduce cost outside sales, and need less patching work from the small operations team.</li>
-  </ul>
-
-  <h2>6.2 Requirements Matrix</h2>
-  <div class="tw"><table>
-    <thead><tr><th>Requirement</th><th>Type</th><th>Measure</th><th>Pillar</th></tr></thead>
-    <tbody>
-      <tr><td>Survive the loss of an Availability Zone, with no lost orders</td><td>Non-functional</td><td>RPO near zero, checkout still works</td><td>Reliability</td></tr>
-      <tr><td>Checkout under 2 seconds during sales</td><td>Non-functional</td><td>p95 latency under 2 seconds at ten times the traffic</td><td>Performance efficiency</td></tr>
-      <tr><td>Protect card and personal data</td><td>Non-functional</td><td>Encryption in transit and at rest, least privilege, audit trail</td><td>Security</td></tr>
-      <tr><td>Lower cost outside sales</td><td>Non-functional</td><td>Capacity follows traffic</td><td>Cost optimization</td></tr>
-      <tr><td>Less patching and manual work</td><td>Non-functional</td><td>No servers to patch for the application tier</td><td>Operational excellence</td></tr>
-      <tr><td>Send email and loyalty points after an order</td><td>Functional</td><td>Within minutes, without slowing checkout</td><td>Reliability and performance efficiency</td></tr>
-    </tbody>
-  </table></div>
-
-  <h2>6.3 Options and Scorecard</h2>
-  <div class="tw"><table>
-    <thead><tr><th>Pillar</th><th>Option A: Move the same servers to two AZs, with RDS Multi-AZ</th><th>Option B: Containers on Fargate, Aurora, a cache, and a queue</th></tr></thead>
-    <tbody>
-      <tr><td>Operational excellence</td><td>2: still patching the EC2 instances.</td><td>4: no servers to patch for the application tier, with infrastructure as code.</td></tr>
-      <tr><td>Security</td><td>3: possible, with more manual work.</td><td>4: task roles, KMS, WAF, and managed patching.</td></tr>
-      <tr><td>Reliability</td><td>4: Multi-AZ, but email and loyalty calls can still fail checkout.</td><td>5: three AZs, Aurora replicas, and a queue that decouples email and loyalty.</td></tr>
-      <tr><td>Performance efficiency</td><td>3: Auto Scaling of instances is slower to react.</td><td>4: tasks scale fast, the cache absorbs catalog reads, and replicas absorb reads.</td></tr>
-      <tr><td>Cost optimization</td><td>3: Reserved Instances help, but capacity is fixed.</td><td>4: capacity follows traffic. The cache and Aurora add a base cost.</td></tr>
-      <tr><td>Sustainability</td><td>2: low utilization outside sales.</td><td>4: higher utilization, with an option to use Graviton.</td></tr>
-    </tbody>
-  </table></div>
-  <p>Scores from 1 (poor) to 5 (strong). The team chooses Option B. The trade-off accepted: a higher base cost for the cache and Aurora, in exchange for reliability and performance during sales.</p>
-
-  <h2>6.4 Target Architecture</h2>
-  <figure>
-    <div class="figwrap">
-    <svg viewBox="0 0 960 400" role="img" aria-label="Diagram of the target architecture. Customers reach CloudFront with AWS WAF, then an Application Load Balancer in one AWS Region across three Availability Zones. The load balancer sends traffic to the checkout service on ECS with Fargate, which reads sessions and catalog data from ElastiCache, writes orders to Aurora Multi-AZ through RDS Proxy, and sends order events to an SQS queue. Lambda functions read the queue to send email and loyalty points. CloudWatch, X-Ray, CloudTrail, and AWS Budgets monitor the workload."><defs><marker id="cs1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxg" x="20" y="160" width="120" height="56" rx="8"/><text class="sv-t" x="80" y="193.0" text-anchor="middle">Customers</text><rect class="sv-boxw" x="175" y="160" width="150" height="56" rx="8"/><text class="sv-t" x="250" y="184.0" text-anchor="middle">CloudFront</text><text class="sv-t" x="250" y="202.0" text-anchor="middle">and AWS WAF</text><line class="sv-line" x1="140" y1="188" x2="174" y2="188" marker-end="url(#cs1)"/><rect class="sv-dash" x="340" y="20" width="600" height="370" rx="10"/><text class="sv-tb" x="640" y="42" text-anchor="middle">One AWS Region, across three Availability Zones</text><rect class="sv-boxw" x="370" y="160" width="160" height="56" rx="8"/><text class="sv-t" x="450" y="184.0" text-anchor="middle">Application</text><text class="sv-t" x="450" y="202.0" text-anchor="middle">Load Balancer</text><line class="sv-line" x1="326" y1="188" x2="368" y2="188" marker-end="url(#cs1)"/><rect class="sv-boxw" x="565" y="160" width="170" height="56" rx="8"/><text class="sv-t" x="650" y="184.0" text-anchor="middle">ECS on Fargate</text><text class="sv-t" x="650" y="202.0" text-anchor="middle">checkout service</text><line class="sv-line" x1="532" y1="188" x2="563" y2="188" marker-end="url(#cs1)"/><rect class="sv-boxb" x="565" y="80" width="170" height="50" rx="8"/><text class="sv-t" x="650" y="101.0" text-anchor="middle">ElastiCache</text><text class="sv-t" x="650" y="119.0" text-anchor="middle">(sessions, catalog)</text><line class="sv-line" x1="650" y1="160" x2="650" y2="132" marker-end="url(#cs1)"/><rect class="sv-boxb" x="565" y="290" width="170" height="56" rx="8"/><text class="sv-t" x="650" y="314.0" text-anchor="middle">Aurora Multi-AZ</text><text class="sv-t" x="650" y="332.0" text-anchor="middle">with RDS Proxy</text><line class="sv-line" x1="650" y1="216" x2="650" y2="288" marker-end="url(#cs1)"/><rect class="sv-boxg" x="790" y="160" width="140" height="56" rx="8"/><text class="sv-t" x="860" y="184.0" text-anchor="middle">SQS queue</text><text class="sv-t" x="860" y="202.0" text-anchor="middle">order events</text><line class="sv-line" x1="737" y1="188" x2="788" y2="188" marker-end="url(#cs1)"/><rect class="sv-boxg" x="790" y="290" width="140" height="56" rx="8"/><text class="sv-t" x="860" y="314.0" text-anchor="middle">Lambda</text><text class="sv-t" x="860" y="332.0" text-anchor="middle">email, loyalty</text><line class="sv-line" x1="860" y1="216" x2="860" y2="288" marker-end="url(#cs1)"/><rect class="sv-boxg" x="370" y="330" width="200" height="50" rx="8"/><text class="sv-t" x="470" y="351.0" text-anchor="middle">CloudWatch, X-Ray,</text><text class="sv-t" x="470" y="369.0" text-anchor="middle">CloudTrail, Budgets</text></svg>
-    </div>
-    <figcaption>Image 6a — Target checkout architecture: edge protection, a managed container tier, caching, Aurora, and a queue for the side effects (Original diagram for this course.)</figcaption>
-  </figure>
-
-  <h2>6.5 Review and Risks</h2>
-  <div class="tw"><table>
-    <thead><tr><th>Risk found in the review</th><th>Level</th><th>Improvement</th></tr></thead>
-    <tbody>
-      <tr><td>No tested restore of the Aurora database</td><td>High</td><td>Schedule a restore test each quarter, and record the recovery time.</td></tr>
-      <tr><td>The SQS queue has no dead-letter queue</td><td>Medium</td><td>Add a dead-letter queue and an alarm on its depth.</td></tr>
-      <tr><td>No budget alert for the sale weeks</td><td>Medium</td><td>Create AWS Budgets alerts and cost allocation tags per team.</td></tr>
-      <tr><td>Single Region</td><td>Accepted</td><td>The business accepts a Region-level outage risk for now, documented in an ADR.</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="qbox">
-    <h2>6.6 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
-    <p><strong>Scenario:</strong> In the FlashCart case, the email and loyalty services sometimes slow down, and checkout fails with them. Which change best improves reliability and performance without changing the services?</p>
-    <ul class="opts">
-      <li><strong>A.</strong> Send an order event to an SQS queue, and let the email and loyalty functions process it asynchronously.</li>
-      <li><strong>B.</strong> Increase the size of the checkout containers.</li>
-      <li><strong>C.</strong> Add more read replicas to Aurora.</li>
-      <li><strong>D.</strong> Move checkout to a larger EC2 instance.</li>
-    </ul>
-    <details>
-      <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> Decoupling the side effects with a queue keeps checkout fast and lets it succeed even when the downstream services are slow or down.</p>
-<div class="tw"><table>
-    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
-    <tbody>
-      <tr><td>A</td><td>Correct</td><td>It removes the synchronous dependency.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>Bigger containers do not remove the dependency.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>The database is not the problem.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>Larger servers do not fix the coupling, and add cost.</td></tr>
-    </tbody>
-  </table></div>
-    </details>
-  </div>
-
-  <div class="callout warn">
-    <h4>Exam Trap</h4>
-    <p>Remember these points:</p>
-    <ul>
-      <li>A design is not finished until it is <strong>reviewed</strong> and its risks are listed. An accepted risk is fine if it is <strong>documented</strong>.</li>
-      <li><strong>Decoupling with a queue</strong> often improves reliability and performance at the same time.</li>
-    </ul>
-  </div>
-  <div class="callout tip">
-    <h4>Memory Hook</h4>
-    <p>Requirements first, two options, a scorecard, a decision, a diagram, and a risk list.</p>
-  </div>
-  <div class="callout exam">
-    <h4>SAA-C03 Keyword Triggers</h4>
-    <p><strong>Trigger 1:</strong> "Downstream services slow down a user request"<br>→ Decouple with SQS or EventBridge</p>
-    <p><strong>Trigger 2:</strong> "No tested restore"<br>→ High risk: schedule restore tests</p>
-    <p><strong>Trigger 3:</strong> "Accepted risk"<br>→ Document it in an ADR</p>
-  </div>
-  <div class="res">
-    <h2>6.7 Useful Resources</h2>
-    <ul>
-      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected Framework</a></li>
-      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/architecture/" target="_blank" rel="noopener">AWS Architecture Center</a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ TAB 7 ============ -->
-<section class="tab" id="tab7" role="tabpanel" aria-labelledby="b7">
-  <h1 class="tabh">7. Team Studio: CityCare Portal</h1>
-
-  <div class="problem">
-    <h2>Problem Statement</h2>
-    <p>Now it is your turn. Your team receives a new case and must run the studio method on its own, then present and defend its design.</p>
-  </div>
-
-  <h2>7.1 The Case: CityCare Clinic Portal</h2>
-  <ul>
-    <li>CityCare is a network of 40 health clinics. It wants a patient portal where patients book appointments, see visit summaries, and upload documents such as insurance cards.</li>
-    <li><strong>Expected use:</strong> about 20,000 active patients, with peaks on Monday mornings and after flu-season announcements.</li>
-    <li><strong>Requirements:</strong> patient data must be encrypted and every access must be audited. The portal must stay available if an Availability Zone fails. If the Region fails, the portal must be back within 4 hours, with no more than 15 minutes of lost data. The clinic has two developers and no operations staff. The budget is limited, and the portal is quiet at night.</li>
-    <li><strong>Out of scope:</strong> billing and the clinical record system, which stay on premises and connect through an API.</li>
-  </ul>
-  <div class="callout warn">
-    <h4>Scenario Data</h4>
-    <p>CityCare and its numbers are invented for this course. The requirements describe the kind of controls a health portal needs, but this exercise does not cover specific legal or compliance rules.</p>
-  </div>
-
-  <h2>7.2 Your Tasks</h2>
-  <ol>
-    <li>Write the <strong>requirements matrix</strong>: at least eight requirements, with type, measure, and pillar.</li>
-    <li>Draft <strong>two options</strong>, for example a serverless design and a container design.</li>
-    <li>Score both options in a <strong>pillar scorecard</strong>, with a reason for each score.</li>
-    <li>Write one <strong>ADR</strong> for your most important decision, including the trade-off you accept and the design principles or lens best practices behind it.</li>
-    <li>Draw the <strong>architecture diagram</strong>, with the Regions, Availability Zones, VPC boundaries, services, and data flows labeled, and the disaster recovery design for the 4-hour RTO and 15-minute RPO.</li>
-    <li>Run a <strong>Well-Architected review</strong> of your design in the AWS Well-Architected Tool (3.3): define the workload, apply the Framework lens and the catalog lenses that fit your design, answer every question with notes, and save a milestone. Write an <strong>improvement plan</strong> with at least <strong>three high or medium risks</strong>, each linked to its pillar and question, with an improvement. Update the design and your answers, and save a second milestone.</li>
-    <li>Use an AI assistant to <strong>critique</strong> your design (7.3), and record what you changed.</li>
-    <li>Present your design in <strong>five minutes</strong>, and answer questions from another team.</li>
-  </ol>
-
-  <h2>7.3 Using an AI Assistant to Critique the Design</h2>
-  <ul>
-    <li>After your team drafts the design, give an AI assistant your requirements matrix and a text description of your design, and ask it to find weaknesses against the six pillars. Use the AI assistant that your instructor approves for this course.</li>
-    <li>Example prompt: "Here are the requirements and the design of a patient portal on AWS. Review the design against the six pillars of the AWS Well-Architected Framework, list the three biggest risks, and explain each one." Adapt the prompt to your own design.</li>
-    <li><strong>Verify</strong> every point against the AWS documentation or the Well-Architected Tool before you change the design. Keep the points that are correct, and note the ones that are wrong.</li>
-    <li><strong>Do not paste</strong> real patient data, credentials, or account IDs. Use only the invented case.</li>
-    <li>Record the prompt, a summary of the answer, what you verified, and what you changed.</li>
-  </ul>
-
-  <h2>7.4 Submission</h2>
-  <ul>
-    <li>Submit one PDF per team, named <code>Team-Name_Studio_275.1_CityCare.pdf</code>, on Canvas, with: the requirements matrix, the two options and the scorecard, the ADR, the diagram, the improvement plan, the Well-Architected Tool reports for both milestones, and the AI use record from 6.3.</li>
-    <li>Each learner also submits a short individual reflection: which decision your team argued about most, how you resolved it, and one point from the AI critique that was wrong or incomplete, and how you found out.</li>
-  </ul>
-
-  <h2>7.5 Rubric</h2>
-  <div class="tw"><table>
-    <thead><tr><th>Criteria</th><th>Exemplary</th><th>Proficient</th><th>Needs Improvement</th></tr></thead>
-    <tbody>
-      <tr><td>Requirements and pillar mapping</td><td>At least eight requirements, measurable, each correctly mapped to a pillar, including RTO and RPO.</td><td>Most requirements are measurable and mapped.</td><td>Requirements are vague, missing, or not mapped.</td></tr>
-      <tr><td>Options and scorecard</td><td>Two real alternatives, scored on all six pillars with sound reasons.</td><td>Two options with mostly reasoned scores.</td><td>One option, or scores without reasons.</td></tr>
-      <tr><td>Decision record</td><td>The ADR states the context, options, decision, and an honest trade-off.</td><td>The ADR is complete but the trade-off is thin.</td><td>No ADR, or no trade-off.</td></tr>
-      <tr><td>Architecture and disaster recovery</td><td>The diagram is clear and labeled, and the design meets the Availability Zone, RTO, and RPO requirements with a fitting DR strategy.</td><td>The design meets most requirements, with minor gaps.</td><td>The design misses the availability or recovery requirements.</td></tr>
-      <tr><td>Well-Architected review and risks</td><td>A complete review with fitting lenses, notes on every question marked as not applying, and two milestones. At least three high or medium risks, each linked to its pillar and question, with specific improvements.</td><td>A review with one milestone, and three risks linked to pillars, with general improvements.</td><td>No review, fewer than three risks, risks not linked to the questions, or no improvements.</td></tr>
-      <tr><td>Presentation and defense</td><td>Clear in five minutes, and answers challenges with reasons from the pillars.</td><td>Clear, with partial answers.</td><td>Unclear, or unable to defend the choices.</td></tr>
-    </tbody>
-  </table></div>
-  <div class="tw"><table>
-    <thead><tr><th>AI integrity dimension</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
-    <tbody>
-      <tr><td>Purposeful AI use</td><td>No evidence of AI use, or AI used without explanation.</td><td>AI use is mentioned, but the purpose is vague.</td><td>The team explains clearly how AI was used, and the use was purposeful.</td><td>The team explains how and why AI was used, and how it refined its prompts.</td></tr>
-      <tr><td>Verification and human judgment</td><td>The AI critique is used as-is.</td><td>Review is claimed but the evidence is thin.</td><td>The team verifies the points and its own thinking is visible.</td><td>A clear verification process, with strong independent judgment.</td></tr>
-      <tr><td>Responsible use and reflection</td><td>Fabricated information, missing attribution, or real data pasted.</td><td>Limited awareness of responsible use.</td><td>Appropriate use, with a clear reflection.</td><td>Strong awareness of limitations, and insight into what to improve.</td></tr>
-    </tbody>
-  </table></div>
-  <p>AI integrity scoring: each dimension from 0 to 3. A team meets the AI standard with 2 or more on all three dimensions. Bands: 9 exceeds, 6 to 8 passes, 3 to 5 needs revision, and 0 to 2 does not pass.</p>
-
-  <div class="callout warn">
-    <h4>Exam Trap</h4>
-    <p>Remember these points:</p>
-    <ul>
-      <li>Health data cases test <strong>encryption, least privilege, and auditing</strong> first: KMS, IAM roles, CloudTrail.</li>
-      <li>An RTO of hours and an RPO of minutes point to a <strong>pilot light or warm standby</strong> style of disaster recovery, not to backup and restore alone.</li>
-    </ul>
-  </div>
-  <div class="callout tip">
-    <h4>Memory Hook</h4>
-    <p>Same method, new case: requirements, options, scorecard, ADR, diagram, risks, defense.</p>
-  </div>
-  <div class="callout exam">
-    <h4>SAA-C03 Keyword Triggers</h4>
-    <p><strong>Trigger 1:</strong> "RTO 4 hours, RPO 15 minutes, limited budget"<br>→ Pilot light or warm standby in a second Region</p>
-    <p><strong>Trigger 2:</strong> "Two developers, no operations staff"<br>→ Managed and serverless services</p>
-    <p><strong>Trigger 3:</strong> "Every access to patient data must be audited"<br>→ CloudTrail, with data events where needed</p>
-  </div>
-  <div class="res">
-    <h2>7.6 Useful Resources</h2>
-    <ul>
-      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected Framework</a></li>
-      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html" target="_blank" rel="noopener">Disaster recovery options in the cloud</a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ TAB 8 ============ -->
-<section class="tab" id="tab8" role="tabpanel" aria-labelledby="b8">
-  <h1 class="tabh">8. Comparison &amp; Scenarios</h1>
-
-  <h2>8.1 Pillar Cheat Sheet</h2>
+  <h2>5.1 Pillar Cheat Sheet</h2>
   <div class="tw"><table>
     <thead><tr><th>Pillar</th><th>Ask yourself</th><th>Typical exam answers</th></tr></thead>
     <tbody>
@@ -1663,7 +1411,7 @@ Consequences: Higher cost than Single-AZ (cost optimization), accepted for relia
     </tbody>
   </table></div>
 
-  <h2>8.2 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
+  <h2>5.2 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
   <div class="tw"><table>
     <thead><tr><th>#</th><th>Scenario keywords</th><th>Answer</th></tr></thead>
     <tbody>
@@ -1680,11 +1428,11 @@ Consequences: Higher cost than Single-AZ (cost optimization), accepted for relia
     </tbody>
   </table></div>
 
-  <h2>8.3 Exam Practice Questions</h2>
+  <h2>5.3 Exam Practice Questions</h2>
   <p>Answer each question before you open the explanation.</p>
 
   <div class="qbox">
-    <h3>8.3.1 Practice Question 1</h3>
+    <h3>5.3.1 Practice Question 1</h3>
     <p class="origin">Exam practice question.</p>
     <p>Which of the following are design principles for the AWS Well-Architected <strong>Sustainability</strong> pillar? (Choose two.)</p>
     <ul class="opts">
@@ -1711,7 +1459,7 @@ Consequences: Higher cost than Single-AZ (cost optimization), accepted for relia
   </div>
 
   <div class="qbox">
-    <h3>8.3.2 Practice Question 2</h3>
+    <h3>5.3.2 Practice Question 2</h3>
     <p class="origin">Exam practice question.</p>
     <p>Which AWS service enables you to review the state of your applications and workloads against AWS best practices by answering foundational questions, with the option to create your own custom lenses?</p>
     <ul class="opts">
@@ -1737,7 +1485,7 @@ Consequences: Higher cost than Single-AZ (cost optimization), accepted for relia
   </div>
 
   <div class="qbox">
-    <h3>8.3.3 Practice Question 3</h3>
+    <h3>5.3.3 Practice Question 3</h3>
     <p class="origin">Exam practice question.</p>
     <p>Which design principles represent best practices of the <strong>Reliability</strong> pillar of the AWS Well-Architected Framework? (Choose two.)</p>
     <ul class="opts">
@@ -1763,14 +1511,13 @@ Consequences: Higher cost than Single-AZ (cost optimization), accepted for relia
     </details>
   </div>
 
-<h2>8.4 Lesson Summary</h2>
+<h2>5.4 Lesson Summary</h2>
   <p>This lesson covered the following points:</p>
   <ul>
     <li>The SAA-C03 exam validates the ability to design solutions based on the AWS Well-Architected Framework.</li>
     <li>The framework has six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability, plus general design principles such as stopping guessing capacity and improving through game days.</li>
     <li>Each pillar has design principles and AWS services that put them into action. You make trade-offs between pillars based on business context, but security and operational excellence are generally not traded off.</li>
     <li>The Well-Architected Tool reviews a workload, finds high and medium risks, and tracks an improvement plan. Trusted Advisor checks accounts automatically.</li>
-    <li>The studio method turns a case into a design: understand, extract, map, draft, evaluate, decide, diagram, and review, with a requirements matrix, a scorecard, an ADR, a diagram, and a risk list.</li>
   </ul>
   <div class="callout tip">
     <h4>Memory Hook</h4>
@@ -1779,25 +1526,33 @@ Consequences: Higher cost than Single-AZ (cost optimization), accepted for relia
 </section>
 
 <!-- ============ TAB 9 ============ -->
-<section class="tab" id="tab9" role="tabpanel" aria-labelledby="b9">
-  <h1 class="tabh">9. AWS Skill Builder Courses</h1>
+<section class="tab" id="tab6" role="tabpanel" aria-labelledby="b6">
+  <h1 class="tabh">6. AWS Skill Builder Courses</h1>
 
   <div class="callout warn">
     <h4>Important for the Exam</h4>
     <p>If you have not completed the following courses, we highly recommend that you complete them in your free time.</p>
   </div>
 
-  <h2>9.1 Recommended Courses</h2>
+  <h2>6.1 Recommended Courses</h2>
   <p>The links open the courses on AWS Skill Builder in a new tab:</p>
   <ol>
     <li><a href="https://skillbuilder.aws/learn/U89MJTNSM8/aws-wellarchitected-foundations/RCY5NFM8R9" target="_blank" rel="noopener">AWS Skill Builder - AWS Well-Architected Foundations</a></li>
     <li><a href="https://skillbuilder.aws/learn/U18GXQKH53/building-enterprise-architectures-in-amazon-ecs/12TV9U19KM" target="_blank" rel="noopener">AWS Skill Builder - Building Enterprise Architectures in Amazon ECS</a></li>
   </ol>
+
+  <h2>6.2 Exam Tips and Common Mistakes to Avoid</h2>
+  <p>Do not mix these pairs up in the exam:</p>
+  <ul>
+    <li><strong>Security vs. Reliability:</strong> Security prevents attacks. Reliability recovers from failures.</li>
+    <li><strong>Performance vs. Cost:</strong> Performance is about speed. Cost is about savings.</li>
+    <li><strong>Operational Excellence vs. Reliability:</strong> Operational Excellence focuses on processes. Reliability focuses on uptime.</li>
+  </ul>
 </section>
 
 <!-- ============ TAB 10 ============ -->
-<section class="tab" id="tab10" role="tabpanel" aria-labelledby="b10">
-  <h1 class="tabh">10. Knowledge Check</h1>
+<section class="tab" id="tab7" role="tabpanel" aria-labelledby="b7">
+  <h1 class="tabh">7. Knowledge Check</h1>
 
   <p>Answer each question in your own words before you open the model answer. The questions were written for this course.</p>
 
@@ -1826,21 +1581,9 @@ Consequences: Higher cost than Single-AZ (cost optimization), accepted for relia
   </details>
 
   <details>
-    <summary>Question 5: Describe the eight steps of the studio method and the deliverables it produces.</summary>
-    <p><em>Maps to:</em> Objective 5 (Application).</p>
-    <p>Understand the business context and requirements, extract keywords and constraints, map requirements to pillars, draft at least two options, evaluate the trade-offs with a pillar scorecard, decide and record an ADR, diagram the target architecture, and review it against the Well-Architected questions to list risks. The deliverables are a requirements matrix, a pillar scorecard, an ADR, an architecture diagram, and a risk list.</p>
-  </details>
-
-  <details>
-    <summary>Question 6: A question asks for a design that is highly available with the LEAST operational overhead, and two options meet the availability requirement. Explain how you decide.</summary>
+    <summary>Question 5: A question asks for a design that is highly available with the LEAST operational overhead, and two options meet the availability requirement. Explain how you decide.</summary>
     <p><em>Maps to:</em> Objective 5 (Evaluation).</p>
     <p>First eliminate options that break a stated requirement. When two options both meet it, the stated constraint decides: least operational overhead points to the managed or serverless option, because it removes patching, scaling, and failover work that the self-managed option would need.</p>
-  </details>
-
-  <details>
-    <summary>Question 7: Design and justify a solution for the CityCare clinic portal using the studio method.</summary>
-    <p><em>Maps to:</em> Objective 6 (Synthesis).</p>
-    <p>A strong answer maps the requirements to pillars, compares a serverless and a container option, and chooses managed services because the team has no operations staff. It encrypts data with KMS, uses least-privilege roles, and audits access with CloudTrail. It runs across several Availability Zones, and meets the 4-hour RTO and 15-minute RPO with a pilot light or warm standby in a second Region, using database replication and copied backups. It records the main decision in an ADR, lists at least three risks with improvements, and verifies any AI critique against AWS documentation.</p>
   </details>
 
 </section>
