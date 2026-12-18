@@ -72,7 +72,7 @@ p{margin:0 0 12px}
 ul,ol{margin:0 0 14px;padding-left:1.4rem}
 li{margin-bottom:6px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:1em}
 .tw{overflow-x:auto;margin:12px 0 18px;max-width:100%}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -140,7 +140,7 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .lab-box ul li{margin-bottom:10px}
 .lab-box ul li::before{content:"\2192\00a0 ";color:#8a1a1a;font-weight:700}
 .lab-box a.lab-link{color:#00a5a8;font-weight:700;text-decoration:underline}
-code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}pre.cmd{background:rgba(97,25,64,.07);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.95rem;line-height:1.55;margin:10px 0}pre.cmd code{background:none;padding:0;white-space:pre}
+code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:1rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}pre.cmd{background:rgba(97,25,64,.07);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:1rem;line-height:1.55;margin:10px 0}pre.cmd code{background:none;padding:0;white-space:pre}
 </style>
 </head>
 <body>
@@ -201,7 +201,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>Differentiate the AWS SDK from the AWS Management Console, the AWS CLI, and the underlying AWS APIs.</li>
     <li>Recognize common AWS SDK implementations (such as Python Boto3) and outline their capabilities across services including S3, DynamoDB, SQS, SNS, Lambda, and EC2.</li>
     <li>Explain the SDK request workflow.</li>
-    <li>Write Python code using Boto3 to perform operations.</li>
+    <li>Explain Python code that uses Boto3 to call Amazon S3 and Amazon DynamoDB, and apply the credential best practices.</li>
   </ol>
 
   <h2>Acronyms and Terminology</h2>
@@ -257,7 +257,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>Kotlin</td><td>AWS SDK for Kotlin</td></tr>
     </tbody>
   </table></div>
-  <p>Examples of AWS SDKs by language. AWS offers more, and each SDK has major versions, so check the AWS tools page for the current ones.</p>
+  <p>Examples of AWS SDKs by language. AWS offers more, and each SDK has major versions, so check the AWS SDKs and Tools version lifecycle page for the current ones.</p>
 
   <h2>1.2 What Can an AWS SDK Do?</h2>
   <p>Applications can use AWS SDKs to:</p>
@@ -321,7 +321,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <h2>1.5 Exam-Style Questions</h2>
   <div class="qbox">
     <h2>1.5.1 Exam-Style Question</h2>
-    <p><strong>Scenario:</strong> What is an AWS SDK? Which solution meets the requirements?</p>
+    <p>What is an AWS SDK? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> A graphical console for managing AWS resources in a browser.</li>
       <li><strong>B.</strong> A command-line tool for running AWS commands in a terminal.</li>
@@ -345,7 +345,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.5.2 Exam-Style Question</h2>
-    <p><strong>Scenario:</strong> Which statement describes the primary purpose of the AWS SDK compared with the other AWS interfaces? Which solution meets the requirements?</p>
+    <p>Which statement describes the primary purpose of the AWS SDK compared with the other AWS interfaces? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> It integrates AWS services into application code.</li>
       <li><strong>B.</strong> It manages resources through a graphical browser interface.</li>
@@ -369,7 +369,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.5.3 Exam-Style Question</h2>
-    <p><strong>Scenario:</strong> Which name refers to the AWS SDK for Python? Which solution meets the requirements?</p>
+    <p>Which name refers to the AWS SDK for Python? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Flask.</li>
       <li><strong>B.</strong> Boto3.</li>
@@ -419,7 +419,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <h2>1.6 Useful Resources</h2>
     <ul>
       <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/boto3/latest/" target="_blank" rel="noopener">Boto3 Documentation</a></li>
-      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/developer/tools/" target="_blank" rel="noopener">AWS Developer Tools</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html" target="_blank" rel="noopener">AWS SDKs and Tools Version Lifecycle</a></li>
     </ul>
   </div>
 </section>

@@ -72,7 +72,7 @@ p{margin:0 0 12px}
 ul,ol{margin:0 0 14px;padding-left:1.4rem}
 li{margin-bottom:6px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:1em}
 .tw{overflow-x:auto;margin:12px 0 18px;max-width:100%}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -140,7 +140,7 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .lab-box ul li{margin-bottom:10px}
 .lab-box ul li::before{content:"\2192\00a0 ";color:#8a1a1a;font-weight:700}
 .lab-box a.lab-link{color:#00a5a8;font-weight:700;text-decoration:underline}
-code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:1rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 </head>
 <body>
 <div class="wrap">
@@ -176,7 +176,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <h1 class="tabh">Overview and Objectives</h1>
 
   <h2>Lesson Overview</h2>
-  <p>This lesson gives a technical overview of AWS Elastic Fabric Adapter (EFA), a network interface for Amazon EC2 instances that is designed to accelerate High Performance Computing (HPC) and machine learning (ML) workloads.</p>
+  <p>This lesson gives a technical overview of Elastic Fabric Adapter (EFA), a network interface for Amazon EC2 instances that is designed to accelerate High Performance Computing (HPC) and machine learning (ML) workloads.</p>
   <p>This lesson supports the Module 267 scenario, in which you help RetailCloud. The last tab checks what you learned.</p>
   <p>The tabs in this lesson cover the following topics:</p>
   <ul>
@@ -289,7 +289,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <h2>1.4 Key Capabilities</h2>
   <p>EFA enhances traditional cloud networking by bypassing the operating system kernel and communicating directly with the network interface hardware.</p>
   <ul>
-    <li><strong>OS Bypass (kernel bypass):</strong> EFA provides an application-level interface that lets user-space applications bypass the Linux kernel driver and talk directly to the network interface. This reduces the latency of inter-node communication significantly.</li>
+    <li><strong>OS-bypass (kernel bypass):</strong> EFA provides an application-level interface that lets user-space applications bypass the Linux kernel driver and talk directly to the network interface. This reduces the latency of inter-node communication significantly.</li>
     <li><strong>Scalable Reliable Datagram (SRD):</strong> TCP guarantees the ordered delivery of packets, and it can suffer from head-of-line blocking when packets are lost. EFA uses SRD instead. SRD load-balances traffic dynamically across multiple network paths, and it handles out-of-order packet delivery efficiently at the receiving end.</li>
     <li>EFA supports AI and ML communication libraries such as <strong>NCCL</strong>.</li>
     <li>EFA works only with supported EC2 instance types and operating systems.</li>
@@ -309,7 +309,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <thead><tr><th>Feature</th><th>Elastic Network Adapter (ENA)</th><th>Elastic Fabric Adapter (EFA)</th><th>Architectural impact</th></tr></thead>
     <tbody>
       <tr><td>Transport protocol</td><td>TCP and UDP</td><td>Scalable Reliable Datagram (SRD)</td><td>Reliable delivery without ordering, so one delayed packet does not hold back the others, and traffic is spread over many network paths.</td></tr>
-      <tr><td>Kernel overhead</td><td>Standard Linux network stack</td><td>OS bypass (direct hardware access)</td><td>Avoids operating system calls and memory copies, which reduces latency, jitter, and CPU work.</td></tr>
+      <tr><td>Kernel overhead</td><td>Standard Linux network stack</td><td>OS-bypass (direct hardware access)</td><td>Avoids operating system calls and memory copies, which reduces latency, jitter, and CPU work.</td></tr>
       <tr><td>Target workloads</td><td>Web servers, databases, and general applications</td><td>HPC and distributed deep learning</td><td>Optimized for tightly coupled, inter-node communication patterns.</td></tr>
       <tr><td>Order guarantees</td><td>TCP keeps packets in order. UDP does not.</td><td>Reliable but not in order. The software layers above SRD restore the order when it is needed.</td><td>Lets SRD use many network paths at once and avoid overloaded ones.</td></tr>
     </tbody>
@@ -319,23 +319,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <h2>1.6 Exam-Style Questions</h2>
   <div class="qbox">
     <h2>1.6.1 Exam-Style Question</h2>
-    <p><strong>Scenario:</strong> A team asks what an Elastic Fabric Adapter (EFA) is. Which description is correct? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A solutions architect is planning an EFA cluster in us-east-1. The architect needs a list of the instance types in that Region that support EFA. What should the architect do?</p>
     <ul class="opts">
-      <li><strong>A.</strong> A load balancer that spreads web requests across EC2 instances.</li>
-      <li><strong>B.</strong> A network device that speeds up communication between EC2 instances.</li>
-      <li><strong>C.</strong> A virtual firewall that controls traffic to and from an instance.</li>
-      <li><strong>D.</strong> A shared file system that many instances can use at the same time.</li>
+      <li><strong>A.</strong> Open the Elastic Load Balancing console and review the listed targets.</li>
+      <li><strong>B.</strong> Run aws ec2 describe-placement-groups and read the strategy of each group.</li>
+      <li><strong>C.</strong> Run aws ec2 describe-instance-types with filter network-info.efa-supported.</li>
+      <li><strong>D.</strong> Ask AWS Support to turn on EFA for the Region before choosing an instance type.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: B.</strong> An EFA is a network device that you attach to EC2 instances to accelerate HPC and machine learning applications.</p>
+      <p><strong>Correct answer: C.</strong> The describe-instance-types command with the network-info.efa-supported filter lists the instance types that support EFA in a Region.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Incorrect</td><td>A load balancer spreads web requests.</td></tr>
-      <tr><td>B</td><td>Correct</td><td>An EFA is a network device that speeds up communication between instances.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>A security group is the virtual firewall.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>A shared file system is a storage service.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>Elastic Load Balancing spreads web requests. It does not list instance types.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>Placement groups list how instances are placed. They do not show EFA support.</td></tr>
+      <tr><td>C</td><td>Correct</td><td>This command filters instance types by EFA support in the chosen Region.</td></tr>
+      <tr><td>D</td><td>Incorrect</td><td>EFA is an optional feature of supported instance types. AWS Support does not turn it on for a Region.</td></tr>
     </tbody>
   </table></div>
     </details>
@@ -343,23 +343,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.6.2 Exam-Style Question</h2>
-    <p><strong>Scenario:</strong> What does the OS-bypass capability of EFA do? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A team runs MPI jobs on AWS Batch and wants each job to use EFA. Which requirement applies to the instances that run the jobs?</p>
     <ul class="opts">
-      <li><strong>A.</strong> It spreads incoming web requests across several instances at once.</li>
-      <li><strong>B.</strong> It saves the contents of memory to an EBS volume when the instance stops.</li>
-      <li><strong>C.</strong> It removes the need for a security group on the instance.</li>
-      <li><strong>D.</strong> It lets applications reach the network device without the TCP/IP stack.</li>
+      <li><strong>A.</strong> All instances that use EFA must be in the same cluster placement group.</li>
+      <li><strong>B.</strong> The instances must be in a spread placement group, so that each instance runs on separate hardware.</li>
+      <li><strong>C.</strong> Each job must run on a single instance, because EFA cannot connect separate instances.</li>
+      <li><strong>D.</strong> The instances must be in a public subnet, so that EFA traffic can reach the internet.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: D.</strong> OS-bypass lets applications talk to the network hardware without going through the operating system&#8217;s TCP/IP stack, which reduces latency.</p>
+      <p><strong>Correct answer: A.</strong> AWS Batch requires a cluster placement group for jobs that use EFA, so that the instances sit close together and communicate with low latency.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Incorrect</td><td>Spreading web requests is the job of Elastic Load Balancing.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>Saving memory to EBS is hibernation.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>The security group still needs a self-referencing rule.</td></tr>
-      <tr><td>D</td><td>Correct</td><td>OS-bypass lets applications reach the network device without the TCP/IP stack.</td></tr>
+      <tr><td>A</td><td>Correct</td><td>AWS Batch requires a cluster placement group for jobs that use EFA.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>A spread placement group separates instances. EFA needs them close together.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>EFA exists to speed up communication between separate instances.</td></tr>
+      <tr><td>D</td><td>Incorrect</td><td>EFA serves low-latency communication between nearby instances. It does not carry traffic to the internet.</td></tr>
     </tbody>
   </table></div>
     </details>
@@ -367,23 +367,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.6.3 Exam-Style Question</h2>
-    <p><strong>Scenario:</strong> How does the Scalable Reliable Datagram (SRD) protocol that EFA uses differ from TCP? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A team runs a tightly coupled simulation on 12 instances in one Availability Zone. The team wants to lower the latency between the instances by changing only where the instances run. Which choice does that?</p>
     <ul class="opts">
-      <li><strong>A.</strong> It delivers packets reliably but not in order, over many network paths.</li>
-      <li><strong>B.</strong> It delivers packets in order over a single network path.</li>
-      <li><strong>C.</strong> It drops any packet that arrives late instead of resending it.</li>
-      <li><strong>D.</strong> It carries traffic only between instances in different Regions.</li>
+      <li><strong>A.</strong> An Elastic Load Balancing load balancer in front of the instances.</li>
+      <li><strong>B.</strong> An Elastic IP address on every instance.</li>
+      <li><strong>C.</strong> An additional elastic network interface on every instance.</li>
+      <li><strong>D.</strong> A cluster placement group.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: A.</strong> SRD delivers packets reliably but not in order, and it spreads traffic across multiple network paths, while TCP delivers packets in order.</p>
+      <p><strong>Correct answer: D.</strong> A cluster placement group packs instances close together, which lowers the latency between them without changing the network device.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Correct</td><td>SRD is reliable, it does not guarantee order, and it uses many network paths.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>This describes TCP.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>SRD is reliable, so it does not simply drop late packets.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>EFA serves low-latency communication between nearby instances, not between Regions.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>Elastic Load Balancing spreads web requests. It does not lower latency between instances.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>An Elastic IP address gives an instance a fixed public address. It does not lower latency between instances.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>An elastic network interface connects an instance to a VPC subnet. It does not change where the instances run.</td></tr>
+      <tr><td>D</td><td>Correct</td><td>A cluster placement group places the instances close together to minimize latency.</td></tr>
     </tbody>
   </table></div>
     </details>
@@ -391,23 +391,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.6.4 Exam-Style Question</h2>
-    <p><strong>Scenario:</strong> A manager asks whether turning on EFA adds a charge. What should you answer? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A team trains a large model with PyTorch on several GPU instances. The training uses NCCL, and the team wants NCCL to communicate over EFA. Which component makes that possible?</p>
     <ul class="opts">
-      <li><strong>A.</strong> EFA is billed per hour for each adapter.</li>
-      <li><strong>B.</strong> EFA is billed per gigabyte of data that it sends.</li>
-      <li><strong>C.</strong> EFA is free only for the first instance in an account.</li>
-      <li><strong>D.</strong> EFA has no additional charge on supported instances.</li>
+      <li><strong>A.</strong> The ENA network driver on each instance.</li>
+      <li><strong>B.</strong> The aws-ofi-nccl plugin.</li>
+      <li><strong>C.</strong> A target group that holds the GPU instances.</li>
+      <li><strong>D.</strong> Larger storage volumes on each instance.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: D.</strong> EFA is an optional feature of supported EC2 instances, and AWS does not charge extra for it. You pay for the instances and the other resources that you use.</p>
+      <p><strong>Correct answer: B.</strong> The aws-ofi-nccl plugin lets NCCL use EFA, which is how PyTorch training accelerates across several nodes.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Incorrect</td><td>There is no hourly charge for the adapter.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>There is no charge per gigabyte for the adapter.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>The feature is not limited to the first instance.</td></tr>
-      <tr><td>D</td><td>Correct</td><td>EFA has no additional charge on supported instances.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>The ENA driver serves the standard TCP/IP path. It does not connect NCCL to EFA.</td></tr>
+      <tr><td>B</td><td>Correct</td><td>The aws-ofi-nccl plugin lets NCCL use EFA.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>A target group belongs to Elastic Load Balancing and does not connect NCCL to EFA.</td></tr>
+      <tr><td>D</td><td>Incorrect</td><td>Storage size does not change how NCCL communicates between instances.</td></tr>
     </tbody>
   </table></div>
     </details>
@@ -486,7 +486,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <h3>2.4.1 Prerequisites</h3>
   <ol>
     <li><strong>Supported instance and operating system:</strong> choose a supported instance type and an image for a supported operating system.</li>
-    <li><strong>Subnet:</strong> select a subnet when you launch the instance. Without a subnet, you cannot enable EFA on it.</li>
+    <li><strong>Subnet and Availability Zone:</strong> an EFA is created in one subnet. You cannot move it to another subnet, and you can attach it only to an instance in the same Availability Zone. EFA traffic cannot cross Availability Zones or VPCs, so launch all the instances of the cluster in the same Availability Zone.</li>
     <li><strong>Placement group (recommended):</strong> launch the instances in a <strong>cluster placement group</strong>, so that they sit close together and communicate with low latency. AWS ParallelCluster recommends one to minimize latency, and AWS Batch requires one for jobs that use EFA.</li>
     <li><strong>Security group configuration:</strong> the security group that is associated with the EFA interface must contain a self-referencing rule that allows all inbound and outbound traffic to itself. This rule enables OS-bypass.</li>
   </ol>
@@ -543,23 +543,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <h2>2.7 Exam-Style Questions</h2>
   <div class="qbox">
     <h2>2.7.1 Exam-Style Question</h2>
-    <p><strong>Scenario:</strong> Which workload benefits most from EFA? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A team launched 16 EFA-enabled instances. SSH works, but the applications cannot use OS-bypass. The security group allows only inbound SSH from the team's office address. What should the team add?</p>
     <ul class="opts">
-      <li><strong>A.</strong> A website that serves static pages to visitors.</li>
-      <li><strong>B.</strong> A nightly job that copies backups to Amazon S3.</li>
-      <li><strong>C.</strong> A weather simulation whose instances constantly exchange data.</li>
-      <li><strong>D.</strong> A relational database behind a web application.</li>
+      <li><strong>A.</strong> A rule that allows all inbound and outbound traffic to and from the security group itself.</li>
+      <li><strong>B.</strong> A rule that allows all inbound traffic from any address and blocks all outbound traffic from the instances.</li>
+      <li><strong>C.</strong> A rule that allows only UDP traffic between the public IP addresses of the instances.</li>
+      <li><strong>D.</strong> A rule that allows only ICMP traffic from the team's office address.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: C.</strong> EFA suits tightly coupled workloads in which several instances exchange data rapidly and frequently, such as a weather simulation.</p>
+      <p><strong>Correct answer: A.</strong> The security group of an EFA-enabled instance needs a self-referencing rule that allows all inbound and outbound traffic to itself. This rule enables OS-bypass.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Incorrect</td><td>A static website does not depend on constant communication between instances.</td></tr>
-      <tr><td>B</td><td>Incorrect</td><td>A nightly backup copy does not depend on constant low-latency communication between instances.</td></tr>
-      <tr><td>C</td><td>Correct</td><td>A weather simulation is a tightly coupled workload, and its instances exchange data constantly.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>A database behind a web application does not depend on constant low-latency communication between instances.</td></tr>
+      <tr><td>A</td><td>Correct</td><td>This is the self-referencing rule that EFA needs, one inbound and one outbound.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>The rule must allow traffic to and from the group itself, in both directions.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>The rule must cover all traffic and refer to the group itself, not public addresses.</td></tr>
+      <tr><td>D</td><td>Incorrect</td><td>ICMP from one address does not allow the traffic between the instances.</td></tr>
     </tbody>
   </table></div>
     </details>
@@ -567,23 +567,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>2.7.2 Exam-Style Question</h2>
-    <p><strong>Scenario:</strong> An engineering team runs a computational fluid dynamics solver on 40 EC2 instances. The instances must exchange data constantly, and the team needs the lowest possible latency between them. Which choice best meets the requirement? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A team wants its EFA cluster to survive the loss of an Availability Zone, so it plans to spread the instances across three Availability Zones. What should you tell the team?</p>
     <ul class="opts">
-      <li><strong>A.</strong> ENA only, on instances spread across several Availability Zones.</li>
-      <li><strong>B.</strong> EFA on supported instances in a cluster placement group.</li>
-      <li><strong>C.</strong> Elastic Load Balancing in front of all the instances.</li>
-      <li><strong>D.</strong> An Elastic IP address attached to every instance.</li>
+      <li><strong>A.</strong> Launch the instances in a cluster placement group that spans the three Availability Zones.</li>
+      <li><strong>B.</strong> Create EFA-only interfaces, which let the instances communicate across Availability Zones.</li>
+      <li><strong>C.</strong> Replace the placement group with Elastic Load Balancing, which keeps latency low across zones.</li>
+      <li><strong>D.</strong> A cluster placement group stays within one Availability Zone, so it cannot span three.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: B.</strong> A tightly coupled solver needs EFA on supported instances with a cluster placement group, so that the instances sit close together.</p>
+      <p><strong>Correct answer: D.</strong> A cluster placement group packs instances close together in one Availability Zone, so an EFA cluster in a cluster placement group cannot be spread across three zones.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Incorrect</td><td>ENA serves general networking, and a cluster placement group cannot span Availability Zones.</td></tr>
-      <tr><td>B</td><td>Correct</td><td>EFA with a cluster placement group gives the lowest latency between instances.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>A cluster placement group cannot span Availability Zones.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>An EFA-only interface only removes the ENA device. It does not add communication across zones.</td></tr>
       <tr><td>C</td><td>Incorrect</td><td>Elastic Load Balancing spreads web requests. It does not lower latency between instances.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>An Elastic IP address gives an instance a fixed public address. It does not lower latency between instances.</td></tr>
+      <tr><td>D</td><td>Correct</td><td>A cluster placement group packs instances close together in one Availability Zone.</td></tr>
     </tbody>
   </table></div>
     </details>
@@ -591,23 +591,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>2.7.3 Exam-Style Question</h2>
-    <p><strong>Scenario:</strong> A team has a running EC2 instance of a supported type, and it wants to add an Elastic Fabric Adapter to it. What should the team do? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A team created an EFA-enabled AMI from its temporary instance and launched the cluster in a cluster placement group. What should the team do next?</p>
     <ul class="opts">
-      <li><strong>A.</strong> Attach the EFA to the running instance.</li>
-      <li><strong>B.</strong> Stop the instance, attach the EFA, and start the instance again.</li>
-      <li><strong>C.</strong> Add a self-referencing rule to the security group, which adds an EFA automatically.</li>
-      <li><strong>D.</strong> Move the instance into a cluster placement group, which adds an EFA automatically.</li>
+      <li><strong>A.</strong> Install the EFA software again on every instance, because an AMI does not keep installed software.</li>
+      <li><strong>B.</strong> Attach the EFA to each running instance, because an AMI does not include the EFA interface.</li>
+      <li><strong>C.</strong> Terminate the temporary instance and enable passwordless SSH between the cluster instances.</li>
+      <li><strong>D.</strong> Stop the cluster instances and move them into separate Availability Zones.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: B.</strong> You can attach an EFA to a supported instance that is stopped, or add one when you launch the instance. You cannot attach or detach an EFA while the instance is running.</p>
+      <p><strong>Correct answer: C.</strong> The last step is to clean up and connect: terminate the temporary instance, and enable passwordless SSH between the instances so that an application can run across the whole cluster.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>A</td><td>Incorrect</td><td>You cannot attach an EFA to a running instance.</td></tr>
-      <tr><td>B</td><td>Correct</td><td>You can attach an EFA to a supported instance in the stopped state.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>The self-referencing rule allows the traffic. It does not add an EFA.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>A placement group places instances. It does not add an EFA.</td></tr>
+      <tr><td>A</td><td>Incorrect</td><td>The AMI starts every new instance with the EFA software already installed.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>You add an EFA when you launch an instance. You cannot attach one to a running instance.</td></tr>
+      <tr><td>C</td><td>Correct</td><td>This is the clean-up and connect step, and it lets an application run across the cluster.</td></tr>
+      <tr><td>D</td><td>Incorrect</td><td>A cluster placement group keeps the instances close together in one Availability Zone. Moving them apart removes the benefit.</td></tr>
     </tbody>
   </table></div>
     </details>
