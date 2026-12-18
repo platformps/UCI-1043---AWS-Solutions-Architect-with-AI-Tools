@@ -216,6 +216,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <div class="tw"><table>
     <thead><tr><th>Acronym</th><th>Meaning</th></tr></thead>
     <tbody>
+      <tr><td>Asynchronous</td><td>Replication in which a write is confirmed before the copy is made, so the copy can lag behind the source</td></tr>
       <tr><td>AWS</td><td>Amazon Web Services</td></tr>
       <tr><td>AZ</td><td>Availability Zone: one or more discrete data centers in a Region, with independent power, cooling, and networking</td></tr>
       <tr><td>CapEx</td><td>Capital expense: money spent up front on hardware, facilities, and software</td></tr>
@@ -226,7 +227,10 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <tr><td>OpEx</td><td>Operating expense: money spent as resources are used</td></tr>
       <tr><td>PoP</td><td>Point of presence: an edge site that delivers AWS services with low latency</td></tr>
       <tr><td>RDS</td><td>Amazon Relational Database Service: a managed relational database service</td></tr>
+      <tr><td>Read replica</td><td>A copy of a database that serves read traffic and is updated asynchronously from the source database</td></tr>
       <tr><td>SAA-C03</td><td>The code for the AWS Certified Solutions Architect – Associate exam</td></tr>
+      <tr><td>Snapshot</td><td>A point-in-time backup of a database or storage volume, stored separately from the live copy</td></tr>
+      <tr><td>Synchronous</td><td>Replication in which a write is confirmed only after it is stored in both locations, so the copies always match</td></tr>
       <tr><td>TCO</td><td>Total cost of ownership: the complete cost of operating technology, not only the purchase price</td></tr>
       <tr><td>VPC</td><td>Amazon Virtual Private Cloud: a logically isolated virtual network in AWS</td></tr>
     </tbody>
@@ -566,10 +570,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
 
   <h2>1.15 Exam-Style Questions</h2>
-  <p>These three questions come from the course lesson document.</p>
   <div class="qbox">
     <h2>1.15.1 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
     <p><strong>Scenario:</strong> A company needs a highly available relational database for a mission-critical application. The database must keep a synchronous copy of its data in a second location and must recover automatically after an infrastructure outage, without manual steps. Which deployment meets these requirements with the least operational effort? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Self-managed database servers on Amazon EC2 instances in two subnets of one AZ.</li>
@@ -594,7 +596,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.15.2 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
     <p><strong>Scenario:</strong> A video studio in Los Angeles edits high-resolution footage on cloud workstations. The studio needs single-digit millisecond latency to AWS compute and storage, and it already uses a nearby Region for other workloads. Which infrastructure option best meets the latency requirement? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> An AWS Local Zone in the Los Angeles area.</li>
@@ -619,7 +620,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.15.3 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
     <p><strong>Scenario:</strong> A healthcare company must keep patient data in the European Union (EU). Its users are in Germany, and the company wants low latency. Which choice meets both requirements? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Deploy in the Region with the lowest compute price.</li>
@@ -867,10 +867,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p><strong>Exam tip:</strong> When a question asks who patches the guest operating system of an EC2 instance, the answer is the customer. When a question asks who maintains the physical hardware or the virtualization layer, the answer is AWS.</p>
 
   <h2>2.6 Exam-Style Questions</h2>
-  <p>These three questions are new for this lesson.</p>
   <div class="qbox">
     <h2>2.6.1 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company runs a MySQL database on Amazon RDS. Which task does AWS perform under the AWS Shared Responsibility Model? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Defining database users and their permissions.</li>
@@ -895,23 +893,22 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>2.6.2 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A team wants to run code in response to events without provisioning or managing servers. Which foundational AWS service fits this requirement? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Amazon EC2.</li>
-      <li><strong>B.</strong> AWS Lambda.</li>
-      <li><strong>C.</strong> Amazon EBS.</li>
+      <li><strong>B.</strong> Amazon EBS.</li>
+      <li><strong>C.</strong> AWS Lambda.</li>
       <li><strong>D.</strong> Amazon EFS.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: B.</strong> AWS Lambda runs code in response to events, and AWS manages the compute resources.</p>
+      <p><strong>Correct answer: C.</strong> AWS Lambda runs code in response to events, and AWS manages the compute resources.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
       <tr><td>A</td><td>Incorrect</td><td>Amazon EC2 provides servers that the team provisions and manages.</td></tr>
-      <tr><td>B</td><td>Correct</td><td>AWS Lambda runs event-driven code with no servers to provision or manage.</td></tr>
-      <tr><td>C</td><td>Incorrect</td><td>Amazon EBS is block storage for EC2 instances.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>Amazon EBS is block storage for EC2 instances.</td></tr>
+      <tr><td>C</td><td>Correct</td><td>AWS Lambda runs event-driven code with no servers to provision or manage.</td></tr>
       <tr><td>D</td><td>Incorrect</td><td>Amazon EFS is a shared file system.</td></tr>
     </tbody>
   </table></div>
@@ -920,24 +917,23 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>2.6.3 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> Which statement about Amazon VPC subnets is correct? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> A subnet can span all AZs in a Region.</li>
-      <li><strong>B.</strong> Each subnet exists in only one AZ.</li>
+      <li><strong>B.</strong> A subnet is created outside a VPC.</li>
       <li><strong>C.</strong> A subnet can span more than one Region.</li>
-      <li><strong>D.</strong> A subnet is created outside a VPC.</li>
+      <li><strong>D.</strong> Each subnet exists in only one AZ.</li>
     </ul>
     <details>
       <summary>Show Answer and Explanation</summary>
-      <p><strong>Correct answer: B.</strong> A VPC spans all AZs in a Region, but each subnet exists in only one AZ.</p>
+      <p><strong>Correct answer: D.</strong> A VPC spans all AZs in a Region, but each subnet exists in only one AZ.</p>
 <div class="tw"><table>
     <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
     <tbody>
       <tr><td>A</td><td>Incorrect</td><td>The VPC spans the AZs, but a subnet belongs to one AZ.</td></tr>
-      <tr><td>B</td><td>Correct</td><td>Each subnet is associated with one AZ.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>Subnets divide the CIDR block of a VPC, so they exist inside a VPC.</td></tr>
       <tr><td>C</td><td>Incorrect</td><td>A VPC is limited to one Region, and so are its subnets.</td></tr>
-      <tr><td>D</td><td>Incorrect</td><td>Subnets divide the CIDR block of a VPC, so they exist inside a VPC.</td></tr>
+      <tr><td>D</td><td>Correct</td><td>Each subnet is associated with one AZ.</td></tr>
     </tbody>
   </table></div>
     </details>
@@ -1106,10 +1102,8 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <p><strong>Exam tip:</strong> To control cost without losing high availability, keep high-volume application components that communicate often in the same AZ, and place standby or failover instances in a second AZ. Balance this against the Multi-AZ guidance in the first tab.</p>
 
   <h2>3.7 Exam-Style Questions</h2>
-  <p>These four questions come from the course lesson document.</p>
   <div class="qbox">
     <h2>3.7.1 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
     <p><strong>Scenario:</strong> A startup wants to avoid buying servers before it knows how much capacity it needs. Which AWS advantage applies? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Trading capital expense for variable expense.</li>
@@ -1134,7 +1128,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>3.7.2 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
     <p><strong>Scenario:</strong> A company wants to estimate the monthly cost of a planned architecture before it deploys any resources. Which tool should the company use? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Cost Optimization Hub.</li>
@@ -1159,7 +1152,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>3.7.3 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
     <p><strong>Scenario:</strong> Monitoring shows that an EC2 instance uses about 10 percent of its CPU on average. Which Cost Optimization Hub strategy applies to this instance? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Delete the instance.</li>
@@ -1184,7 +1176,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>3.7.4 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
     <p><strong>Scenario:</strong> Application servers in one AZ exchange large amounts of data with a database in a second AZ of the same Region. Which statement describes the data transfer cost? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> AWS does not charge for data that moves between zones in a Region.</li>

@@ -346,7 +346,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company must build the same network in three Regions, keep the design in version control, and avoid manual steps. Which approach fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> Create the resources in the AWS Console in each Region, and document the steps.</li>
@@ -477,7 +476,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A team plans to use AWS CloudFormation to build stacks of Amazon EC2 instances and Amazon RDS databases. Which statement about the cost is correct?</p>
     <ul class="opts">
       <li><strong>A.</strong> CloudFormation adds a monthly fee for each stack.</li>
@@ -778,7 +776,6 @@ MasterUserPassword: "{{resolve:secretsmanager:flashcart/db/master:SecretString:p
 
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A template must use a small instance type in dev and a larger one in prod, and it must add a Critical tag only in prod. The team wants a single template. Which combination fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> A parameter for the environment, a mapping for the instance types, and a condition for the tag.</li>
@@ -802,7 +799,6 @@ MasterUserPassword: "{{resolve:secretsmanager:flashcart/db/master:SecretString:p
   </div>
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A template creates an Amazon RDS database with a master password. The password must not appear in the template, in Git, or in the stack events. Which approach fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> A String parameter with a default value that holds the password.</li>
@@ -1082,7 +1078,6 @@ Outputs:
 
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A template creates an IAM role with a custom RoleName. The stack creation fails with an InsufficientCapabilities error. What must the engineer do?</p>
     <ul class="opts">
       <li><strong>A.</strong> Acknowledge CAPABILITY_NAMED_IAM when creating the stack.</li>
@@ -1106,7 +1101,6 @@ Outputs:
   </div>
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> An Auto Scaling group must be treated as created only after each instance finishes installing its software. If that does not happen within ten minutes, the stack must roll back. Which feature fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> A DeletionPolicy of Snapshot on the group.</li>
@@ -1317,7 +1311,6 @@ Resources:
 
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A security team must deploy the same IAM roles and AWS Config rules to 40 accounts in AWS Organizations, in two Regions, and roll out later updates automatically. Which solution fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> Nested stacks in the management account.</li>
@@ -1341,7 +1334,6 @@ Resources:
   </div>
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company wants every new account that joins an organizational unit to receive a baseline stack automatically, without anyone running a deployment. Which setting fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> A StackSet with service-managed permissions and automatic deployment enabled.</li>
@@ -1508,7 +1500,6 @@ Resources:
 
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A team must see which resources will be replaced by a template change in production before the change is applied. Which feature fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> Drift detection.</li>
@@ -1532,7 +1523,6 @@ Resources:
   </div>
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company wants to block every future stack update that would replace or delete its production database, for all users who update the stack. Which feature fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> A stack policy that denies the Update:Replace and Update:Delete actions on the database.</li>
@@ -1690,7 +1680,6 @@ Resources:
 
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company deletes a stack that contains an Amazon RDS database that holds orders. It must keep the database after the stack is deleted. Which setting fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> Set DeletionPolicy to Retain on the database resource.</li>
@@ -1714,7 +1703,6 @@ Resources:
   </div>
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> An engineer must create stacks, but the security team does not want to give the engineer permissions to create every resource in the templates. Which approach fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> Create a CloudFormation service role, and give the engineer permission to pass it with iam:PassRole.</li>
@@ -2080,7 +2068,6 @@ Template:
 
   <div class="qbox">
     <h3>Exam-Style Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> An engineer asks an AI assistant for a CloudFormation template and deploys it without reading it. The stack stops with the error “Template format error: Unrecognized resource types: [AWS::S3::Buckets]”. What is the most likely cause, and what should the engineer do?</p>
     <ul class="opts">
       <li><strong>A.</strong> The assistant invented a resource type. The engineer should confirm the correct type in the CloudFormation Template Reference, and fix the template.</li>
@@ -2447,7 +2434,6 @@ tags:
   <h2>11.2 Exam Scenarios</h2>
   <div class="qbox">
     <h3>Scenario 1</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company builds an identical test environment for every release. Each build takes a day because engineers repeat console steps, and the environments differ slightly.</p>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -2456,7 +2442,6 @@ tags:
   </div>
   <div class="qbox">
     <h3>Scenario 2</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A production stack has an RDS database. An architect wants to see whether a proposed template change will replace the database before anyone applies it, and wants to stop such a replacement in the future.</p>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -2465,7 +2450,6 @@ tags:
   </div>
   <div class="qbox">
     <h3>Scenario 3</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> An audit finds that a security group in a CloudFormation stack allows a port that the template does not allow. Nobody remembers changing it.</p>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -2474,7 +2458,6 @@ tags:
   </div>
   <div class="qbox">
     <h3>Scenario 4</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company with 60 AWS accounts must create the same IAM roles in each account and Region, and add them automatically to new accounts.</p>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -2483,7 +2466,6 @@ tags:
   </div>
   <div class="qbox">
     <h3>Scenario 5</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A template must create a database whose master password is stored in AWS Secrets Manager. The password must not appear in the template or in the console.</p>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -2492,7 +2474,6 @@ tags:
   </div>
   <div class="qbox">
     <h3>Scenario 6</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A stack update fails, and the rollback also fails because a database that the stack needs was deleted outside CloudFormation. The stack shows UPDATE_ROLLBACK_FAILED.</p>
     <details>
       <summary>Show Answer and Explanation</summary>

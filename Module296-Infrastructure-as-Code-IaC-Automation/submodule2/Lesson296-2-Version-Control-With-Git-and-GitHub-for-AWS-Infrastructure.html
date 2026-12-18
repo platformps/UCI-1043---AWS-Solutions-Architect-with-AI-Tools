@@ -319,7 +319,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h3>Interview Preparation Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company stores its CloudFormation templates on engineers’ laptops. Production broke after an engineer deployed an outdated copy. The company needs a history of changes and a way to review a change before it is deployed. Which solution fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> Store the templates in a Git repository, and require reviewed pull requests for changes.</li>
@@ -453,7 +452,6 @@ git revert -m 1 HEAD
 
   <div class="qbox">
     <h3>Interview Preparation Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A team wants every change to its production templates to be reviewed and tested before it is merged, and wants engineers to be unable to push directly to the main branch. Which Git practice fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> Protect the main branch, and require pull requests with approving reviews and passing status checks.</li>
@@ -588,7 +586,6 @@ __pycache__/
 
   <div class="qbox">
     <h3>Interview Preparation Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A developer accidentally committed an IAM access key to a public repository. What should the company do first?</p>
     <ul class="opts">
       <li><strong>A.</strong> Deactivate the access key in IAM, and then create a new key if one is still needed.</li>
@@ -743,7 +740,6 @@ flowchart LR
 
   <div class="qbox">
     <h3>Interview Preparation Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> Two engineers run terraform apply on the same project at the same time, and the state file is corrupted. The state is stored in a local file that is committed to Git. What should the team do to prevent this?</p>
     <ul class="opts">
       <li><strong>A.</strong> Store the state in an S3 backend with state locking enabled, and stop committing state files to Git.</li>
@@ -898,7 +894,6 @@ jobs:
 
   <div class="qbox">
     <h3>Interview Preparation Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company wants its CloudFormation stack to update automatically when an engineer merges a change to the template in a GitHub repository, and wants to see the planned changes in the pull request. Which solution fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> Use CloudFormation Git sync with the repository, and turn on the pull request comments.</li>
@@ -1055,7 +1050,6 @@ jobs:
 
   <div class="qbox">
     <h3>Interview Preparation Question</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company runs its GitHub Actions workflows on GitHub-hosted runners. A deployment job must now reach a database in a private subnet and read a secret from AWS Secrets Manager. The company does not want to manage servers for runners. Which solution fits best?</p>
     <ul class="opts">
       <li><strong>A.</strong> Configure an AWS CodeBuild project as a self-hosted GitHub Actions runner.</li>
@@ -1106,7 +1100,6 @@ jobs:
   <h2>7.2 Exam Scenarios</h2>
   <div class="qbox">
     <h3>Scenario 1</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company’s CloudFormation templates are edited on laptops, and production broke after an old copy was deployed. The company wants reviewed, traceable changes.</p>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -1115,7 +1108,6 @@ jobs:
   </div>
   <div class="qbox">
     <h3>Scenario 2</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> An AWS access key is found in a public repository, and a scan shows that the key was used from an unknown address.</p>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -1124,7 +1116,6 @@ jobs:
   </div>
   <div class="qbox">
     <h3>Scenario 3</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> Two engineers run terraform apply at the same time, and the state is damaged. The state file was committed to Git.</p>
     <details>
       <summary>Show Answer and Explanation</summary>
@@ -1133,7 +1124,6 @@ jobs:
   </div>
   <div class="qbox">
     <h3>Scenario 4</h3>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> The architecture diagram in the wiki shows a database that was removed months ago.</p>
     <details>
       <summary>Show Answer and Explanation</summary>

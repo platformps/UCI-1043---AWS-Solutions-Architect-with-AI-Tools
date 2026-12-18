@@ -526,7 +526,6 @@ h2,h3,.panel h2,.panel h3{color:var(--h1c,#611940) !important;}
   <p><strong>Answer: B.</strong> The Network Load Balancer handles UDP, very high performance, and gives a static IP address for each Availability Zone.</p>
   <div class="table-scroll"><table><thead><tr><th>Option</th><th>Why</th></tr></thead><tbody><tr><td><strong>A. Application Load Balancer</strong></td><td>Supports only <strong>HTTP and HTTPS</strong> and has <strong>no static IP address</strong>.</td></tr><tr><td><strong>B. Network Load Balancer</strong></td><td>Layer 4, <strong>TCP and UDP</strong>, very high performance, and <strong>one static or Elastic IP for each Availability Zone</strong>. <strong>Correct.</strong></td></tr><tr><td><strong>C. Gateway Load Balancer</strong></td><td>For <strong>third-party inspection appliances</strong>, not for serving a game.</td></tr><tr><td><strong>D. Classic Load Balancer</strong></td><td><strong>Legacy</strong>, with no UDP support and no static IP address.</td></tr></tbody></table></div>
 </details>
-<p style="font-size:14.5px;color:#55606b;">Question written for this course.</p>
 <h3>8.4.2 Question 2: Two Domains and Private Instances (Select Two)</h3>
 <div class="problem" style="border-left-color:#0b5394;background:#f4f8fc;">
   <span class="label">Scenario</span>
@@ -544,7 +543,6 @@ h2,h3,.panel h2,.panel h3{color:var(--h1c,#611940) !important;}
   <p><strong>Answer: A and C.</strong> The ALB supports several certificates with SNI, and using the load balancer's security group as the source makes it the only way in.</p>
   <div class="table-scroll"><table><thead><tr><th>Option</th><th>Why</th></tr></thead><tbody><tr><td><strong>A. ALB with both certificates and SNI</strong></td><td>One load balancer serves both domains, and <strong>SNI</strong> selects the right certificate. <strong>Correct.</strong></td></tr><tr><td><strong>B. Classic Load Balancer with both certificates</strong></td><td>The CLB supports <strong>only one certificate</strong>.</td></tr><tr><td><strong>C. Source is the load balancer's security group</strong></td><td>Only the load balancer can reach the instances. <strong>Correct.</strong></td></tr><tr><td><strong>D. Allow 0.0.0.0/0</strong></td><td>Opens the instances to <strong>everyone</strong>, which skips the load balancer.</td></tr></tbody></table></div>
 </details>
-<p style="font-size:14.5px;color:#55606b;">Question written for this course.</p>
 <div class="callout tip"><span class="label">Memory hook</span><p><strong>Speed, UDP, static IP</strong> = NLB. <strong>Firewall appliances</strong> = GWLB. <strong>Legacy</strong> = CLB. <strong>Client IP</strong> = header on the ALB, setting or Proxy Protocol on the NLB. <strong>Many domains</strong> = SNI on an ALB or NLB. <strong>Only the load balancer reaches the instances</strong> = the source is the load balancer's security group.</p></div>
   </section><!-- /panel-compare -->
 

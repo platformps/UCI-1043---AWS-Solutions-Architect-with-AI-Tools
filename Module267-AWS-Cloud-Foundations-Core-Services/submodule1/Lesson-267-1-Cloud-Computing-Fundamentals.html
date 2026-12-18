@@ -221,7 +221,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>Acronyms and Terminology</h2>
   <div class="tw"><table>
-    <thead><tr><th>Acronym</th><th>Meaning</th></tr></thead>
+    <thead><tr><th scope="col">Acronym</th><th scope="col">Meaning</th></tr></thead>
     <tbody>
       <tr><td>AWS</td><td>Amazon Web Services</td></tr>
       <tr><td>CapEx</td><td>Capital expenditure</td></tr>
@@ -304,7 +304,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <p><strong>Availability in numbers.</strong> Providers describe uptime in &#8220;nines&#8221;. The table shows the downtime that each level allows in a 365-day year.</p>
   <div class="tw"><table>
-    <thead><tr><th>Availability</th><th>Allowed downtime per year</th></tr></thead>
+    <thead><tr><th scope="col">Availability</th><th scope="col">Allowed downtime per year</th></tr></thead>
     <tbody>
       <tr><td>99 percent</td><td>About 3.65 days</td></tr>
       <tr><td>99.9 percent</td><td>About 8.76 hours</td></tr>
@@ -325,7 +325,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <p>AWS summarizes the value of the cloud as six advantages. These are exam vocabulary, so learn the names.</p>
   <div class="tw"><table>
-    <thead><tr><th>#</th><th>Advantage</th><th>What it means</th></tr></thead>
+    <thead><tr><th scope="col">#</th><th scope="col">Advantage</th><th scope="col">What it means</th></tr></thead>
     <tbody>
       <tr><td>1</td><td>Trade fixed expense for variable expense</td><td>Pay only when you consume resources, and only for how much you consume, instead of investing in data centers before you know how you will use them.</td></tr>
       <tr><td>2</td><td>Benefit from massive economies of scale</td><td>Usage from many customers is combined, so the provider can offer lower pay-as-you-go prices than you can reach on your own.</td></tr>
@@ -339,7 +339,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>1.4 Characteristics of Cloud Computing</h2>
   <div class="tw"><table>
-    <thead><tr><th>Characteristic</th><th>What it means</th><th>Example</th></tr></thead>
+    <thead><tr><th scope="col">Characteristic</th><th scope="col">What it means</th><th scope="col">Example</th></tr></thead>
     <tbody>
       <tr><td>Network access</td><td>Resources are reached over the network, from any location.</td><td>A developer in one country manages servers in another through the AWS Management Console.</td></tr>
       <tr><td>Shared pool of resources</td><td>Resources are pooled and abstracted for the user, instead of the &#8220;silo-based&#8221; infrastructure of a traditional data center.</td><td>Many customers run on the same physical hardware, each isolated from the others.</td></tr>
@@ -368,7 +368,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>1.6 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A retail company launches a new mobile app and cannot predict demand. Last year it bought too many servers, and the year before it ran out of capacity during a sale. Which advantage of cloud computing addresses this problem? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Go global in minutes.</li>
@@ -380,7 +379,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <summary>Show Answer and Explanation</summary>
       <p><strong>Correct answer: B.</strong> The company cannot predict demand, so it needs capacity that scales up and down on demand instead of a fixed purchase.</p>
 <div class="tw"><table>
-    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
+    <thead><tr><th scope="col">Option</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead>
     <tbody>
       <tr><td>A</td><td>Incorrect</td><td>This advantage is about deploying close to users in many Regions. It does not solve demand prediction.</td></tr>
       <tr><td>B</td><td>Correct</td><td>Cloud capacity scales up and down as needed, so the company no longer chooses capacity in advance.</td></tr>
@@ -421,7 +420,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>2.1 Core Cloud Service Models</h2>
   <div class="tw"><table>
-    <thead><tr><th>Model</th><th>What it delivers</th><th>Examples</th></tr></thead>
+    <thead><tr><th scope="col">Model</th><th scope="col">What it delivers</th><th scope="col">Examples</th></tr></thead>
     <tbody>
       <tr><td><strong>IaaS</strong>, infrastructure as a service</td><td>The fundamental computing resources: virtual servers, storage, and networking.</td><td>Amazon EC2, Azure Virtual Machines, Google Compute Engine</td></tr>
       <tr><td><strong>PaaS</strong>, platform as a service</td><td>A managed execution environment for your code. The provider manages the operating system and middleware layers.</td><td>AWS Elastic Beanstalk (lesson 270.5), Heroku, Google App Engine</td></tr>
@@ -431,7 +430,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>2.2 Specialized Service Models</h2>
   <div class="tw"><table>
-    <thead><tr><th>Model</th><th>What it is</th><th>Key points</th></tr></thead>
+    <thead><tr><th scope="col">Model</th><th scope="col">What it is</th><th scope="col">Key points</th></tr></thead>
     <tbody>
       <tr><td><strong>FaaS</strong>, function as a service</td><td>Serverless, event-driven compute. Developers run code in response to events without building or maintaining complex infrastructure.</td><td>The code runs only when triggered and is stateless. There is no cost when it is idle, and it scales automatically for each request. It fits microservices, API backends, and data processing. On AWS, this is AWS Lambda (lesson 273.1).</td></tr>
       <tr><td><strong>NaaS</strong>, network as a service</td><td>Cloud-based virtual networking: connectivity services, software-defined WAN (SD-WAN), and routing on demand.</td><td>It replaces physical routers, MPLS lines, and switches. Bandwidth allocation and security rules are customizable, and cross-region and multi-cloud connectivity is simpler. NaaS is mainly an industry term, and this course uses it to compare service abstractions.</td></tr>
@@ -440,7 +439,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>2.3 Comparing Service Abstractions</h2>
   <div class="tw"><table>
-    <thead><tr><th>Model</th><th>Customer manages</th><th>Provider manages</th><th>Primary benefit</th></tr></thead>
+    <thead><tr><th scope="col">Model</th><th scope="col">Customer manages</th><th scope="col">Provider manages</th><th scope="col">Primary benefit</th></tr></thead>
     <tbody>
       <tr><td>IaaS</td><td>Operating system, applications, data, middleware</td><td>Physical hardware, virtualization</td><td>Maximum control and customization</td></tr>
       <tr><td>PaaS</td><td>Application code, data</td><td>Operating system, runtime, hardware, virtualization</td><td>Rapid application deployment</td></tr>
@@ -473,7 +472,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
 
   <div class="tw"><table>
-    <thead><tr><th>AWS example</th><th>AWS is responsible for</th><th>The customer is responsible for</th></tr></thead>
+    <thead><tr><th scope="col">AWS example</th><th scope="col">AWS is responsible for</th><th scope="col">The customer is responsible for</th></tr></thead>
     <tbody>
       <tr><td>Amazon EC2 (IaaS)</td><td>The physical data center, hardware, and virtualization layer</td><td>The guest operating system and its patches, the applications, security group rules, data, and access</td></tr>
       <tr><td>AWS Lambda (FaaS)</td><td>The servers, the operating system, and the runtime environment</td><td>The function code, its permissions, and the data that it handles</td></tr>
@@ -490,7 +489,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
   <div class="qbox">
     <h2>2.6 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company runs its application on Amazon EC2 instances. Which task is the customer&#8217;s responsibility under the AWS shared responsibility model? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Securing the physical data center.</li>
@@ -502,7 +500,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <summary>Show Answer and Explanation</summary>
       <p><strong>Correct answer: B.</strong> With Amazon EC2, which is IaaS, the customer manages the guest operating system. AWS manages the physical facility, the hardware, and the virtualization layer.</p>
 <div class="tw"><table>
-    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
+    <thead><tr><th scope="col">Option</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead>
     <tbody>
       <tr><td>A</td><td>Incorrect</td><td>AWS secures the physical data centers. This is security of the cloud.</td></tr>
       <tr><td>B</td><td>Correct</td><td>The customer manages the guest operating system on EC2, including patches.</td></tr>
@@ -543,7 +541,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>3.1 Cloud Deployment Models</h2>
   <div class="tw"><table>
-    <thead><tr><th>Model</th><th>Where resources are hosted and managed</th><th>Focus</th></tr></thead>
+    <thead><tr><th scope="col">Model</th><th scope="col">Where resources are hosted and managed</th><th scope="col">Focus</th></tr></thead>
     <tbody>
       <tr><td><strong>Private cloud</strong></td><td>Infrastructure operated solely for one organization, in its own data center or hosted by a dedicated provider. It is usually managed with internal resources, with selective access.</td><td>High control and strict compliance</td></tr>
       <tr><td><strong>Public cloud</strong></td><td>Services owned and operated by third-party providers, and delivered over the public internet to many customers (tenants). Examples are AWS, Microsoft Azure, and Google Cloud Platform. Customers share the provider&#8217;s infrastructure but manage their own data and configurations.</td><td>Elastic scale and low overhead</td></tr>
@@ -572,12 +570,12 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   <div class="videobox"><h3>Mandatory Video</h3><p>Watch the <a href="https://youtu.be/LWMRSNMDoZo" target="_blank" rel="noopener">video on public, private, and hybrid cloud</a> on YouTube before the next lesson. It explains what the cloud is and how the three deployment models differ.</p><p><a href="https://youtu.be/LWMRSNMDoZo" target="_blank" rel="noopener"><img src="data:image/webp;base64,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" alt="Video thumbnail: What is the cloud? Private, public, and hybrid." style="max-width:320px;width:100%;height:auto;border-radius:8px"></a></p></div>
   <h2>3.2 AWS Services for Hybrid Architectures</h2>
   <div class="tw"><table>
-    <thead><tr><th>Service</th><th>What it does</th><th>Where you learn more</th></tr></thead>
+    <thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">Where you learn more</th></tr></thead>
     <tbody>
       <tr><td>AWS Direct Connect</td><td>A dedicated private network connection from your premises to AWS.</td><td>Lesson 269.6</td></tr>
       <tr><td>AWS Site-to-Site VPN</td><td>Encrypted tunnels between your network and AWS over the internet.</td><td>Lesson 269.6</td></tr>
       <tr><td>AWS Storage Gateway</td><td>Lets on-premises applications use cloud storage.</td><td>Lesson 271.3</td></tr>
-      <tr><td>AWS Outposts</td><td>Runs AWS infrastructure and services in your own data center.</td><td>Course reference</td></tr>
+      <tr><td>AWS Outposts</td><td>Runs AWS infrastructure and services in your own data center.</td><td>Lesson 267.2, section 1.13</td></tr>
       <tr><td>VMware Cloud on AWS</td><td>Runs VMware software on AWS infrastructure, so VMware workloads move without re-architecting.</td><td>Section 3.2.1</td></tr>
     </tbody>
   </table></div>
@@ -592,7 +590,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>3.3 Overview of CapEx and OpEx</h2>
   <div class="tw"><table>
-    <thead><tr><th></th><th>CapEx (capital expenditure)</th><th>OpEx (operational expenditure)</th></tr></thead>
+    <thead><tr><th scope="col">Aspect</th><th scope="col">CapEx (capital expenditure)</th><th scope="col">OpEx (operational expenditure)</th></tr></thead>
     <tbody>
       <tr><td>Definition</td><td>Upfront investment in physical assets or infrastructure. This is the traditional model for on-premises IT.</td><td>Ongoing, day-to-day costs to run services and resources. This is the model that cloud environments such as AWS and Azure mainly use.</td></tr>
       <tr><td>Examples</td><td>Buying servers and networking equipment, setting up data centers, and buying perpetual software licenses.</td><td>Monthly payments for virtual machines or storage, subscription fees for SaaS tools, billing by usage (compute hours, bandwidth), and support and monitoring costs.</td></tr>
@@ -623,7 +621,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <div class="qbox">
     <h2>3.5 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A bank must keep its core records in its own data center. It wants to run a customer analytics application on AWS and needs a dedicated private network connection that does not use the public internet. Which AWS service should the bank use? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> AWS Site-to-Site VPN.</li>
@@ -635,7 +632,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <summary>Show Answer and Explanation</summary>
       <p><strong>Correct answer: B.</strong> A dedicated private connection between an on-premises data center and AWS is the purpose of AWS Direct Connect.</p>
 <div class="tw"><table>
-    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
+    <thead><tr><th scope="col">Option</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead>
     <tbody>
       <tr><td>A</td><td>Incorrect</td><td>A Site-to-Site VPN uses encrypted tunnels over the public internet, so it is not a dedicated private connection.</td></tr>
       <tr><td>B</td><td>Correct</td><td>AWS Direct Connect provides a dedicated private network connection to AWS.</td></tr>
@@ -680,7 +677,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
 
   <h2>4.1 The Four Phases of Application Migration</h2>
   <div class="tw"><table>
-    <thead><tr><th>Phase</th><th>What happens</th></tr></thead>
+    <thead><tr><th scope="col">Phase</th><th scope="col">What happens</th></tr></thead>
     <tbody>
       <tr><td><strong>1. Discovery and Assessment</strong></td><td>Inventory the legacy workloads, map their dependencies, and calculate the total cost of ownership (TCO).</td></tr>
       <tr><td><strong>2. Strategy and Design</strong></td><td>Select a migration strategy (the 7 Rs, in the next section) and design the landing zone.</td></tr>
@@ -701,7 +698,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
     <li>AWS describes <strong>seven</strong> migration strategies for moving applications to the AWS Cloud. They are known as the <strong>7 Rs</strong>: retire, retain, rehost, relocate, repurchase, replatform, and refactor or re-architect.</li>
   </ul>
   <div class="tw"><table>
-    <thead><tr><th>Strategy</th><th>What it means</th><th>Example</th></tr></thead>
+    <thead><tr><th scope="col">Strategy</th><th scope="col">What it means</th><th scope="col">Example</th></tr></thead>
     <tbody>
       <tr><td><strong>Retire</strong></td><td>Decommission or archive applications that you no longer need.</td><td>Shut down an application that almost nobody uses.</td></tr>
       <tr><td><strong>Retain</strong></td><td>Keep the application in the source environment, and revisit later.</td><td>Keep a system on premises because of data residency rules or a dependency.</td></tr>
@@ -722,7 +719,6 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
   </ul>
   <div class="qbox">
     <h2>4.4 Exam-Style Question</h2>
-    <p class="origin">Written for this course.</p>
     <p><strong>Scenario:</strong> A company moves its on-premises MySQL database to Amazon RDS for MySQL. The application code does not change, and the company no longer patches the database server. Which migration strategy does this describe? Which solution meets the requirements?</p>
     <ul class="opts">
       <li><strong>A.</strong> Rehost.</li>
@@ -734,7 +730,7 @@ code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;backgrou
       <summary>Show Answer and Explanation</summary>
       <p><strong>Correct answer: B.</strong> The company keeps the application and its architecture, and adds a managed database service. That small optimization is replatforming.</p>
 <div class="tw"><table>
-    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
+    <thead><tr><th scope="col">Option</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead>
     <tbody>
       <tr><td>A</td><td>Incorrect</td><td>Rehost moves the database to the cloud unchanged, for example onto a self-managed EC2 server.</td></tr>
       <tr><td>B</td><td>Correct</td><td>Replatform moves the workload and introduces an optimization, here a managed database, without changing the core architecture.</td></tr>

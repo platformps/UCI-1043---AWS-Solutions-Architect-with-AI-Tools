@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 299.2 - Amazon Bedrock</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+    --page-bg: #ffffff;
+    --text: #1c2733;
+    --muted: #4f5b67;
+    --rule: #d5dce3;
+    --card: #f4f7fa;
+    --card-border: #ccd3da;
+    --hover: #ccd3da;
+    --h1: #611940;
+    --h3: #7a2455;
+    --link: #611940;
+    --code-bg: #f5f7f9;
+    --table-alt: #f6f8fa;
+    --problem-bg: #ffeef7;
+    --problem-bar: #611940;
+    --warn-bg: #fdf3e7;
+    --warn-bar: #c26a00;
+    --exam-bg: #eaf6ee;
+    --exam-bar: #2e7d4f;
+    --tip-bg: #e5fe77;
+    --tip-bar: #7a8f00;
+    --q-bg: #f7eef3;
+    --q-border: #611940;
+    --svg-box: #f7eef3;
+    --svg-stroke: #611940;
+    --svg-hot: #d9f6fd;
+    --svg-hot-stroke: #611940;
+    --focus: #611940;
+    --h2: #000000;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --page-bg: #12171c; --text: #e6ebf0; --muted: #aeb9c4; --rule: #34414d;
+      --card: #1a222a; --card-border: #3a4855; --hover: #2a3541;
+      --h1: #f0b8d6; --h3: #f5c8df; --link: #f0b8d6; --code-bg: #1d262f; --table-alt: #171e25;
+      --problem-bg: #35182b; --problem-bar: #b5568a; --warn-bg: #35280f; --warn-bar: #e08a00;
+      --exam-bg: #12301e; --exam-bar: #4caf78; --q-bg: #2a1824; --q-border: #b5568a;
+      --svg-box: #2e1a28; --svg-stroke: #f0b8d6; --svg-hot: #123845; --svg-hot-stroke: #71e2fd;
+      --focus: #71e2fd;
+      --h2: #ffffff;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #12171c; --text: #e6ebf0; --muted: #aeb9c4; --rule: #34414d;
+    --card: #1a222a; --card-border: #3a4855; --hover: #2a3541;
+    --h1: #f0b8d6; --h3: #f5c8df; --link: #f0b8d6; --code-bg: #1d262f; --table-alt: #171e25;
+    --problem-bg: #35182b; --problem-bar: #b5568a; --warn-bg: #35280f; --warn-bar: #e08a00;
+    --exam-bg: #12301e; --exam-bar: #4caf78; --q-bg: #2a1824; --q-border: #b5568a;
+    --svg-box: #2e1a28; --svg-stroke: #f0b8d6; --svg-hot: #123845; --svg-hot-stroke: #71e2fd;
+    --focus: #71e2fd;
+    --h2: #ffffff;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: inherit; line-height: 1.5; }
+  body {
+    margin: 0; background: var(--page-bg); color: var(--text);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 17px;
+  }
+  .layout { display: flex; align-items: flex-start; max-width: 1280px; margin: 0 auto; padding: 28px 20px 60px; }
+  .side-wrap { width: 270px; flex: none; margin-right: 28px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); max-height: calc(100vh - 32px); overflow-y: auto; }
+  .sidebar { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px; }
+  .tab-btn {
+    display: block; width: 100%; text-align: left; background: none; border: none;
+    border-left: 5px solid transparent; border-radius: 6px; padding: 10px 12px; margin: 0 0 2px;
+    font: inherit; font-size: 15px; color: var(--text); cursor: pointer;
+  }
+  .tab-btn:hover { background: var(--hover); }
+  .tab-btn[aria-selected="true"] { background: #611940; color: #ffffff; font-weight: 700; border-left-color: #71E2FD; }
+  .tab-btn:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible, .panel:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .content { flex: 1; min-width: 0; max-width: 900px; }
+  .brand { display: inline-block; background: #ffffff; padding: 10px 16px; border-radius: 8px; margin: 0 0 14px; }
+  .brand img { display: block; width: 230px; max-width: 100%; height: auto; }
+  .page-title { color: var(--h2); font-size: 2.8rem; font-weight: 700; margin: 0 0 8px; }
+  .page-sub { color: var(--muted); font-size: 1.05rem; margin: 0 0 26px; max-width: 70ch; }
+  .js .panel { display: none; }
+  .js .panel.active { display: block; }
+  .panel { margin-bottom: 40px; }
+  .js .panel { margin-bottom: 0; }
+  .panel h1 { color: var(--h1); font-size: 2.35rem; font-weight: 700; margin: 6px 0 12px; }
+  h2 { color: var(--h2); font-size: 35px; font-weight: 700; margin: 34px 0 10px; }
+  h3 { color: var(--h3); font-size: 1.45rem; font-weight: 700; margin: 24px 0 8px; }
+  h4 { color: var(--h3); font-size: 1.15rem; font-weight: 700; margin: 18px 0 6px; }
+  p { margin: 0 0 14px; max-width: 76ch; }
+  ul, ol { margin: 0 0 16px; padding-left: 26px; max-width: 76ch; }
+  li { margin-bottom: 6px; }
+  a { color: var(--link); }
+  code { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 0.88em; }
+  pre.flowcode { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 14.5px; overflow-x: auto; margin: 6px 0 18px; white-space: pre; }
+  .table-scroll { overflow-x: auto; margin: 6px 0 22px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  th, td { border: 1px solid var(--rule); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #611940; color: #ffffff; font-weight: 600; border-color: #611940; }
+  tbody tr:nth-child(even) { background: var(--table-alt); }
+  .wide table { min-width: 860px; }
+  .callout { border-left: 5px solid; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 22px 0; max-width: 880px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout .label { font-weight: 700; display: block; margin-bottom: 6px; }
+  .tip { background: var(--tip-bg); border-color: var(--tip-bar); color: #1c2733; }
+  .tip a { color: #611940; }
+  .warn { background: var(--warn-bg); border-color: var(--warn-bar); }
+  .exam { background: var(--exam-bg); border-color: var(--exam-bar); }
+  .problem { border-left: 6px solid var(--problem-bar); background: var(--problem-bg); border-radius: 0 12px 12px 0; padding: 22px 25px; margin: 28px 0; }
+  .problem h2.ps-heading { font-size: 1.35rem; margin: 0 0 8px; }
+  .problem p:last-child { margin-bottom: 0; }
+  .overview-box { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 24px 14px; margin: 0 0 24px; }
+  .overview-box h2 { margin-top: 20px; }
+  figure.diagram { margin: 14px 0 26px; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 14px 8px; overflow-x: auto; background: var(--card); }
+  figure.diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  figure.diagram figcaption { color: var(--muted); font-size: 14.5px; padding: 8px 4px 6px; }
+  .s-box { fill: var(--svg-box); stroke: var(--svg-stroke); stroke-width: 1.5; }
+  .s-hot { fill: var(--svg-hot); stroke: var(--svg-hot-stroke); stroke-width: 1.5; }
+  .s-line { stroke: var(--svg-stroke); stroke-width: 2; fill: none; }
+  .s-mark { fill: var(--svg-stroke); }
+  .s-t { fill: var(--text); font-size: 14.5px; }
+  .s-b { fill: var(--text); font-size: 15px; font-weight: 700; }
+  .s-m { fill: var(--muted); font-size: 13.5px; }
+  .exam-question { background: var(--q-bg); border: 2px solid var(--q-border); border-radius: 8px; padding: 16px 22px; margin: 22px 0; max-width: 880px; }
+  .exam-question .label { font-weight: 700; margin-bottom: 2px; }
+  .exam-question .note { color: var(--muted); font-size: 14.5px; }
+  .exam-question details { border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 10px; }
+  .exam-question summary, .kc-list summary { cursor: pointer; font-weight: 700; color: var(--link); }
+  .lab-box { border: 2px dashed #333333; background: #fdf3d7; color: #1c2733; border-radius: 4px; padding: 20px 24px 18px; margin: 30px 0 0; max-width: 880px; }
+  .lab-box .lab-title { text-align: center; color: #611940; font-size: 1.9rem; font-weight: 700; margin: 0 0 16px; }
+  .lab-box .lab-sub { color: #611940; font-weight: 700; font-size: 1.2rem; margin: 0 0 6px; }
+  .lab-box a.lab-link { color: #611940; font-weight: 700; text-decoration: underline; }
+  .lab-expect { border: 1.5px solid #333333; background: #ffffff; color: #1c2733; border-radius: 4px; padding: 14px 24px; margin: 0 0 26px; max-width: 880px; }
+  .lab-expect p:last-child { margin-bottom: 0; }
+  .lab-expect a { color: #611940; font-weight: 700; }
+  .resources ul { list-style: none; padding-left: 0; }
+  .rtype { display: inline-block; font-size: 13px; font-weight: 700; color: #ffffff; background: #611940; border-radius: 4px; padding: 1px 8px; margin-right: 8px; }
+  .kc-list { list-style: none; padding-left: 0; max-width: none; counter-reset: kc; }
+  .kc-list > li { counter-increment: kc; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; }
+  .kc-list .q { font-weight: 600; margin-bottom: 8px; }
+  .kc-list .q::before { content: "Question " counter(kc) ". "; color: var(--h1); }
+  .kc-list details { background: var(--exam-bg); border-left: 4px solid var(--exam-bar); border-radius: 0 6px 6px 0; padding: 10px 14px; }
+  .kc-list details p:first-of-type { margin-top: 10px; }
+  .panel-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .panel-nav button { background: var(--card); border: 1px solid var(--card-border); border-radius: 6px; padding: 10px 16px; font: inherit; font-size: 15px; font-weight: 600; color: var(--link); cursor: pointer; max-width: 48%; text-align: left; }
+  .panel-nav button:hover { background: var(--hover); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--rule); color: var(--muted); font-size: 14.5px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 900px) {
+    .layout { display: block; padding: 16px 14px 50px; }
+    .side-wrap { width: 100%; margin: 0 0 24px; position: static; max-height: none; overflow: visible; }
+    .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .tab-btn { margin: 0; }
+    h2 { font-size: 1.4rem; }
+    .page-title { font-size: 2.15rem; }
+    .panel h1 { font-size: 1.85rem; }
+    h3 { font-size: 1.28rem; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .sidebar { grid-template-columns: 1fr; }
+    .lab-box { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <nav class="side-wrap" aria-label="Lesson navigation">
+    <div class="sidebar" role="tablist" aria-orientation="vertical" aria-label="Lesson tabs">
+      <button class="tab-btn" role="tab" id="tab-0" aria-controls="overview" aria-selected="true" tabindex="0">Overview and Objectives</button>
+      <button class="tab-btn" role="tab" id="tab-1" aria-controls="intro" aria-selected="false" tabindex="-1">1. Introduction to Amazon Bedrock</button>
+      <button class="tab-btn" role="tab" id="tab-2" aria-controls="models" aria-selected="false" tabindex="-1">2. Models and APIs</button>
+      <button class="tab-btn" role="tab" id="tab-3" aria-controls="rag" aria-selected="false" tabindex="-1">3. Grounding With Knowledge Bases</button>
+      <button class="tab-btn" role="tab" id="tab-4" aria-controls="safe" aria-selected="false" tabindex="-1">4. Guardrails and Agents</button>
+      <button class="tab-btn" role="tab" id="tab-5" aria-controls="arch" aria-selected="false" tabindex="-1">5. Customization, Architecture, and Cost</button>
+      <button class="tab-btn" role="tab" id="tab-6" aria-controls="comparison" aria-selected="false" tabindex="-1">6. Comparison and Scenarios</button>
+      <button class="tab-btn" role="tab" id="tab-7" aria-controls="knowledge-check" aria-selected="false" tabindex="-1">7. Knowledge Check</button>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="brand"><img src="data:image/webp;base64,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" alt="Per Scholas logo." width="230" height="33"></div>
+    <h1 class="page-title" style="border:none;padding:0;">Amazon Bedrock</h1>
+    <p class="page-sub">How Amazon Bedrock builds generative AI applications with foundation models: models and APIs, Knowledge Bases for retrieval augmented generation, Guardrails, AgentCore for agents, and the customization, architecture, and cost of a Bedrock solution.</p>
+    <div class="sr-only" id="live" aria-live="polite"></div>
+
+<section class="panel active" id="overview" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+
+  <div class="overview-box">
+    <h2>Lesson Overview</h2>
+    <p>Amazon Bedrock is a fully managed, serverless service for building generative artificial intelligence (AI) applications with foundation models (FMs). You reach models from several AI companies through one managed application programming interface (API), so you run no servers and train no model. Around the models, Bedrock adds Knowledge Bases, which ground answers in your own data, Guardrails, which add safeguards, and Amazon Bedrock AgentCore, which runs AI agents. This lesson follows FlashCart Inc., a fictional online marketplace that wants to draft product descriptions and to answer shopper questions with generative AI. In this lesson, you will study:</p>
+    <ul>
+      <li><strong>Introduction to Amazon Bedrock:</strong> what generative AI and foundation models are, what Bedrock does, and when to choose it over the other AWS AI services.</li>
+      <li><strong>Models and APIs:</strong> how to choose a model, the ways to call Bedrock, inference settings, streaming, and cross-Region inference.</li>
+      <li><strong>Grounding With Knowledge Bases:</strong> retrieval augmented generation (RAG), and how a knowledge base works.</li>
+      <li><strong>Guardrails and Agents:</strong> safeguards for model input and output, and what AgentCore adds for agents in production.</li>
+      <li><strong>Customization, Architecture, and Cost:</strong> the ladder from prompts to custom models, a support assistant design, and the pricing model.</li>
+      <li><strong>Comparison and Scenarios:</strong> how Bedrock compares with the pre-trained services and with Amazon SageMaker AI, and an SAA-C03 cheat sheet.</li>
+      <li><strong>Knowledge Check:</strong> open-ended questions with model answers.</li>
+    </ul>
+  </div>
+
+  <div class="overview-box">
+    <h2>Learning Objectives</h2>
+    <p>At the end of this lesson, learners will be able to:</p>
+    <ol>
+      <li>Define generative AI, foundation models, prompts, and tokens, and state where Amazon Bedrock fits among the AWS AI services.</li>
+      <li>Describe how Bedrock gives access to many foundation models through one managed API.</li>
+      <li>Choose a model and an API for a use case.</li>
+      <li>Explain how retrieval augmented generation with Knowledge Bases grounds answers in your data.</li>
+      <li>Apply Guardrails to the input and the output of a model.</li>
+      <li>Describe what AgentCore adds for running AI agents in production.</li>
+      <li>Choose between prompt engineering, RAG, and model customization, and between Bedrock and SageMaker AI.</li>
+      <li>Design a Bedrock architecture, and control its cost.</li>
+    </ol>
+  </div>
+
+  <div class="overview-box">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#intro">Introduction to Amazon Bedrock</a></li>
+      <li><a href="#models">Models and APIs</a></li>
+      <li><a href="#rag">Grounding With Knowledge Bases</a></li>
+      <li><a href="#safe">Guardrails and Agents</a></li>
+      <li><a href="#arch">Customization, Architecture, and Cost</a></li>
+      <li><a href="#comparison">Comparison and Scenarios</a></li>
+      <li><a href="#knowledge-check">Knowledge Check</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="panel" id="intro" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+  <h1>1. Introduction to Amazon Bedrock</h1>
+
+  <div class="problem">
+    <h2 class="ps-heading">Problem Statement</h2>
+    <p>FlashCart Inc. has 40,000 product listings with short, uneven descriptions, and it wants drafts that match the brand voice in several languages. The support team also wants an assistant that answers shopper questions from the return policy and the catalog, and the buying team wants long supplier emails summarized.</p>
+    <p>The team has no machine learning engineers, and it does not want to host or train a model. The engineering manager has heard about large language models, but she does not know how they differ from the pre-trained services in this module, or from Amazon SageMaker AI.</p>
+    <p>She also asks how the service is billed, and which model to use.</p>
+    <p><strong>Your challenge:</strong> Advise the manager. Your answer should:</p>
+    <ul>
+      <li>Explain what a foundation model is, and what Amazon Bedrock does.</li>
+      <li>Say how Bedrock differs from a pre-trained AI service and from SageMaker AI.</li>
+      <li>Name the main parts that Bedrock adds around the models.</li>
+      </ul>
+  </div>
+
+  <h2>1.1 Generative AI and Foundation Models</h2>
+  <ul>
+    <li><strong>Generative AI</strong> creates new content, such as text, images, code, and summaries, from an instruction that you give it.</li>
+    <li>A <strong>foundation model</strong> (FM) is a very large model that was trained on broad data, so it can do many tasks without a new model for each one.</li>
+    <li>A <strong>prompt</strong> is the instruction and the context that you send to the model.</li>
+    <li>A <strong>token</strong> is a small piece of text, such as a word or part of a word. Models read and write tokens, and Bedrock bills by the number of tokens for text models.</li>
+    <li>The <strong>context window</strong> is how much text a model can take into account in one request. Some current models in Bedrock have context windows of 500,000 tokens or more.</li>
+    <li>A model can sound sure and still be wrong. This is called a hallucination, and the rest of this lesson shows how to reduce it.</li>
+  </ul>
+
+  <h2>1.2 What Amazon Bedrock Is</h2>
+  <figure class="diagram">
+    <svg viewBox="0 0 720 300" role="img" aria-labelledby="t1a d1a" xmlns="http://www.w3.org/2000/svg">
+      <title id="t1a">Amazon Bedrock at a glance</title>
+      <desc id="d1a">Your application calls Amazon Bedrock through one managed API. Bedrock gives access to foundation models from several providers, including Amazon Nova, Anthropic Claude, and OpenAI models. Around the models, Bedrock offers Knowledge Bases for retrieval augmented generation, Guardrails for safeguards, AgentCore for running agents, and model customization.</desc>
+      <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
+      <rect x="15" y="110" width="150" height="80" rx="8" class="s-box"/>
+      <text x="90" y="142" text-anchor="middle" class="s-b">Your application</text>
+      <text x="90" y="166" text-anchor="middle" class="s-m">or AWS Lambda</text>
+      <rect x="215" y="20" width="290" height="260" rx="8" class="s-hot"/>
+      <text x="360" y="50" text-anchor="middle" class="s-b">Amazon Bedrock</text>
+      <text x="360" y="72" text-anchor="middle" class="s-m">one managed, serverless API</text>
+      <rect x="235" y="92" width="250" height="36" rx="8" class="s-box"/>
+      <text x="360" y="116" text-anchor="middle" class="s-b">Foundation models</text>
+      <rect x="235" y="136" width="250" height="36" rx="8" class="s-box"/>
+      <text x="360" y="160" text-anchor="middle" class="s-b">Knowledge Bases (RAG)</text>
+      <rect x="235" y="180" width="250" height="36" rx="8" class="s-box"/>
+      <text x="360" y="204" text-anchor="middle" class="s-b">Guardrails</text>
+      <rect x="235" y="224" width="250" height="36" rx="8" class="s-box"/>
+      <text x="360" y="248" text-anchor="middle" class="s-b">AgentCore and customization</text>
+      <rect x="555" y="20" width="155" height="260" rx="8" class="s-box"/>
+      <text x="632" y="50" text-anchor="middle" class="s-b">Model providers</text>
+      <text x="632" y="86" text-anchor="middle" class="s-m">Amazon Nova</text>
+      <text x="632" y="112" text-anchor="middle" class="s-m">Anthropic Claude</text>
+      <text x="632" y="138" text-anchor="middle" class="s-m">OpenAI</text>
+      <text x="632" y="164" text-anchor="middle" class="s-m">DeepSeek</text>
+      <text x="632" y="190" text-anchor="middle" class="s-m">xAI</text>
+      <text x="632" y="216" text-anchor="middle" class="s-m">and others</text>
+      <line x1="167" y1="150" x2="213" y2="150" class="s-line" marker-end="url(#ar1)"/>
+      <line x1="507" y1="150" x2="553" y2="150" class="s-line" marker-end="url(#ar1)"/>
+    </svg>
+    <figcaption>Image 1a — Amazon Bedrock at a glance. (Original diagram for this course.)</figcaption>
+  </figure>
+  <ul>
+    <li>Amazon Bedrock is a fully managed service that provides secure, enterprise-grade access to high-performing foundation models from leading AI companies, so you can build and scale generative AI applications.</li>
+    <li>It is serverless. You do not deploy or manage the servers that run the models.</li>
+    <li>It supports more than 100 foundation models from providers that include Amazon (Amazon Nova), Anthropic (Claude), DeepSeek, Moonshot AI, MiniMax, OpenAI, and xAI. Which models you can use depends on the Region.</li>
+    <li>Amazon Bedrock Marketplace lets you discover, test, and use more than 100 other publicly available and proprietary models.</li>
+    <li>You reach the models through the Amazon Bedrock console, the AWS SDKs, and the <code>bedrock-runtime</code> endpoint, which AWS recommends for new applications.</li>
+    <li>Around the models, Bedrock adds Knowledge Bases for retrieval augmented generation, Guardrails for safeguards, AgentCore for agents, and tools for model customization and evaluation.</li>
+  </ul>
+
+  <h2>1.3 Where Bedrock Fits</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Pre-trained AI service</th><th scope="col">Amazon Bedrock</th><th scope="col">Amazon SageMaker AI</th></tr></thead>
+    <tbody>
+      <tr><td><strong>What it is</strong></td><td>An API for one task, such as image analysis or translation.</td><td>A managed platform to build generative AI applications and agents with foundation models.</td><td>A platform to build, train, and deploy your own models.</td></tr>
+      <tr><td><strong>What you provide</strong></td><td>Your input, such as an image.</td><td>A prompt, and optionally your own data for grounding.</td><td>Training data, and the choice of algorithm and infrastructure.</td></tr>
+      <tr><td><strong>ML expertise</strong></td><td>None.</td><td>A basic level to use pre-trained models.</td><td>More for training jobs. Guided tools exist for simpler customization.</td></tr>
+      <tr><td><strong>You pay</strong></td><td>Per request, page, image, or character.</td><td>Per token of model input and output, with other features priced separately.</td><td>For compute resources, and per token for serverless customization.</td></tr>
+      <tr><td><strong>Best when</strong></td><td>The task matches the service.</td><td>You want generative AI with the least infrastructure work.</td><td>You need maximum control over training and deployment.</td></tr>
+      </tbody>
+  </table></div>
+  <p>A common path is to start with Bedrock, with prompt engineering and RAG, and to move to SageMaker AI when you need more customization. The two services can also work together: a model that you trained or customized in SageMaker AI can be imported into Bedrock for serverless inference.</p>
+
+  <h2>1.4 Common Use Cases</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">Use case</th><th scope="col">What the model does</th><th scope="col">FlashCart example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Text generation</strong></td><td>Writes drafts, descriptions, and replies.</td><td>Draft product descriptions in the brand voice, in several languages.</td></tr>
+      <tr><td><strong>Summarization</strong></td><td>Condenses long text.</td><td>Summarize long supplier emails for the buying team.</td></tr>
+      <tr><td><strong>Conversational assistants</strong></td><td>Answers questions in a chat.</td><td>A support assistant on the website.</td></tr>
+      <tr><td><strong>Retrieval augmented generation</strong></td><td>Answers from your own documents.</td><td>Answer return-policy questions from the policy pages.</td></tr>
+      <tr><td><strong>Image generation</strong></td><td>Creates images from text.</td><td>Draft lifestyle images for a campaign.</td></tr>
+      <tr><td><strong>Embeddings</strong></td><td>Turns text into vectors for search.</td><td>Find similar products by meaning.</td></tr>
+      <tr><td><strong>AI agents</strong></td><td>Plans steps and calls tools.</td><td>Check an order and start a return.</td></tr>
+      </tbody>
+  </table></div>
+
+  <div class="callout warn">
+    <span class="label">Exam trap</span>
+    <p>Bedrock is not a pre-trained task API, so you write prompts and you choose a model. Also, a model can state wrong facts with confidence, so do not rely on a prompt alone for answers about your own policies: ground the model with Knowledge Bases and add Guardrails. And Bedrock is not the place to train a model from scratch. For that, use Amazon SageMaker AI.</p>
+  </div>
+  <div class="callout tip">
+    <span class="label">Memory hook</span>
+    <p>Bedrock lends you the model. SageMaker AI lets you build one.</p>
+  </div>
+  <div class="callout exam">
+    <span class="label">SAA-C03 Keyword Triggers</span>
+    <p><strong>Trigger 1:</strong> “Build a generative AI application with foundation models, with no servers to manage”<br>→ Amazon Bedrock</p>
+    <p><strong>Trigger 2:</strong> “Use models from several providers through one managed API”<br>→ Amazon Bedrock</p>
+    <p><strong>Trigger 3:</strong> “Train a model from scratch with full control”<br>→ Amazon SageMaker AI</p>
+    <p><strong>Trigger 4:</strong> “Add image analysis with no prompts and no model choice”<br>→ A pre-trained AI service, such as Amazon Rekognition</p>
+    </div>
+
+  <div class="exam-question">
+    <p class="label">Exam-Style Question</p>
+    <p class="note">This is not an AWS exam question.</p>
+    <p><strong>Scenario:</strong> A company wants to build a text summarization feature with an existing foundation model. It has no ML experts and does not want to manage servers. Which service fits best?</p>
+    <ol type="A">
+      <li>Amazon Bedrock.</li>
+      <li>A model that the team trains from scratch on Amazon SageMaker AI.</li>
+      <li>Amazon Rekognition.</li>
+      <li>Amazon Polly.</li>
+      </ol>
+    <details>
+      <summary>Show the answer</summary>
+      <p><strong>Correct answer: A.</strong> Bedrock is a serverless platform that gives access to foundation models through a managed API, so the team writes a prompt and gets a summary.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>Correct. Bedrock is made for building with foundation models.</td></tr>
+          <tr><td>B</td><td>Wrong. It works, but it needs training data, ML expertise, and more effort for a task that foundation models already do.</td></tr>
+          <tr><td>C</td><td>Wrong. Rekognition analyzes images and video.</td></tr>
+          <tr><td>D</td><td>Wrong. Polly converts text to speech. It does not summarize.</td></tr>
+          </tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <div class="resources">
+    <h2>1.5 Useful Resources</h2>
+    <ul>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html" target="_blank" rel="noopener">What Is Amazon Bedrock?</a></li>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html" target="_blank" rel="noopener">Amazon Bedrock or Amazon SageMaker AI?</a></li>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/decision-guides/latest/generative-ai-on-aws-how-to-choose/guide.html" target="_blank" rel="noopener">Generative AI on AWS: How to Choose</a></li>
+      <li><span class="rtype">AWS</span><a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener">Amazon Bedrock Pricing</a></li>
+      </ul>
+  </div>
+</section>
+
+<section class="panel" id="models" role="tabpanel" aria-labelledby="tab-2" tabindex="0">
+  <h1>2. Models and APIs</h1>
+
+  <div class="problem">
+    <h2 class="ps-heading">Problem Statement</h2>
+    <p>FlashCart’s first prototype uses one large model for everything. It is slow and expensive for simple jobs, such as tagging a title, and the team is afraid that a change of model will mean a rewrite. The chat window also feels slow, because the user sees nothing until the whole answer is ready.</p>
+    <p>During a sale, requests are rejected for lack of capacity. A developer also has an application that was written for another provider’s API, and she wants to try the same application on Bedrock.</p>
+    <p>The architect must explain how to choose and to call models.</p>
+    <p><strong>Your challenge:</strong> Advise the team. Your answer should:</p>
+    <ul>
+      <li>Name the factors for choosing a model, and how to compare models.</li>
+      <li>Describe the ways to call Bedrock, and how to switch models with little change.</li>
+      <li>Explain streaming, and how to get more throughput.</li>
+      </ul>
+  </div>
+
+  <h2>2.1 Choosing a Model</h2>
+  <ul>
+    <li><strong>Task and modality:</strong> text, images, or embeddings.</li>
+    <li><strong>Quality:</strong> a larger model usually does harder reasoning better.</li>
+    <li><strong>Context window:</strong> how much text the model can take in one request.</li>
+    <li><strong>Speed and cost:</strong> smaller models answer faster and cost less per token. The cost of different models can differ by more than an order of magnitude.</li>
+    <li><strong>Availability:</strong> provider availability varies by Region, and models have a lifecycle, so check the model list for the Region that you use.</li>
+    <li>Do not guess. Bedrock has model evaluation features that help you compare models on your own prompts. A common approach is to start with a capable model, and to move simple tasks to a smaller one.</li>
+  </ul>
+
+  <h2>2.2 Ways to Call Bedrock</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">API</th><th scope="col">What it is</th><th scope="col">Use it when</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Converse</strong></td><td>A consistent request and response format for the models that support it, with messages, tool use, and streaming.</td><td>You want code that works across models. To change the model, you change the model ID.</td></tr>
+      <tr><td><strong>InvokeModel</strong></td><td>A call that sends the request body in the format that the chosen model expects.</td><td>You need a model-specific feature, or you already have the provider’s request format.</td></tr>
+      <tr><td><strong>Responses and Chat Completions</strong></td><td>OpenAI-compatible endpoints on the <code>bedrock-runtime</code> endpoint.</td><td>You are migrating an application that uses the OpenAI SDK. You change the base URL and the API key.</td></tr>
+      <tr><td><strong>Messages API</strong></td><td>A compatible endpoint for the Anthropic SDK.</td><td>You are moving an application that uses the Anthropic SDK.</td></tr>
+      </tbody>
+  </table></div>
+  <figure class="diagram">
+    <svg viewBox="0 0 720 270" role="img" aria-labelledby="t2a d2a" xmlns="http://www.w3.org/2000/svg">
+      <title id="t2a">One request format for many models</title>
+      <desc id="d2a">An application sends a Converse request that has a model ID and a list of messages. Amazon Bedrock routes the request to the model that the model ID names, such as an Amazon Nova model, a Claude model, or another provider’s model, and returns the response in the same format. To change the model, you change the model ID.</desc>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
+      <rect x="15" y="85" width="160" height="100" rx="8" class="s-box"/>
+      <text x="95" y="125" text-anchor="middle" class="s-b">Your application</text>
+      <text x="95" y="149" text-anchor="middle" class="s-m">modelId and</text>
+      <text x="95" y="167" text-anchor="middle" class="s-m">messages</text>
+      <rect x="235" y="85" width="200" height="100" rx="8" class="s-hot"/>
+      <text x="335" y="125" text-anchor="middle" class="s-b">Bedrock Converse</text>
+      <text x="335" y="149" text-anchor="middle" class="s-m">one request format</text>
+      <text x="335" y="167" text-anchor="middle" class="s-m">one response format</text>
+      <rect x="500" y="15" width="210" height="62" rx="8" class="s-box"/>
+      <text x="605" y="42" text-anchor="middle" class="s-b">Amazon Nova model</text>
+      <text x="605" y="62" text-anchor="middle" class="s-m">modelId A</text>
+      <rect x="500" y="104" width="210" height="62" rx="8" class="s-box"/>
+      <text x="605" y="131" text-anchor="middle" class="s-b">Claude model</text>
+      <text x="605" y="151" text-anchor="middle" class="s-m">modelId B</text>
+      <rect x="500" y="193" width="210" height="62" rx="8" class="s-box"/>
+      <text x="605" y="220" text-anchor="middle" class="s-b">Another model</text>
+      <text x="605" y="240" text-anchor="middle" class="s-m">modelId C</text>
+      <line x1="177" y1="135" x2="233" y2="135" class="s-line" marker-end="url(#ar2)"/>
+      <line x1="437" y1="120" x2="498" y2="50" class="s-line" marker-end="url(#ar2)"/>
+      <line x1="437" y1="135" x2="498" y2="135" class="s-line" marker-end="url(#ar2)"/>
+      <line x1="437" y1="150" x2="498" y2="222" class="s-line" marker-end="url(#ar2)"/>
+    </svg>
+    <figcaption>Image 2a — The same Converse request works with different models. (Original diagram for this course.)</figcaption>
+  </figure>
+  <ul>
+    <li>For new applications, AWS recommends the <code>bedrock-runtime</code> endpoint.</li>
+    <li>You do not need an account or a key with each model provider. AWS Identity and Access Management (IAM) controls who can call which model.</li>
+  </ul>
+
+  <h2>2.3 Inference Settings and Streaming</h2>
+  <ul>
+    <li><strong>Maximum tokens</strong> limits the length of the answer, which also limits its cost.</li>
+    <li><strong>Temperature</strong> controls how random the answer is. A low value gives more consistent answers, and a high value gives more varied ones. Use a low value for facts and a higher one for creative drafts.</li>
+    <li><strong>Streaming</strong> returns the answer piece by piece as the model writes it, so the user starts reading at once. Use it for chat.</li>
+  </ul>
+
+  <h2>2.4 Cross-Region Inference</h2>
+  <ul>
+    <li>Cross-Region inference sends a request to a Region that has capacity, so that you get higher throughput. AWS says that it can also lower the per-token cost.</li>
+    <li>There are Global and Geo options. A Geo option keeps the requests inside a geography, for example the United States.</li>
+    <li>Use it for traffic spikes, and check that the Regions that it uses are allowed by your data rules.</li>
+  </ul>
+
+  <h2>2.5 Embeddings and Other Models</h2>
+  <ul>
+    <li>An <strong>embedding</strong> model turns text into a list of numbers, called a vector, that captures its meaning. Texts with similar meaning have nearby vectors, which makes search by meaning possible.</li>
+    <li>Embeddings are the base of Knowledge Bases (tab 3).</li>
+    <li>Bedrock also offers image generation models.</li>
+  </ul>
+
+  <div class="callout warn">
+    <span class="label">Exam trap</span>
+    <p>Do not hard-code one model into every call. With Converse, a change of model is a change of the model ID, so you can test a cheaper model for simple tasks. Also remember that a larger model is not always better: it costs more and answers slower, so match the model to the task. And not every model is in every Region.</p>
+  </div>
+  <div class="callout tip">
+    <span class="label">Memory hook</span>
+    <p>Converse is the universal plug. The model ID is the appliance.</p>
+  </div>
+  <div class="callout exam">
+    <span class="label">SAA-C03 Keyword Triggers</span>
+    <p><strong>Trigger 1:</strong> “One request format that works across models”<br>→ The Converse API</p>
+    <p><strong>Trigger 2:</strong> “Migrate an application that uses the OpenAI SDK”<br>→ The OpenAI-compatible Responses or Chat Completions endpoint on bedrock-runtime</p>
+    <p><strong>Trigger 3:</strong> “Show the answer to the user as it is written”<br>→ Streaming</p>
+    <p><strong>Trigger 4:</strong> “Higher throughput during a traffic spike”<br>→ Cross-Region inference</p>
+    </div>
+
+  <div class="exam-question">
+    <p class="label">Exam-Style Question</p>
+    <p class="note">This is not an AWS exam question.</p>
+    <p><strong>Scenario:</strong> A company wants to try several foundation models behind the same application code, and to change the model later with as little change as possible. Which approach fits best?</p>
+    <ol type="A">
+      <li>Use the Bedrock Converse API, and change the model ID.</li>
+      <li>Write a separate integration for each provider’s own API.</li>
+      <li>Host each model on its own Amazon EC2 instance.</li>
+      <li>Train a new model for each provider.</li>
+      </ol>
+    <details>
+      <summary>Show the answer</summary>
+      <p><strong>Correct answer: A.</strong> Converse gives a consistent request and response format across models, so a change of model is mostly a change of the model ID.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>Correct. Converse keeps the application code stable.</td></tr>
+          <tr><td>B</td><td>Wrong. It multiplies code and keys for no gain.</td></tr>
+          <tr><td>C</td><td>Wrong. It means managing servers, which Bedrock avoids.</td></tr>
+          <tr><td>D</td><td>Wrong. It is far more work than a different model ID.</td></tr>
+          </tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <div class="resources">
+    <h2>2.6 Useful Resources</h2>
+    <ul>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/apis.html" target="_blank" rel="noopener">Amazon Bedrock APIs and Endpoints</a></li>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/inference.html" target="_blank" rel="noopener">Making Inference Requests</a></li>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html" target="_blank" rel="noopener">Cross-Region Inference</a></li>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models.html" target="_blank" rel="noopener">Supported Foundation Models</a></li>
+      </ul>
+  </div>
+</section>
+
+<section class="panel" id="rag" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
+  <h1>3. Grounding With Knowledge Bases</h1>
+
+  <div class="problem">
+    <h2 class="ps-heading">Problem Statement</h2>
+    <p>FlashCart’s support assistant answers fast, but it invented a return window that does not exist, because the model never saw the real policy. The policy pages change every week, and the team cannot retrain a model each time. The support lead also wants every answer to show where it came from.</p>
+    <p>The documents are in Amazon S3, and some are PDFs with tables. The team asks whether to fine-tune a model on the documents or to do something else.</p>
+    <p>The architect must propose a way to ground the answers in the current documents.</p>
+    <p><strong>Your challenge:</strong> Propose the solution. Your answer should:</p>
+    <ul>
+      <li>Explain what retrieval augmented generation does, and why it reduces made-up answers.</li>
+      <li>Describe the steps that a knowledge base runs for the documents and for each question.</li>
+      <li>Say when RAG fits better than fine-tuning.</li>
+      </ul>
+  </div>
+
+  <h2>3.1 Why RAG</h2>
+  <ul>
+    <li>A foundation model knows only what it saw in training. It does not know your policies, and it may fill the gap with a guess.</li>
+    <li><strong>Retrieval augmented generation (RAG)</strong> fetches the most relevant passages from your own data before the model answers, and gives them to the model with the question. The answer is grounded in your documents.</li>
+    <li>You do not retrain anything. When a document changes, you sync the data again.</li>
+    <li>Because the passages are known, the answer can name its sources.</li>
+  </ul>
+
+  <h2>3.2 How a Knowledge Base Works</h2>
+  <figure class="diagram">
+    <svg viewBox="0 0 720 330" role="img" aria-labelledby="t3a d3a" xmlns="http://www.w3.org/2000/svg">
+      <title id="t3a">How a Bedrock knowledge base answers a question</title>
+      <desc id="d3a">Two flows. In the ingestion flow, documents in Amazon S3 are parsed, split into chunks, converted into embeddings by an embedding model, and stored in a vector store. In the question flow, the question is converted into an embedding, the most relevant chunks are retrieved from the vector store, and the foundation model receives the question together with those chunks and writes a grounded answer with sources.</desc>
+      <defs><marker id="ar3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
+      <rect x="10" y="25" width="130" height="70" rx="8" class="s-box"/>
+      <text x="75" y="53" text-anchor="middle" class="s-b">Documents</text>
+      <text x="75" y="75" text-anchor="middle" class="s-m">in Amazon S3</text>
+      <rect x="170" y="25" width="130" height="70" rx="8" class="s-box"/>
+      <text x="235" y="53" text-anchor="middle" class="s-b">Chunks</text>
+      <text x="235" y="75" text-anchor="middle" class="s-m">split and parsed</text>
+      <rect x="330" y="25" width="150" height="70" rx="8" class="s-hot"/>
+      <text x="405" y="53" text-anchor="middle" class="s-b">Embedding model</text>
+      <text x="405" y="75" text-anchor="middle" class="s-m">text to vectors</text>
+      <rect x="510" y="25" width="200" height="70" rx="8" class="s-box"/>
+      <text x="610" y="53" text-anchor="middle" class="s-b">Vector store</text>
+      <text x="610" y="75" text-anchor="middle" class="s-m">holds the embeddings</text>
+      <text x="360" y="12" text-anchor="middle" class="s-m">Ingestion: you sync the data source</text>
+      <rect x="10" y="205" width="130" height="70" rx="8" class="s-box"/>
+      <text x="75" y="233" text-anchor="middle" class="s-b">Question</text>
+      <text x="75" y="255" text-anchor="middle" class="s-m">from a shopper</text>
+      <rect x="170" y="205" width="130" height="70" rx="8" class="s-hot"/>
+      <text x="235" y="233" text-anchor="middle" class="s-b">Retrieve</text>
+      <text x="235" y="255" text-anchor="middle" class="s-m">best chunks</text>
+      <rect x="330" y="205" width="150" height="70" rx="8" class="s-hot"/>
+      <text x="405" y="233" text-anchor="middle" class="s-b">Foundation model</text>
+      <text x="405" y="255" text-anchor="middle" class="s-m">question and chunks</text>
+      <rect x="510" y="205" width="200" height="70" rx="8" class="s-box"/>
+      <text x="610" y="233" text-anchor="middle" class="s-b">Grounded answer</text>
+      <text x="610" y="255" text-anchor="middle" class="s-m">with sources</text>
+      <text x="360" y="196" text-anchor="middle" class="s-m">Question: at run time</text>
+      <line x1="142" y1="60" x2="168" y2="60" class="s-line" marker-end="url(#ar3a)"/>
+      <line x1="302" y1="60" x2="328" y2="60" class="s-line" marker-end="url(#ar3a)"/>
+      <line x1="482" y1="60" x2="508" y2="60" class="s-line" marker-end="url(#ar3a)"/>
+      <line x1="142" y1="240" x2="168" y2="240" class="s-line" marker-end="url(#ar3a)"/>
+      <line x1="302" y1="240" x2="328" y2="240" class="s-line" marker-end="url(#ar3a)"/>
+      <line x1="482" y1="240" x2="508" y2="240" class="s-line" marker-end="url(#ar3a)"/>
+      <line x1="560" y1="97" x2="262" y2="203" class="s-line" marker-end="url(#ar3a)"/>
+    </svg>
+    <figcaption>Image 3a — A knowledge base ingests documents once, and retrieves chunks for each question. (Original diagram for this course.)</figcaption>
+  </figure>
+  <ol>
+    <li><strong>Connect a data source.</strong> The most common source is an Amazon S3 bucket. Knowledge bases can also connect to sources such as Confluence, SharePoint, Salesforce, and web pages.</li>
+    <li><strong>Ingest.</strong> Bedrock parses the documents, splits them into chunks, turns each chunk into an embedding with the embedding model that you choose, and writes the vectors to a vector store, such as Amazon OpenSearch Serverless.</li>
+    <li><strong>Sync.</strong> You start a sync when the data changes. Ingestion runs asynchronously.</li>
+    <li><strong>Ask.</strong> At run time, the question is turned into an embedding, and the knowledge base retrieves the chunks that are closest in meaning.</li>
+    <li><strong>Generate.</strong> The foundation model receives the question and the chunks, and writes an answer, with citations to the sources.</li>
+  </ol>
+
+  <h2>3.3 Retrieve or RetrieveAndGenerate?</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">Operation</th><th scope="col">What it does</th><th scope="col">Use it when</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Retrieve</strong></td><td>Returns the relevant chunks, with their source and a relevance score.</td><td>You want to build your own prompt, or to use the chunks in another way.</td></tr>
+      <tr><td><strong>RetrieveAndGenerate</strong></td><td>Retrieves the chunks and calls the foundation model to write the answer in one operation.</td><td>You want a grounded answer with the least code.</td></tr>
+      </tbody>
+  </table></div>
+
+  <h2>3.4 Chunking and the Vector Store</h2>
+  <ul>
+    <li><strong>Chunking</strong> splits a document into pieces. Chunks that are too small lose context, and chunks that are too large bring in unrelated text. Bedrock offers several chunking strategies, so choose by testing on your own documents.</li>
+    <li>The <strong>vector store</strong> holds the embeddings and finds the nearest ones fast. Bedrock can create a store for you, or you can bring one that it supports.</li>
+    <li>Retrieval quality limits answer quality. If the right chunk is not retrieved, the model cannot use it.</li>
+  </ul>
+
+  <h2>3.5 RAG or Fine-Tuning?</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col"></th><th scope="col">RAG with a knowledge base</th><th scope="col">Fine-tuning a model</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Teaches the model</strong></td><td>Nothing. It gives the model the right passages at question time.</td><td>A style, a format, or a skill, from labeled examples.</td></tr>
+      <tr><td><strong>Data changes</strong></td><td>Sync the data source.</td><td>Train again.</td></tr>
+      <tr><td><strong>Sources</strong></td><td>Can cite the source passages.</td><td>Cannot point to a source.</td></tr>
+      <tr><td><strong>Best for</strong></td><td>Facts that change, such as policies and catalogs.</td><td>A consistent tone or a special task.</td></tr>
+      </tbody>
+  </table></div>
+
+  <div class="callout warn">
+    <span class="label">Exam trap</span>
+    <p>Fine-tuning does not put current facts into a model reliably, and it must be repeated when the facts change. For answers from documents that change, use RAG. Also remember that RAG is only as good as its retrieval: wrong chunks give wrong answers, so test the chunking and the vector store.</p>
+  </div>
+  <div class="callout tip">
+    <span class="label">Memory hook</span>
+    <p>RAG: look it up first, then answer.</p>
+  </div>
+  <div class="callout exam">
+    <span class="label">SAA-C03 Keyword Triggers</span>
+    <p><strong>Trigger 1:</strong> “Answer from private documents that change often, with sources”<br>→ Knowledge Bases (RAG)</p>
+    <p><strong>Trigger 2:</strong> “Reduce made-up answers about company policy”<br>→ Ground the model with a knowledge base</p>
+    <p><strong>Trigger 3:</strong> “Get the matching chunks only, and build your own prompt”<br>→ The Retrieve operation</p>
+    <p><strong>Trigger 4:</strong> “Retrieve and answer in one call”<br>→ The RetrieveAndGenerate operation</p>
+    </div>
+
+  <div class="exam-question">
+    <p class="label">Exam-Style Question</p>
+    <p class="note">This is not an AWS exam question.</p>
+    <p><strong>Scenario:</strong> A company has policy documents in Amazon S3 that change every week. It wants a chat assistant that answers from the current documents and cites its sources, with the least operational effort. Which solution fits best?</p>
+    <ol type="A">
+      <li>An Amazon Bedrock knowledge base on the S3 documents, queried with RetrieveAndGenerate.</li>
+      <li>Fine-tune a foundation model every week on the documents.</li>
+      <li>Paste all the documents into every prompt.</li>
+      <li>Train a new model from scratch on Amazon SageMaker AI.</li>
+      </ol>
+    <details>
+      <summary>Show the answer</summary>
+      <p><strong>Correct answer: A.</strong> A knowledge base ingests the documents, retrieves the relevant chunks for each question, and the model answers with citations. A new sync picks up the changes.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>Correct. It is managed, current, and cites sources.</td></tr>
+          <tr><td>B</td><td>Wrong. It repeats costly training for facts that change weekly.</td></tr>
+          <tr><td>C</td><td>Wrong. It can exceed the context window and costs tokens on every call.</td></tr>
+          <tr><td>D</td><td>Wrong. It is the most effort for a task that RAG already solves.</td></tr>
+          </tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <div class="resources">
+    <h2>3.6 Useful Resources</h2>
+    <ul>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html" target="_blank" rel="noopener">Retrieving Information With Knowledge Bases</a></li>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html" target="_blank" rel="noopener">Amazon Bedrock Knowledge Bases</a></li>
+      <li><span class="rtype">AWS</span><a href="https://aws.amazon.com/bedrock/faqs/" target="_blank" rel="noopener">Amazon Bedrock FAQs</a></li>
+      </ul>
+  </div>
+</section>
+
+<section class="panel" id="safe" role="tabpanel" aria-labelledby="tab-4" tabindex="0">
+  <h1>4. Guardrails and Agents</h1>
+
+  <div class="problem">
+    <h2 class="ps-heading">Problem Statement</h2>
+    <p>FlashCart’s assistant answered a shopper’s question about a medical product with advice, repeated a card number that a shopper typed, and once answered in a rude tone. The legal team wants limits on what the assistant may discuss and what it may say.</p>
+    <p>The product team now wants an agent, not only a chat: it should look up an order, check the return window, and start a return by calling FlashCart’s own APIs. The agent must remember the conversation, act only for the signed-in shopper, and be easy to watch in production.</p>
+    <p>The architect must choose the safeguards and the way to run the agent.</p>
+    <p><strong>Your challenge:</strong> Design the controls. Your answer should:</p>
+    <ul>
+      <li>Say how to block topics and mask personal data on both the input and the output.</li>
+      <li>Explain what an agent does that a plain chat does not.</li>
+      <li>Name what AgentCore adds for memory, access, tools, and monitoring.</li>
+      </ul>
+  </div>
+
+  <h2>4.1 Guardrails</h2>
+  <figure class="diagram">
+    <svg viewBox="0 0 720 250" role="img" aria-labelledby="t4a d4a" xmlns="http://www.w3.org/2000/svg">
+      <title id="t4a">Guardrails around a model call</title>
+      <desc id="d4a">A user prompt first passes the guardrail input checks. If it passes, the foundation model writes a response. The response then passes the guardrail output checks before it reaches the user. A prompt or a response that breaks a rule is blocked or masked, and the user gets a safe message instead.</desc>
+      <defs><marker id="ar4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
+      <rect x="10" y="85" width="120" height="80" rx="8" class="s-box"/>
+      <text x="70" y="118" text-anchor="middle" class="s-b">User prompt</text>
+      <text x="70" y="142" text-anchor="middle" class="s-m">from the app</text>
+      <rect x="155" y="85" width="150" height="80" rx="8" class="s-hot"/>
+      <text x="230" y="118" text-anchor="middle" class="s-b">Guardrail</text>
+      <text x="230" y="142" text-anchor="middle" class="s-m">input checks</text>
+      <rect x="330" y="85" width="130" height="80" rx="8" class="s-box"/>
+      <text x="395" y="118" text-anchor="middle" class="s-b">Foundation</text>
+      <text x="395" y="142" text-anchor="middle" class="s-m">model</text>
+      <rect x="485" y="85" width="120" height="80" rx="8" class="s-hot"/>
+      <text x="545" y="118" text-anchor="middle" class="s-b">Guardrail</text>
+      <text x="545" y="142" text-anchor="middle" class="s-m">output checks</text>
+      <rect x="630" y="85" width="80" height="80" rx="8" class="s-box"/>
+      <text x="670" y="118" text-anchor="middle" class="s-b">User</text>
+      <text x="670" y="142" text-anchor="middle" class="s-m">answer</text>
+      <rect x="155" y="195" width="450" height="45" rx="8" class="s-box"/>
+      <text x="380" y="224" text-anchor="middle" class="s-m">Blocked or masked when a rule is broken</text>
+      <line x1="132" y1="125" x2="153" y2="125" class="s-line" marker-end="url(#ar4a)"/>
+      <line x1="307" y1="125" x2="328" y2="125" class="s-line" marker-end="url(#ar4a)"/>
+      <line x1="462" y1="125" x2="483" y2="125" class="s-line" marker-end="url(#ar4a)"/>
+      <line x1="607" y1="125" x2="628" y2="125" class="s-line" marker-end="url(#ar4a)"/>
+      <line x1="230" y1="167" x2="230" y2="193" class="s-line" marker-end="url(#ar4a)"/>
+      <line x1="545" y1="167" x2="545" y2="193" class="s-line" marker-end="url(#ar4a)"/>
+    </svg>
+    <figcaption>Image 4a — A guardrail checks the prompt and the response. (Original diagram for this course.)</figcaption>
+  </figure>
+  <ul>
+    <li>Guardrails for Amazon Bedrock lets you implement safeguards for your generative AI application, based on your policies and your use case.</li>
+    <li>It checks both the user’s input and the model’s output, and a prompt or a response that breaks a rule is blocked or masked.</li>
+    <li>Typical controls are content filters for harmful content, denied topics, word filters, filters for sensitive information such as personal data, checks that the answer is grounded in the retrieved source, and automated reasoning checks that help reduce factual errors.</li>
+    <li>It works with any model invocation in Bedrock, including calls that Knowledge Bases and agents make. It can also check text from models outside Bedrock.</li>
+    <li>Create the guardrail once, and apply it to every application that needs the same rules.</li>
+  </ul>
+
+  <h2>4.2 What an Agent Does</h2>
+  <ul>
+    <li>A chat answer is one response to one prompt. An <strong>agent</strong> does more: it works out the steps that a goal needs, calls tools and APIs, retrieves business information, keeps the context of the session, and acts on behalf of a user.</li>
+    <li>For FlashCart’s return, the agent looks up the order, checks the return window, calls the returns API, and tells the shopper what happened.</li>
+    <li>Running agents in production adds needs that a prototype ignores: where the agent runs, who it acts for, what it remembers, how it reaches tools, and how you watch it.</li>
+  </ul>
+
+  <h2>4.3 Amazon Bedrock AgentCore</h2>
+  <figure class="diagram">
+    <svg viewBox="0 0 720 300" role="img" aria-labelledby="t4b d4b" xmlns="http://www.w3.org/2000/svg">
+      <title id="t4b">The services in Amazon Bedrock AgentCore</title>
+      <desc id="d4b">Amazon Bedrock AgentCore is made of services that you can use together or on their own: Runtime, which runs agents serverless with isolated sessions, Identity, Memory, Gateway, which turns APIs and Lambda functions into tools, Browser, Code Interpreter, Observability, Policy, and Evaluations. An agent can use any framework and any model.</desc>
+      <defs><marker id="ar4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
+      <rect x="15" y="20" width="160" height="64" rx="8" class="s-hot"/>
+      <text x="95" y="46" text-anchor="middle" class="s-b">Runtime</text>
+      <text x="95" y="68" text-anchor="middle" class="s-m">serverless, isolated</text>
+      <rect x="190" y="20" width="160" height="64" rx="8" class="s-box"/>
+      <text x="270" y="46" text-anchor="middle" class="s-b">Identity</text>
+      <text x="270" y="68" text-anchor="middle" class="s-m">acts for users</text>
+      <rect x="365" y="20" width="160" height="64" rx="8" class="s-box"/>
+      <text x="445" y="46" text-anchor="middle" class="s-b">Memory</text>
+      <text x="445" y="68" text-anchor="middle" class="s-m">short and long term</text>
+      <rect x="540" y="20" width="160" height="64" rx="8" class="s-box"/>
+      <text x="620" y="46" text-anchor="middle" class="s-b">Gateway</text>
+      <text x="620" y="68" text-anchor="middle" class="s-m">APIs become tools</text>
+      <rect x="15" y="100" width="160" height="64" rx="8" class="s-box"/>
+      <text x="95" y="126" text-anchor="middle" class="s-b">Browser</text>
+      <text x="95" y="148" text-anchor="middle" class="s-m">works with websites</text>
+      <rect x="190" y="100" width="160" height="64" rx="8" class="s-box"/>
+      <text x="270" y="126" text-anchor="middle" class="s-b">Code Interpreter</text>
+      <text x="270" y="148" text-anchor="middle" class="s-m">sandboxed code</text>
+      <rect x="365" y="100" width="160" height="64" rx="8" class="s-box"/>
+      <text x="445" y="126" text-anchor="middle" class="s-b">Observability</text>
+      <text x="445" y="148" text-anchor="middle" class="s-m">traces and metrics</text>
+      <rect x="540" y="100" width="160" height="64" rx="8" class="s-box"/>
+      <text x="620" y="126" text-anchor="middle" class="s-b">Policy</text>
+      <text x="620" y="148" text-anchor="middle" class="s-m">rules for actions</text>
+      <rect x="15" y="190" width="685" height="90" rx="8" class="s-hot"/>
+      <text x="357" y="224" text-anchor="middle" class="s-b">Your agent</text>
+      <text x="357" y="250" text-anchor="middle" class="s-m">any framework, any model, in or outside Amazon Bedrock</text>
+    </svg>
+    <figcaption>Image 4b — The services in Amazon Bedrock AgentCore. (Original diagram for this course.)</figcaption>
+  </figure>
+  <ul>
+    <li>Amazon Bedrock AgentCore is an agentic platform to build, deploy, and operate agents securely at scale, with any framework and any foundation model. The framework can be, for example, LangGraph, CrewAI, LlamaIndex, or Strands Agents, and the model can be in or outside Bedrock.</li>
+    <li>It is modular. You can use the services together or on their own.</li>
+  </ul>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">Service</th><th scope="col">What it gives an agent</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Runtime</strong></td><td>Serverless hosting, with isolated sessions.</td></tr>
+      <tr><td><strong>Identity</strong></td><td>Secure access to AWS resources and to third-party tools, on behalf of users or on its own.</td></tr>
+      <tr><td><strong>Memory</strong></td><td>Short-term memory for a conversation, and long-term memory that agents and sessions can share.</td></tr>
+      <tr><td><strong>Gateway</strong></td><td>A way to turn APIs, Lambda functions, and services into tools that agents can use, with the Model Context Protocol (MCP).</td></tr>
+      <tr><td><strong>Browser and Code Interpreter</strong></td><td>A cloud browser to work with websites, and a sandbox to run code.</td></tr>
+      <tr><td><strong>Observability</strong></td><td>A unified view to trace, debug, and monitor an agent, with Amazon CloudWatch.</td></tr>
+      <tr><td><strong>Policy</strong></td><td>Rules, written in natural language or in Cedar, that keep the agent’s actions inside set boundaries.</td></tr>
+      <tr><td><strong>Evaluations</strong></td><td>Continuous checks of the quality of an agent.</td></tr>
+      </tbody>
+  </table></div>
+  <p>AgentCore has consumption-based pricing with no upfront commitment: for the Runtime, you pay for the CPU and memory that the agent uses while it is active.</p>
+
+  <h2>4.4 Which Feature for Which Need?</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">Need</th><th scope="col">Use</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Block topics and mask personal data in prompts and answers</strong></td><td>Guardrails</td></tr>
+      <tr><td><strong>Ground answers in company documents</strong></td><td>Knowledge Bases</td></tr>
+      <tr><td><strong>Run an agent in production with memory, access, and tools</strong></td><td>AgentCore</td></tr>
+      <tr><td><strong>Turn existing APIs into tools for an agent</strong></td><td>AgentCore Gateway</td></tr>
+      <tr><td><strong>Watch and trace an agent in production</strong></td><td>AgentCore Observability</td></tr>
+      </tbody>
+  </table></div>
+
+  <div class="callout warn">
+    <span class="label">Exam trap</span>
+    <p>A guardrail is not a prompt instruction. A prompt can be ignored or bypassed, but a guardrail checks every input and output outside the model. Also, a guardrail makes a model safer, but it does not make facts correct: ground the answers with a knowledge base. And an agent that can call tools needs Identity and Policy, so that it acts only for the right user and inside set limits.</p>
+  </div>
+  <div class="callout tip">
+    <span class="label">Memory hook</span>
+    <p>Guardrails guard the door. Knowledge Bases supply the facts. AgentCore runs the agent.</p>
+  </div>
+  <div class="callout exam">
+    <span class="label">SAA-C03 Keyword Triggers</span>
+    <p><strong>Trigger 1:</strong> “Block denied topics and mask personal data on input and output”<br>→ Guardrails for Amazon Bedrock</p>
+    <p><strong>Trigger 2:</strong> “Run AI agents in production with memory, identity, and monitoring”<br>→ Amazon Bedrock AgentCore</p>
+    <p><strong>Trigger 3:</strong> “Expose existing APIs and Lambda functions as tools for agents”<br>→ AgentCore Gateway</p>
+    <p><strong>Trigger 4:</strong> “Keep an agent inside business rules”<br>→ AgentCore Policy</p>
+    </div>
+
+  <div class="exam-question">
+    <p class="label">Exam-Style Question</p>
+    <p class="note">This is not an AWS exam question.</p>
+    <p><strong>Scenario:</strong> A company’s Bedrock assistant must never discuss investment advice, and it must mask card numbers in prompts and answers, for every application that uses the assistant. Which solution fits best?</p>
+    <ol type="A">
+      <li>Create a Guardrails guardrail with a denied topic and a sensitive-information filter, and apply it to the model calls.</li>
+      <li>Add a sentence to each prompt that asks the model to avoid the topic.</li>
+      <li>Fine-tune the model on examples that avoid the topic.</li>
+      <li>Move the assistant to a smaller model.</li>
+      </ol>
+    <details>
+      <summary>Show the answer</summary>
+      <p><strong>Correct answer: A.</strong> A guardrail checks inputs and outputs outside the model, and it can block a denied topic and mask sensitive information, for every call that uses it.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>Correct. It enforces the rules in one place.</td></tr>
+          <tr><td>B</td><td>Wrong. A prompt instruction can be ignored or bypassed.</td></tr>
+          <tr><td>C</td><td>Wrong. Fine-tuning does not guarantee the rule, and it does not mask data.</td></tr>
+          <tr><td>D</td><td>Wrong. Model size has no effect on a rule that must always apply.</td></tr>
+          </tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <div class="resources">
+    <h2>4.5 Useful Resources</h2>
+    <ul>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html" target="_blank" rel="noopener">Guardrails for Amazon Bedrock</a></li>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html" target="_blank" rel="noopener">What Is Amazon Bedrock AgentCore?</a></li>
+      <li><span class="rtype">AWS</span><a href="https://aws.amazon.com/bedrock/agentcore/faqs/" target="_blank" rel="noopener">Amazon Bedrock AgentCore FAQs</a></li>
+      </ul>
+  </div>
+</section>
+
+<section class="panel" id="arch" role="tabpanel" aria-labelledby="tab-5" tabindex="0">
+  <h1>5. Customization, Architecture, and Cost</h1>
+
+  <div class="problem">
+    <h2 class="ps-heading">Problem Statement</h2>
+    <p>FlashCart’s assistant works, but the brand team wants a more consistent tone, and the cost of the pilot surprised finance: the assistant uses a large model for every call, and a nightly job that summarizes two million reviews runs at full price.</p>
+    <p>The architect must decide how far to customize the model, draw the support assistant for production, and find where the money goes.</p>
+    <p>The data team also asks whether a model that they trained on Amazon SageMaker AI can run in Bedrock.</p>
+    <p><strong>Your challenge:</strong> Plan the next step. Your answer should:</p>
+    <ul>
+      <li>Order the options from prompt engineering to custom models, and say when to move up.</li>
+      <li>Show the production design of the support assistant.</li>
+      <li>Name the ways to cut the cost of tokens and of batch jobs.</li>
+      </ul>
+  </div>
+
+  <h2>5.1 From Prompts to Custom Models</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">Step</th><th scope="col">What you do</th><th scope="col">Use it when</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Prompt engineering</strong></td><td>Write clear instructions, examples, and a role in the prompt.</td><td>Always start here. It is the cheapest and fastest.</td></tr>
+      <tr><td><strong>2. RAG</strong></td><td>Ground the model in your documents with a knowledge base.</td><td>The model needs your facts.</td></tr>
+      <tr><td><strong>3. Fine-tuning and other customization</strong></td><td>Adapt a model with your data: fine-tuning, continued pre-training, distillation, or reinforcement fine-tuning.</td><td>Prompts and RAG are not enough for the tone, the format, or the skill.</td></tr>
+      <tr><td><strong>4. Custom model import</strong></td><td>Bring a model that you customized or trained elsewhere, for example in SageMaker AI, and run it in Bedrock.</td><td>You need more control than Bedrock customization gives, and you still want serverless inference.</td></tr>
+      <tr><td><strong>5. SageMaker AI</strong></td><td>Train, customize, and deploy with maximum control.</td><td>You need control of the training workflow and the infrastructure.</td></tr>
+      </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Model distillation</strong> teaches a smaller, cheaper model to do a task the way a larger model does. AWS says that distilled models can be much faster and cheaper, with little loss of accuracy for uses such as RAG.</li>
+    <li>A common path is to start with Bedrock, and to move to SageMaker AI only when you need more customization.</li>
+  </ul>
+
+  <h2>5.2 A Production Design</h2>
+  <figure class="diagram">
+    <svg viewBox="0 0 720 330" role="img" aria-labelledby="t5a d5a" xmlns="http://www.w3.org/2000/svg">
+      <title id="t5a">A shopper support assistant on Bedrock</title>
+      <desc id="d5a">A shopper asks a question on the FlashCart website. Amazon API Gateway passes it to an AWS Lambda function. The function calls a Bedrock knowledge base, which retrieves chunks from the policy documents in Amazon S3 through a vector store, and a foundation model writes the answer under a guardrail. The answer returns to the shopper. Model calls are logged in Amazon CloudWatch.</desc>
+      <defs><marker id="ar5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-mark"/></marker></defs>
+      <rect x="10" y="30" width="120" height="70" rx="8" class="s-box"/>
+      <text x="70" y="58" text-anchor="middle" class="s-b">Shopper</text>
+      <text x="70" y="80" text-anchor="middle" class="s-m">asks a question</text>
+      <rect x="155" y="30" width="130" height="70" rx="8" class="s-box"/>
+      <text x="220" y="58" text-anchor="middle" class="s-b">API Gateway</text>
+      <text x="220" y="80" text-anchor="middle" class="s-m">the front door</text>
+      <rect x="310" y="30" width="120" height="70" rx="8" class="s-box"/>
+      <text x="370" y="58" text-anchor="middle" class="s-b">AWS Lambda</text>
+      <text x="370" y="80" text-anchor="middle" class="s-m">your code</text>
+      <rect x="455" y="30" width="255" height="70" rx="8" class="s-hot"/>
+      <text x="582" y="58" text-anchor="middle" class="s-b">Bedrock knowledge base</text>
+      <text x="582" y="80" text-anchor="middle" class="s-m">retrieve and generate</text>
+      <rect x="455" y="140" width="120" height="70" rx="8" class="s-box"/>
+      <text x="515" y="168" text-anchor="middle" class="s-b">Policy docs</text>
+      <text x="515" y="190" text-anchor="middle" class="s-m">in Amazon S3</text>
+      <rect x="590" y="140" width="120" height="70" rx="8" class="s-box"/>
+      <text x="650" y="168" text-anchor="middle" class="s-b">Vector store</text>
+      <text x="650" y="190" text-anchor="middle" class="s-m">embeddings</text>
+      <rect x="455" y="235" width="255" height="70" rx="8" class="s-hot"/>
+      <text x="582" y="263" text-anchor="middle" class="s-b">Foundation model</text>
+      <text x="582" y="285" text-anchor="middle" class="s-m">with a guardrail</text>
+      <rect x="10" y="235" width="200" height="70" rx="8" class="s-box"/>
+      <text x="110" y="263" text-anchor="middle" class="s-b">Amazon CloudWatch</text>
+      <text x="110" y="285" text-anchor="middle" class="s-m">logs and metrics</text>
+      <line x1="132" y1="65" x2="153" y2="65" class="s-line" marker-end="url(#ar5a)"/>
+      <line x1="287" y1="65" x2="308" y2="65" class="s-line" marker-end="url(#ar5a)"/>
+      <line x1="432" y1="65" x2="453" y2="65" class="s-line" marker-end="url(#ar5a)"/>
+      <line x1="515" y1="102" x2="515" y2="138" class="s-line" marker-end="url(#ar5a)"/>
+      <line x1="650" y1="102" x2="650" y2="138" class="s-line" marker-end="url(#ar5a)"/>
+      <line x1="582" y1="212" x2="582" y2="233" class="s-line" marker-end="url(#ar5a)"/>
+      <line x1="453" y1="270" x2="212" y2="270" class="s-line" marker-end="url(#ar5a)"/>
+    </svg>
+    <figcaption>Image 5a — A shopper support assistant on Amazon Bedrock. (Original diagram for this course.)</figcaption>
+  </figure>
+  <ol>
+    <li>The shopper asks a question on the website, and Amazon API Gateway passes it to an AWS Lambda function.</li>
+    <li>The function calls the knowledge base with <code>RetrieveAndGenerate</code>.</li>
+    <li>The knowledge base retrieves chunks of the policy documents in Amazon S3 through its vector store.</li>
+    <li>A foundation model writes the answer from the chunks, under a guardrail.</li>
+    <li>The answer, with its sources, returns to the shopper. Amazon CloudWatch records the logs and the metrics.</li>
+  </ol>
+
+  <h2>5.3 The Cost Model</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">Option</th><th scope="col">How it works</th><th scope="col">Use it when</th></tr></thead>
+    <tbody>
+      <tr><td><strong>On-demand</strong></td><td>You pay per token of input and output, with no commitment. Service tiers let you trade cost and speed: Priority for latency-sensitive work, Flex for cost-optimized batch-style work, and Reserved for committed capacity.</td><td>Traffic is variable or unknown.</td></tr>
+      <tr><td><strong>Batch inference</strong></td><td>You submit a large set of requests, and results come back later in Amazon S3. It can save up to 50 percent compared with on-demand.</td><td>Nobody waits for the answer, such as a nightly summary of reviews.</td></tr>
+      <tr><td><strong>Provisioned Throughput</strong></td><td>You buy committed model capacity at reduced rates.</td><td>Traffic is steady and high, or a customized model needs dedicated capacity.</td></tr>
+      </tbody>
+  </table></div>
+  <ul>
+    <li>Tokens drive the cost. Shorter prompts, a lower maximum output, and a smaller model for simple tasks all cut it.</li>
+    <li><strong>Prompt caching</strong> can reduce cost by up to 90 percent and latency by up to 85 percent for supported models, when many requests start with the same long text.</li>
+    <li><strong>Intelligent prompt routing</strong> sends each request to a suitable model, and can reduce cost by up to 30 percent without losing accuracy, according to AWS.</li>
+    <li>Features such as Knowledge Bases, Guardrails, and Data Automation are priced separately. AgentCore uses consumption-based pricing.</li>
+    <li>Prices change, so use the pricing page and the AWS Pricing Calculator for current numbers.</li>
+  </ul>
+
+  <div class="callout warn">
+    <span class="label">Exam trap</span>
+    <p>Do not use the largest model, at on-demand prices, for every task. Route simple work to a smaller model, and run non-urgent work as batch inference for up to 50 percent savings. Also remember that RAG adds tokens, because the retrieved chunks go into the prompt, so limit how many chunks you send.</p>
+  </div>
+  <div class="callout tip">
+    <span class="label">Memory hook</span>
+    <p>Right-size the model, and batch what can wait.</p>
+  </div>
+  <div class="callout exam">
+    <span class="label">SAA-C03 Keyword Triggers</span>
+    <p><strong>Trigger 1:</strong> “Summarize millions of records overnight, with no one waiting”<br>→ Batch inference</p>
+    <p><strong>Trigger 2:</strong> “Steady, high traffic that needs committed capacity”<br>→ Provisioned Throughput</p>
+    <p><strong>Trigger 3:</strong> “Many requests that start with the same long text”<br>→ Prompt caching</p>
+    <p><strong>Trigger 4:</strong> “Bring a model trained in SageMaker AI and run it serverless in Bedrock”<br>→ Custom model import</p>
+    </div>
+
+  <div class="exam-question">
+    <p class="label">Exam-Style Question</p>
+    <p class="note">This is not an AWS exam question.</p>
+    <p><strong>Scenario:</strong> A company must summarize 2 million customer reviews every night. The summaries are read the next morning. It wants the lowest cost, with no servers to manage. Which approach fits best?</p>
+    <ol type="A">
+      <li>Amazon Bedrock batch inference, with the results saved in Amazon S3.</li>
+      <li>Real-time on-demand calls, one review at a time, from an Amazon EC2 instance.</li>
+      <li>Provisioned Throughput that stays on all day.</li>
+      <li>Train a summarization model from scratch.</li>
+      </ol>
+    <details>
+      <summary>Show the answer</summary>
+      <p><strong>Correct answer: A.</strong> Batch inference suits work that nobody waits for, and it can cost up to 50 percent less than on-demand.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>Correct. It matches the workload and the cost goal.</td></tr>
+          <tr><td>B</td><td>Wrong. It costs more per token and needs servers.</td></tr>
+          <tr><td>C</td><td>Wrong. Committed capacity is paid for even when it is idle.</td></tr>
+          <tr><td>D</td><td>Wrong. It is the most effort for a task that foundation models already do.</td></tr>
+          </tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <div class="resources">
+    <h2>5.4 Useful Resources</h2>
+    <ul>
+      <li><span class="rtype">AWS</span><a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener">Amazon Bedrock Pricing</a></li>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html" target="_blank" rel="noopener">Customize Your Model</a></li>
+      <li><span class="rtype">AWS</span><a href="https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html" target="_blank" rel="noopener">Amazon Bedrock or Amazon SageMaker AI?</a></li>
+      </ul>
+  </div>
+</section>
+
+<section class="panel" id="comparison" role="tabpanel" aria-labelledby="tab-6" tabindex="0">
+  <h1>6. Comparison and Scenarios</h1>
+
+  <h2>6.1 Choosing Between AWS AI Services</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">If you need to</th><th scope="col">Use</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Add one ready-made capability, such as image analysis, document extraction, translation, speech, or a chatbot</strong></td><td>A pre-trained AI service</td><td>No prompts, no model choice, and no training.</td></tr>
+      <tr><td><strong>Build a generative AI application or an agent with foundation models</strong></td><td>Amazon Bedrock</td><td>Managed, serverless access to many models, with RAG, guardrails, and agents.</td></tr>
+      <tr><td><strong>Train, customize, and deploy your own model with maximum control</strong></td><td>Amazon SageMaker AI</td><td>You control the training workflow and the infrastructure.</td></tr>
+      <tr><td><strong>Get AI help to plan, build, and test software</strong></td><td>Kiro</td><td>An agentic development environment.</td></tr>
+      </tbody>
+  </table></div>
+  <p>The services combine well. For example, Amazon Transcribe turns a call into text, Bedrock summarizes it, and Amazon Polly can read the summary aloud.</p>
+
+  <h2>6.2 Bedrock Features Compared</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Best for</th><th scope="col">Remember</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Converse API</strong></td><td>Code that works across models.</td><td>Change the model ID.</td></tr>
+      <tr><td><strong>Knowledge Bases</strong></td><td>Answers from your documents.</td><td>RAG. Retrieve, or RetrieveAndGenerate.</td></tr>
+      <tr><td><strong>Guardrails</strong></td><td>Safeguards on input and output.</td><td>Denied topics, personal data, grounding.</td></tr>
+      <tr><td><strong>AgentCore</strong></td><td>Agents in production.</td><td>Runtime, Identity, Memory, Gateway, Observability, Policy.</td></tr>
+      <tr><td><strong>Customization</strong></td><td>A tone, a format, or a skill.</td><td>Fine-tuning, distillation, custom model import.</td></tr>
+      <tr><td><strong>Batch inference</strong></td><td>Work that can wait.</td><td>Up to 50 percent savings.</td></tr>
+      <tr><td><strong>Provisioned Throughput</strong></td><td>Steady, high traffic.</td><td>Committed capacity.</td></tr>
+      <tr><td><strong>Cross-Region inference</strong></td><td>Traffic spikes.</td><td>Higher throughput.</td></tr>
+      </tbody>
+  </table></div>
+
+  <h2>6.3 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">#</th><th scope="col">If the question says…</th><th scope="col">Answer</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Build a generative AI application with foundation models, with no servers to manage</td><td>Amazon Bedrock</td></tr>
+      <tr><td>2</td><td>Use models from several providers through one API</td><td>Amazon Bedrock, with the Converse API</td></tr>
+      <tr><td>3</td><td>Change the model with little code change</td><td>Converse, and change the model ID</td></tr>
+      <tr><td>4</td><td>Migrate an application that uses the OpenAI SDK</td><td>The OpenAI-compatible endpoints on bedrock-runtime</td></tr>
+      <tr><td>5</td><td>Answer from private documents that change, with sources</td><td>Knowledge Bases (RAG)</td></tr>
+      <tr><td>6</td><td>Reduce made-up answers about company policy</td><td>Ground the model with a knowledge base</td></tr>
+      <tr><td>7</td><td>Block topics and mask personal data on input and output</td><td>Guardrails for Amazon Bedrock</td></tr>
+      <tr><td>8</td><td>Run agents in production with memory, identity, and monitoring</td><td>Amazon Bedrock AgentCore</td></tr>
+      <tr><td>9</td><td>Turn existing APIs into tools for agents</td><td>AgentCore Gateway</td></tr>
+      <tr><td>10</td><td>Show the answer as it is written</td><td>Streaming</td></tr>
+      <tr><td>11</td><td>Higher throughput during a traffic spike</td><td>Cross-Region inference</td></tr>
+      <tr><td>12</td><td>Summarize millions of records overnight at the lowest cost</td><td>Batch inference</td></tr>
+      <tr><td>13</td><td>Steady, high traffic with committed capacity</td><td>Provisioned Throughput</td></tr>
+      <tr><td>14</td><td>Adapt a model’s tone or skill with your own examples</td><td>Model customization, such as fine-tuning</td></tr>
+      <tr><td>15</td><td>Run a model trained in SageMaker AI serverless in Bedrock</td><td>Custom model import</td></tr>
+      <tr><td>16</td><td>Train a model from scratch with full control</td><td>Amazon SageMaker AI</td></tr>
+      </tbody>
+  </table></div>
+
+  <h2>6.4 Scenario Practice</h2>
+  <div class="table-scroll wide"><table>
+    <thead><tr><th scope="col">Scenario</th><th scope="col">Answer</th></tr></thead>
+    <tbody>
+      <tr><td>A bank wants a chatbot that answers from its product manuals.</td><td>A Bedrock knowledge base on the manuals, with RetrieveAndGenerate and a guardrail.</td></tr>
+      <tr><td>A newsroom wants quick summaries of long articles.</td><td>A foundation model through the Converse API.</td></tr>
+      <tr><td>A retailer wants every chat answer checked for personal data.</td><td>A guardrail with a sensitive-information filter.</td></tr>
+      <tr><td>A company wants an agent that checks orders and starts returns.</td><td>An agent on AgentCore, with its APIs exposed through Gateway.</td></tr>
+      <tr><td>A team wants to cut the cost of a nightly job.</td><td>Batch inference.</td></tr>
+      <tr><td>A lab wants to train a model on its own sensor data.</td><td>Amazon SageMaker AI.</td></tr>
+      </tbody>
+  </table></div>
+
+  <h2>6.5 Lesson Summary</h2>
+  <ul>
+    <li>Amazon Bedrock is a fully managed, serverless service for building generative AI applications with foundation models from several providers, through one managed API.</li>
+    <li>Choose a model by task, quality, context window, speed, cost, and Region. Call it with Converse for code that works across models, or with the OpenAI-compatible endpoints to migrate an application. Streaming and cross-Region inference help with speed and throughput.</li>
+    <li>Knowledge Bases ground answers in your documents with RAG. It ingests the data into a vector store, retrieves the closest chunks for each question, and can cite the sources.</li>
+    <li>Guardrails add safeguards to input and output. AgentCore runs agents in production, with Runtime, Identity, Memory, Gateway, Observability, and Policy.</li>
+    <li>Start with prompts, then RAG, then customization, and move to SageMaker AI for maximum control.</li>
+    <li>Bedrock bills per token. Use a smaller model for simple tasks, prompt caching, and batch inference for work that can wait.</li>
+  </ul>
+  <div class="callout tip">
+    <span class="label">Memory hook</span>
+    <p>Pre-trained services do one task. Bedrock builds with foundation models. SageMaker AI builds the model itself.</p>
+  </div>
+</section>
+
+<section class="panel" id="knowledge-check" role="tabpanel" aria-labelledby="tab-7" tabindex="0">
+  <h1>7. Knowledge Check</h1>
+  <p>Answer each question in your own words before you open the model answer.</p>
+  <ol class="kc-list">
+    <li>
+      <p class="q">Explain what generative AI and a foundation model are, and what Amazon Bedrock does.</p>
+      <details><summary>Show the model answer</summary>
+        <p>Generative AI creates new content, such as text, images, and summaries, from an instruction. A foundation model is a very large model that was trained on broad data, so it can do many tasks. Bedrock is a fully managed, serverless service that gives access to foundation models from several providers through one managed API, so FlashCart builds with them and runs no servers.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">What are a prompt, a token, and a context window?</p>
+      <details><summary>Show the model answer</summary>
+        <p>A prompt is the instruction and the context that you send to the model. A token is a small piece of text, and Bedrock bills text models by the number of tokens of input and output. The context window is how much text the model can take into account in one request.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">How does Bedrock differ from a pre-trained AI service and from SageMaker AI?</p>
+      <details><summary>Show the model answer</summary>
+        <p>A pre-trained service does one task through an API, with no prompts or model choice. Bedrock lets you build generative AI applications and agents with foundation models, with prompts and optional grounding in your data. SageMaker AI lets you build, train, and deploy your own models, with the most control and more ML expertise.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">How do you choose a model in Bedrock?</p>
+      <details><summary>Show the model answer</summary>
+        <p>Consider the task and modality, quality, context window, speed, cost per token, and Region availability. Use the evaluation features to compare models on your own prompts. A common approach is to start with a capable model and to move simple tasks to a smaller one.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">Compare Converse, InvokeModel, and the OpenAI-compatible endpoints.</p>
+      <details><summary>Show the model answer</summary>
+        <p>Converse gives a consistent request and response format across the models that support it, so you change the model ID to change the model. InvokeModel sends the body in the format that the chosen model expects. The Responses and Chat Completions endpoints are OpenAI-compatible, so you migrate an application by changing the base URL and the API key.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">What do temperature, maximum tokens, and streaming do?</p>
+      <details><summary>Show the model answer</summary>
+        <p>Temperature controls how random the answer is: low for consistent facts and higher for creative drafts. Maximum tokens limits the length of the answer, and so its cost. Streaming returns the answer piece by piece as it is written, so the user starts reading at once.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">What is cross-Region inference, and when would you use it?</p>
+      <details><summary>Show the model answer</summary>
+        <p>It sends a request to a Region that has capacity, so that you get higher throughput, and AWS says it can lower the per-token cost. There are Global and Geo options. Use it for traffic spikes, and check that the Regions are allowed by your data rules.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">What is RAG, and how does a Bedrock knowledge base work?</p>
+      <details><summary>Show the model answer</summary>
+        <p>Retrieval augmented generation fetches the most relevant passages from your own data before the model answers, so the answer is grounded and can cite sources. A knowledge base connects a data source such as Amazon S3, parses and chunks the documents, turns the chunks into embeddings, and writes them to a vector store. For each question, it retrieves the closest chunks and the model writes the answer.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">Compare Retrieve with RetrieveAndGenerate, and RAG with fine-tuning.</p>
+      <details><summary>Show the model answer</summary>
+        <p>Retrieve returns the relevant chunks with their sources and scores, so you build your own prompt. RetrieveAndGenerate retrieves and calls the model in one operation. RAG gives the model the right facts at question time and handles changing data by a new sync. Fine-tuning teaches a style, a format, or a skill from examples, and it must be repeated when the data changes.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">What does Guardrails for Amazon Bedrock do?</p>
+      <details><summary>Show the model answer</summary>
+        <p>It checks both the input and the output of a model against your rules. Typical controls are content filters, denied topics, word filters, filters for sensitive information such as personal data, grounding checks, and automated reasoning checks. A prompt or response that breaks a rule is blocked or masked. It also works for text from models outside Bedrock.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">What is an agent, and what does Amazon Bedrock AgentCore add?</p>
+      <details><summary>Show the model answer</summary>
+        <p>An agent works out the steps for a goal, calls tools and APIs, keeps session context, and acts for a user. AgentCore is a platform to build, deploy, and operate agents at scale with any framework and model. It adds Runtime, Identity, Memory, Gateway, Browser, Code Interpreter, Observability, Policy, and Evaluations.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">Describe the path from prompt engineering to a custom model.</p>
+      <details><summary>Show the model answer</summary>
+        <p>Start with prompt engineering, which is cheapest. Add RAG when the model needs your facts. Use customization, such as fine-tuning or distillation, for a tone, a format, or a skill. Use custom model import to run a model that you trained elsewhere in Bedrock, and use SageMaker AI when you need maximum control.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">Draw a support assistant on Bedrock.</p>
+      <details><summary>Show the model answer</summary>
+        <p>The shopper asks a question on the website, and API Gateway passes it to a Lambda function. The function calls the knowledge base with RetrieveAndGenerate. The knowledge base retrieves chunks of the policy documents in Amazon S3 through a vector store, and a foundation model writes the answer under a guardrail. The answer returns with its sources, and CloudWatch records the logs and metrics.</p>
+      </details>
+    </li>
+    <li>
+      <p class="q">How is Bedrock billed, and how can you cut the cost?</p>
+      <details><summary>Show the model answer</summary>
+        <p>On-demand inference is billed per token of input and output, with service tiers for Priority, Flex, and Reserved. Batch inference can save up to 50 percent for work that can wait, and Provisioned Throughput gives committed capacity for steady traffic. Use a smaller model for simple tasks, shorter prompts, prompt caching, and intelligent prompt routing. Knowledge Bases, Guardrails, and Data Automation are priced separately, and AgentCore uses consumption-based pricing.</p>
+      </details>
+    </li>
+  </ol>
+</section>
+
+    <footer>
+      <p>Copyright © 2026 Per Scholas. All rights reserved.</p>
+      <p>Sources: AWS documentation and AWS decision guides, paraphrased. Diagrams are original to this course.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var live = document.getElementById('live');
+  var current = 0;
+
+  function label(i) { return tabs[i].textContent.trim(); }
+
+  function show(i, opts) {
+    opts = opts || {};
+    if (i < 0 || i >= tabs.length) { return; }
+    current = i;
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      panels[k].classList.toggle('active', on);
+    });
+    if (!opts.keepScroll) { window.scrollTo(0, 0); }
+    if (opts.focusTab) { tabs[i].focus(); }
+    if (opts.focusHeading) {
+      var h = panels[i].querySelector('h1');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }
+    if (opts.updateHash) {
+      try { history.replaceState(null, '', '#' + panels[i].id); } catch (e) {}
+    }
+    if (live) {
+      live.textContent = '';
+      setTimeout(function () { live.textContent = 'Tab ' + (i + 1) + ' of ' + tabs.length + ': ' + label(i); }, 50);
+    }
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(i, { updateHash: true }); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { n = (i + 1) % tabs.length; }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { n = (i - 1 + tabs.length) % tabs.length; }
+      else if (e.key === 'Home') { n = 0; }
+      else if (e.key === 'End') { n = tabs.length - 1; }
+      if (n !== null) { e.preventDefault(); show(n, { focusTab: true, updateHash: true, keepScroll: true }); }
+    });
+  });
+
+  panels.forEach(function (p, i) {
+    var nav = document.createElement('div');
+    nav.className = 'panel-nav';
+    var prev = document.createElement('button');
+    var next = document.createElement('button');
+    prev.type = 'button'; next.type = 'button';
+    if (i > 0) {
+      prev.textContent = '\u2190 Previous: ' + label(i - 1);
+      prev.addEventListener('click', function () { show(i - 1, { updateHash: true, focusHeading: true }); });
+    } else { prev.style.visibility = 'hidden'; prev.setAttribute('aria-hidden', 'true'); prev.tabIndex = -1; }
+    if (i < panels.length - 1) {
+      next.textContent = 'Next: ' + label(i + 1) + ' \u2192';
+      next.addEventListener('click', function () { show(i + 1, { updateHash: true, focusHeading: true }); });
+    } else { next.style.visibility = 'hidden'; next.setAttribute('aria-hidden', 'true'); next.tabIndex = -1; }
+    nav.appendChild(prev); nav.appendChild(next);
+    p.appendChild(nav);
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) { return; }
+    var id = a.getAttribute('href').slice(1);
+    var idx = panels.findIndex(function (p) { return p.id === id; });
+    if (idx >= 0) { e.preventDefault(); show(idx, { updateHash: true, focusHeading: true }); }
+  });
+
+  function fromHash() {
+    var id = window.location.hash.replace('#', '');
+    var idx = panels.findIndex(function (p) { return p.id === id; });
+    if (idx >= 0) { show(idx, { keepScroll: true }); }
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

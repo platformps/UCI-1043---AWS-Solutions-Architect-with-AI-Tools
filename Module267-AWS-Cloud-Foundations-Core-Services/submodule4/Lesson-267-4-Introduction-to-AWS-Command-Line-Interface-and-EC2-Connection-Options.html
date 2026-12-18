@@ -72,7 +72,7 @@ p{margin:0 0 12px}
 ul,ol{margin:0 0 14px;padding-left:1.4rem}
 li{margin-bottom:6px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:1em}
 .tw{overflow-x:auto;margin:12px 0 18px;max-width:100%}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -140,11 +140,11 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
 .lab-box ul li{margin-bottom:10px}
 .lab-box ul li::before{content:"\2192\00a0 ";color:#8a1a1a;font-weight:700}
 .lab-box a.lab-link{color:#00a5a8;font-weight:700;text-decoration:underline}
-code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.videobox{border:3px dashed #611940;background:#fff8e7;color:#1b1b1b;border-radius:12px;padding:20px 24px;margin:24px 0}
+code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:1rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.videobox{border:3px dashed #611940;background:#fff8e7;color:#1b1b1b;border-radius:12px;padding:20px 24px;margin:24px 0}
 .videobox h3{color:#611940;font-size:1.9rem;text-align:center;margin:0 0 8px}
 .videobox p,.videobox ul{text-align:left}
 .videobox p:last-child,.videobox ul:last-child{margin-bottom:0}
-pre.cmd{background:rgba(97,25,64,.07);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.95rem;line-height:1.55;margin:10px 0}pre.cmd code{background:none;padding:0;white-space:pre}
+pre.cmd{background:rgba(97,25,64,.07);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:1rem;line-height:1.55;margin:10px 0}pre.cmd code{background:none;padding:0;white-space:pre}
 </style>
 </head>
 <body>
@@ -312,11 +312,9 @@ pre.cmd{background:rgba(97,25,64,.07);border:1px solid var(--border);border-radi
   <pre class="cmd"><code>aws ec2 describe-instances --region us-west-2</code></pre>
 
   <h2>1.7 Exam-Style Question</h2>
-  <p>This question comes from the course lesson document.</p>
-  <div class="qbox">
+    <div class="qbox">
     <h2>1.7.1 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
-    <p><strong>Scenario:</strong> Which part of an AWS CLI command specifies the operation to perform? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A developer is reading an AWS CLI command and wants to know which part tells the CLI what operation to run. Which part of the command specifies the operation to perform?</p>
     <ul class="opts">
       <li><strong>A.</strong> The base call.</li>
       <li><strong>B.</strong> The top-level command.</li>
@@ -436,11 +434,9 @@ fi</code></pre>
   </ul>
 
   <h2>2.4 Exam-Style Questions</h2>
-  <p>These three questions come from the course lesson document.</p>
   <div class="qbox">
     <h2>2.4.1 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
-    <p><strong>Scenario:</strong> A learner needs to run <code>aws ec2 describe-instances</code> against the us-west-2 Region. Which action selects that Region for the command? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A learner needs to run <code>aws ec2 describe-instances</code> against the us-west-2 Region. Which action selects that Region for the command?</p>
     <ul class="opts">
       <li><strong>A.</strong> Add --profile us-west-2 to the command.</li>
       <li><strong>B.</strong> Add --region us-west-2 to the command.</li>
@@ -464,8 +460,7 @@ fi</code></pre>
 
   <div class="qbox">
     <h2>2.4.2 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
-    <p><strong>Scenario:</strong> Which action confirms the identity and account that the AWS CLI is using? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> An administrator has more than one set of credentials on a computer and is not sure which account the AWS CLI will use for the next command. Which action confirms the identity and account that the AWS CLI is using?</p>
     <ul class="opts">
       <li><strong>A.</strong> Run aws configure.</li>
       <li><strong>B.</strong> Run aws configure sso.</li>
@@ -489,8 +484,7 @@ fi</code></pre>
 
   <div class="qbox">
     <h2>2.4.3 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
-    <p><strong>Scenario:</strong> A script runs AWS CLI commands on an Amazon EC2 instance. Which approach follows the credential practice that this lesson teaches? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A script runs AWS CLI commands on an Amazon EC2 instance. Which approach follows the credential practice that this lesson teaches?</p>
     <ul class="opts">
       <li><strong>A.</strong> Assign an instance role to the instance.</li>
       <li><strong>B.</strong> Store access keys inside the script file.</li>
@@ -573,7 +567,7 @@ fi</code></pre>
       <tr><td>Windows 10 and later</td><td>Yes (built-in OpenSSH client)</td><td>Yes (free download)</td><td>Yes (in a browser)</td></tr>
     </tbody>
   </table></div>
-  <p>Rebuilt from the SSH summary table in the course lesson document, and updated for current versions of Windows.</p>
+  <p>Rebuilt from an SSH summary table in the instructor course material, and updated for current versions of Windows.</p>
 
   <h2>3.2 EC2 Instance Connect</h2>
   <ul>
@@ -676,11 +670,9 @@ fi</code></pre>
   </div>
 
   <h2>3.5 Exam-Style Questions</h2>
-  <p>These two questions come from the course lesson document.</p>
   <div class="qbox">
     <h2>3.5.1 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
-    <p><strong>Scenario:</strong> An Amazon EC2 instance has no public IP address and no inbound Secure Shell (SSH) or Remote Desktop Protocol (RDP) rule. Which connection method can still start a command-line session? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> An Amazon EC2 instance has no public IP address and no inbound Secure Shell (SSH) or Remote Desktop Protocol (RDP) rule. Which connection method can still start a command-line session?</p>
     <ul class="opts">
       <li><strong>A.</strong> An SSH client on a local computer.</li>
       <li><strong>B.</strong> An RDP client on a local computer.</li>
@@ -704,8 +696,7 @@ fi</code></pre>
 
   <div class="qbox">
     <h2>3.5.2 Exam-Style Question</h2>
-    <p class="origin">From the course lesson document.</p>
-    <p><strong>Scenario:</strong> Which statement describes AWS CloudShell? Which solution meets the requirements?</p>
+    <p><strong>Scenario:</strong> A new team member asks what AWS CloudShell is before using it for the first time. Which statement describes AWS CloudShell?</p>
     <ul class="opts">
       <li><strong>A.</strong> A browser-based environment for running AWS CLI commands.</li>
       <li><strong>B.</strong> A remote access service built for connecting to EC2 instances.</li>

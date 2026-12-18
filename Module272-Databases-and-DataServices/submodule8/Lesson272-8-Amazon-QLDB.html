@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 272.8 - Amazon Quantum Ledger Database (Amazon QLDB)</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#ffffff; --text:#1b1f23; --muted:#555d66; --h1:#611940; --h3:#7a2455;
+  --th:#611940; --border:#ccd3da; --surface:#f4f7fa; --link:#611940; --labdark:#a31515; --cyan:#71E2FD;
+  --prob-bg:#ffeef7; --prob-bd:#611940;
+  --warn-bg:#fff1dc; --warn-bd:#d47c00;
+  --tip-bg:#e5fe77; --tip-bd:#0b5394; --svb-bg:#e8f2fb; --h34:#05576b;
+  --exam-bg:#e6f5e9; --exam-bd:#2e7d32;
+  --lab-bg:#fffaf0; --focus:#611940; --nav-active:#611940;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171a; --text:#e8eaed; --muted:#aab2ba; --h1:#f0b3d3; --h3:#e8a0c8;
+    --th:#611940; --border:#3b434b; --surface:#1d2227; --link:#f0b3d3; --labdark:#ff9c9c; --cyan:#71E2FD;
+    --prob-bg:#2b1722; --prob-bd:#f0b3d3;
+    --warn-bg:#352711; --warn-bd:#e39a2d;
+    --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#7fd4e6;
+    --exam-bg:#12291a; --exam-bd:#5cc36a;
+    --lab-bg:#24201a; --focus:#71E2FD; --nav-active:#8a2d5f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171a; --text:#e8eaed; --muted:#aab2ba; --h1:#f0b3d3; --h3:#e8a0c8;
+  --th:#611940; --border:#3b434b; --surface:#1d2227; --link:#f0b3d3; --labdark:#ff9c9c; --cyan:#71E2FD;
+  --prob-bg:#2b1722; --prob-bd:#f0b3d3;
+  --warn-bg:#352711; --warn-bd:#e39a2d;
+  --tip-bg:#10263a; --tip-bd:#5fb4ff; --svb-bg:#10263a; --h34:#7fd4e6;
+  --exam-bg:#12291a; --exam-bd:#5cc36a;
+  --lab-bg:#24201a; --focus:#71E2FD; --nav-active:#8a2d5f;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.05rem;line-height:1.5;min-height:100%}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 18px 40px}
+.pagehead{padding:10px 0 18px;border-bottom:5px solid var(--cyan);margin-bottom:20px}
+.brand{display:inline-block;background:#fff;border-radius:8px;padding:6px 10px;margin-bottom:12px}
+.brand img{display:block;height:34px;width:auto}
+.side button.tabbtn[aria-selected="true"]{box-shadow:inset 5px 0 0 var(--cyan)}
+.copy{margin-top:36px;padding-top:14px;border-top:1px solid var(--border);color:var(--muted);font-size:1rem}
+.pagehead h1.title{font-size:2.8rem;line-height:1.5;margin:0 0 6px;color:var(--text);font-weight:700}
+.pagehead p{margin:0;color:var(--muted);font-size:1.1rem}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px}
+.side ul{list-style:none;margin:0;padding:0}
+.side button.tabbtn{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-radius:8px;padding:9px 11px;font:inherit;font-size:1rem;cursor:pointer;line-height:1.5}
+.side button.tabbtn:hover{background:var(--border)}
+.side button.tabbtn[aria-selected="true"]{background:var(--nav-active);color:#fff;font-weight:700}
+.pager{display:flex;gap:10px;margin-top:10px}
+.pager button{flex:1;font:inherit;font-size:1rem;padding:9px 10px;border-radius:8px;border:1px solid var(--h1);background:var(--bg);color:var(--h1);cursor:pointer;font-weight:600}
+.pager button:disabled{opacity:.45;cursor:not-allowed}
+.pager.bottom{margin-top:28px;max-width:420px}
+main{min-width:0}
+.js .tab{display:none}
+.js .tab.active{display:block}
+.nojs-note{display:none}
+h1.tabh{font-size:2.35rem;line-height:1.5;color:var(--h1);margin:0 0 16px}
+h2{font-size:35px;line-height:1.5;color:var(--text);margin:34px 0 12px}
+h3{font-size:1.45rem;line-height:1.5;color:var(--h34);margin:26px 0 10px;font-weight:700}
+h4{font-size:1.15rem;color:var(--h34);margin:18px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:1.4rem}
+li{margin-bottom:6px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.92em}
+.tw{overflow-x:auto;margin:12px 0 18px;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:1rem}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--th);color:#fff}
+tbody tr:nth-child(even){background:var(--surface)}
+.problem{border-left:6px solid var(--prob-bd);background:var(--prob-bg);border-radius:0 12px 12px 0;padding:22px 25px;margin:28px 0}
+.problem h2{margin:0 0 8px;font-size:1.35rem}
+.callout{border-left:6px solid;border-radius:0 12px 12px 0;padding:16px 20px;margin:22px 0}
+.callout h4{margin:0 0 8px;color:var(--text);font-size:1.15rem}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.warn{background:var(--warn-bg);border-color:var(--warn-bd)}
+.tip{background:var(--tip-bg);border-color:var(--tip-bd)}
+.exam{background:var(--exam-bg);border-color:var(--exam-bd)}
+.qbox{border:2px solid var(--tip-bd);border-radius:12px;padding:18px 22px;margin:24px 0;background:var(--bg)}
+.qbox h3{margin-top:0;color:var(--text);font-size:1.25rem}
+.qbox .origin{color:var(--muted);font-size:1rem;margin-bottom:10px}
+.opts{list-style:none;padding:0}
+.opts li{padding:6px 0}
+details{border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:12px 0;background:var(--surface)}
+summary{cursor:pointer;font-weight:700;color:var(--h1)}
+details[open] summary{margin-bottom:10px}
+figure{margin:20px 0}
+.figwrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--bg)}
+.figwrap svg{display:block;width:100%;min-width:560px;height:auto}
+figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
+.res{margin:30px 0 10px}
+.res ul{list-style:none;padding:0}
+.res li a{font-weight:600}
+.res .lbl{display:inline-block;min-width:3.6rem;color:var(--muted);font-size:1rem}
+.side-by-side{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.sv-box{fill:var(--surface);stroke:var(--tip-bd);stroke-width:1.6}
+.sv-boxw{fill:var(--warn-bg);stroke:var(--warn-bd);stroke-width:1.6}
+.sv-boxg{fill:var(--exam-bg);stroke:var(--exam-bd);stroke-width:1.6}
+.sv-boxb{fill:var(--svb-bg);stroke:var(--tip-bd);stroke-width:1.6}
+.sv-dash{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 4}
+.sv-line{stroke:var(--text);stroke-width:1.8;fill:none}
+.sv-arrow{fill:var(--text)}
+.sv-t{fill:var(--text);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.sv-tb{fill:var(--text);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;font-weight:700}
+.sv-tm{fill:var(--muted);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13px}
+.srv{position:absolute;left:-9999px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static;max-height:none}
+  .side ul{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .pagehead h1.title{font-size:2.1rem}
+  h1.tabh{font-size:1.7rem}
+  h2{font-size:1.4rem}
+  h3{font-size:1.2rem}
+  .side-by-side{grid-template-columns:1fr}
+  .problem{padding:18px}
+}
+@media (max-width:480px){
+  .side ul{grid-template-columns:1fr}
+}
+.problem h3{margin:0 0 8px;font-size:1.35rem;color:var(--text)}
+.lab-box .lab-sub{font-size:1.25rem;color:#611940;font-weight:700;margin:0 0 8px}
+.lab-expectation{border:1.5px solid #333333;background:#ffffff;color:#1b1f23;border-radius:4px;padding:14px 24px;margin:0 0 26px}
+.lab-expectation p{margin:0 0 8px}
+.lab-expectation a{color:#1b1f23;font-weight:700}
+.lab-box{border:2px dashed #333333;background:#fdf3d7;color:#1b1f23;border-radius:4px;padding:20px 24px 18px;margin:30px 0 0}
+.lab-box .lab-title{text-align:center;color:#611940;font-size:1.9rem;font-weight:700;margin:0 0 18px}
+.lab-box ul{list-style:none;padding-left:10px}
+.lab-box ul li{margin-bottom:10px}
+.lab-box ul li::before{content:"\2192\00a0 ";color:#8a1a1a;font-weight:700}
+.lab-box a.lab-link{color:#00a5a8;font-weight:700;text-decoration:underline}
+code{overflow-wrap:anywhere}pre.flowcode{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.92rem;line-height:1.5}pre.flowcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="pagehead">
+  <div class="brand"><img src="data:image/webp;base64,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" alt="Per Scholas logo."></div>
+  <h1 class="title">Amazon Quantum Ledger Database (Amazon QLDB)</h1>
+  <p>Understand ledger databases, what Amazon QLDB offered, why it was retired, and what to use instead.</p>
+</header>
+
+<div class="layout">
+<aside class="side" aria-label="Lesson tabs">
+  <nav aria-label="Lesson navigation">
+    <ul id="tablist" role="tablist" aria-orientation="vertical">
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="true" aria-controls="tab0" id="b0">Overview and Objectives</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab1" id="b1">1. What Amazon QLDB Was</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab2" id="b2">2. Retirement and Alternatives</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab3" id="b3">3. Comparison &amp; Scenarios</button></li>
+      <li role="presentation"><button class="tabbtn" role="tab" type="button" aria-selected="false" aria-controls="tab4" id="b4">4. Knowledge Check</button></li>
+    </ul>
+  </nav>
+  <div class="pager" id="pagerTop">
+    <button type="button" id="prevTop">Previous</button>
+    <button type="button" id="nextTop">Next</button>
+  </div>
+</aside>
+
+<main id="main">
+<div class="srv" aria-live="polite" id="live"></div>
+
+<!-- ============ TAB 0 ============ -->
+<section class="tab active" id="tab0" role="tabpanel" aria-labelledby="b0">
+  <h1 class="tabh">Overview and Objectives</h1>
+
+  <h2>Lesson Overview</h2>
+  <h3>AWS Database Services</h3>
+  <p>AWS offers a purpose-built database service for each kind of data. This lesson covers the ledger database type and Amazon QLDB, which AWS has retired.</p>
+  <figure>
+    <div class="figwrap">
+    <svg viewBox="0 0 1210 340" role="img" aria-label="Map of AWS database services in eight groups: relational, key-value and document, wide-column, in-memory, graph, time series, ledger (retired), and analytics and search. Amazon QLDB is highlighted in orange."><rect class="sv-box" x="10" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="10" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="155.0" y="35" text-anchor="middle">Relational</text><rect class="sv-boxg" x="30.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="89.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="89.0" y="114.0" text-anchor="middle">RDS</text><rect class="sv-boxg" x="162.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="221.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="221.0" y="114.0" text-anchor="middle">Aurora</text><rect class="sv-box" x="310" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="310" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="455.0" y="35" text-anchor="middle">Key-value and document</text><rect class="sv-boxg" x="330.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="389.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="389.0" y="114.0" text-anchor="middle">DynamoDB</text><rect class="sv-boxg" x="462.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="521.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="521.0" y="114.0" text-anchor="middle">DocumentDB</text><rect class="sv-box" x="610" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="610" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="755.0" y="35" text-anchor="middle">Wide-column</text><rect class="sv-boxg" x="696.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="755.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="755.0" y="114.0" text-anchor="middle">Keyspaces</text><rect class="sv-box" x="910" y="10" width="290" height="150" rx="4"/><rect class="sv-boxb" x="910" y="10" width="290" height="38" rx="4"/><text class="sv-tb" x="1055.0" y="35" text-anchor="middle">In-memory</text><rect class="sv-boxg" x="930.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="989.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="989.0" y="114.0" text-anchor="middle">ElastiCache</text><rect class="sv-boxg" x="1062.0" y="68" width="118" height="76" rx="6"/><text class="sv-t" x="1121.0" y="98.0" text-anchor="middle">Amazon</text><text class="sv-t" x="1121.0" y="114.0" text-anchor="middle">MemoryDB</text><rect class="sv-box" x="10" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="10" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="155.0" y="205" text-anchor="middle">Graph</text><rect class="sv-boxg" x="96.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="155.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="155.0" y="284.0" text-anchor="middle">Neptune</text><rect class="sv-box" x="310" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="310" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="455.0" y="205" text-anchor="middle">Time series</text><rect class="sv-boxg" x="396.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="455.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="455.0" y="284.0" text-anchor="middle">Timestream</text><rect class="sv-box" x="610" y="180" width="290" height="150" rx="4"/><rect class="sv-boxw" x="610" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="755.0" y="205" text-anchor="middle">Ledger (retired)</text><rect class="sv-boxw" x="696.0" y="238" width="118" height="76" rx="6" style="stroke-width:3.5"/><text class="sv-t" x="755.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="755.0" y="284.0" text-anchor="middle">QLDB</text><rect class="sv-box" x="910" y="180" width="290" height="150" rx="4"/><rect class="sv-boxb" x="910" y="180" width="290" height="38" rx="4"/><text class="sv-tb" x="1055.0" y="205" text-anchor="middle">Analytics and search</text><rect class="sv-boxg" x="930.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="989.0" y="268.0" text-anchor="middle">Amazon</text><text class="sv-t" x="989.0" y="284.0" text-anchor="middle">Redshift</text><rect class="sv-boxg" x="1062.0" y="238" width="118" height="76" rx="6"/><text class="sv-t" x="1121.0" y="260.0" text-anchor="middle">Amazon</text><text class="sv-t" x="1121.0" y="276.0" text-anchor="middle">OpenSearch</text><text class="sv-t" x="1121.0" y="292.0" text-anchor="middle">Service</text><rect x="606" y="176" width="298" height="158" rx="6" style="fill:none;stroke:var(--warn-bd);stroke-width:4"/></svg>
+    </div>
+    <figcaption>Image 0a — AWS database services by type. Amazon QLDB, the topic of this lesson, is highlighted (Original diagram for this course.)</figcaption>
+  </figure>
+  <p>Amazon QLDB was the AWS ledger database: it kept an immutable, cryptographically verifiable history of every change. AWS ended support for it on July 31, 2025, but it still appears in the course slides and in older study material. This lesson shows what a ledger database is, what QLDB offered, why it was retired, and how to meet the same need with Amazon Aurora PostgreSQL. The last two tabs prepare you for the AWS Certified Solutions Architect – Associate (SAA-C03) exam.</p>
+  <p>The tabs in this lesson cover the following topics:</p>
+  <ul>
+    <li><strong>Tab 1:</strong> ledger databases, Amazon QLDB, its journal, and its use cases.</li>
+    <li><strong>Tab 2:</strong> the end of support for QLDB, the AWS-recommended alternative, and the migration steps.</li>
+    <li><strong>Tab 3:</strong> a comparison of ledger options and the SAA-C03 cheat sheet.</li>
+    <li><strong>Tab 4:</strong> open-ended Knowledge Check questions with model answers.</li>
+  </ul>
+
+  <h2>Table of Contents</h2>
+  <p>The lesson tabs are:</p>
+  <ol class="toc" style="padding-left:1.4rem">
+    <li><button type="button" class="linkbtn" data-go="1" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">What Amazon QLDB Was</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="2" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Retirement and Alternatives</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="3" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Comparison &amp; Scenarios</button>.</li>
+    <li><button type="button" class="linkbtn" data-go="4" style="background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Knowledge Check</button>.</li>
+  </ol>
+
+  <h2>Introduction</h2>
+  <p>Some data must never be changed in secret: financial entries, insurance claims, and the path of goods through a supply chain. A ledger database keeps every version and lets an auditor prove that the history is complete. An architect has to recognize these keywords, and know that the AWS ledger service, Amazon QLDB, is retired.</p>
+  <p>This lesson follows FlashCart Inc. through the Problem Statement of each tab. It assumes that you know Amazon Aurora from Lesson 272.2. It is numbered 272.8 because Lesson 272.7 covers Amazon Neptune.</p>
+  <p>Use the tab list on the left, or the Previous and Next buttons, to move through the lesson. Each topic tab opens with a Problem Statement and ends with exam traps, keyword triggers, and resource links. The Knowledge Check is the last tab.</p>
+
+  <h2>Learning Objectives</h2>
+  <p>By the end of this lesson, learners will be able to:</p>
+  <ol>
+    <li>Define a ledger database, and explain the difference between a centralized ledger and a blockchain.</li>
+    <li>Explain what Amazon QLDB offered and its typical use cases.</li>
+    <li>Describe the retirement of Amazon QLDB and the AWS-recommended alternative.</li>
+    <li>Use Aurora PostgreSQL features to replace the ledger functions of QLDB.</li>
+    <li>Design a tamper-evident history with current AWS services.</li>
+  </ol>
+
+  <h2>Acronyms and Terminology</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Acronym</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>ACID</td><td>Atomicity, consistency, isolation, and durability</td></tr>
+      <tr><td>AWS</td><td>Amazon Web Services</td></tr>
+      <tr><td>DDL</td><td>Data definition language</td></tr>
+      <tr><td>IAM</td><td>AWS Identity and Access Management</td></tr>
+      <tr><td>KMS</td><td>AWS Key Management Service</td></tr>
+      <tr><td>QLDB</td><td>Amazon Quantum Ledger Database</td></tr>
+      <tr><td>SAA-C03</td><td>The exam code for the AWS Certified Solutions Architect – Associate exam</td></tr>
+      <tr><td>SQL</td><td>Structured Query Language</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ TAB 1 ============ -->
+<section class="tab" id="tab1" role="tabpanel" aria-labelledby="b1">
+  <h1 class="tabh">1. What Amazon QLDB Was</h1>
+
+  <div class="problem">
+    <h2>Problem Statement</h2>
+    <p>FlashCart sells extended warranties, and the insurance partner wants a complete, tamper-evident history of every warranty claim: when it was opened, each change to its amount, and who approved it. An auditor must be able to prove that no record was changed in secret. The team reads about Amazon QLDB in the course slides, and asks what it does and whether it can still be used.</p>
+  </div>
+
+  <h2>1.1 What a Ledger Database Is</h2>
+  <ul>
+    <li>A <strong>ledger database</strong> keeps a complete, <strong>immutable</strong> record of every change to the data. Old entries are never changed or deleted. A change is a new entry.</li>
+    <li>The ledger holds both the <strong>current value</strong> of each record and its full <strong>historical state</strong>.</li>
+    <li>Each entry is linked to the one before it by a <strong>cryptographic hash</strong>, so anyone can verify that the history was not altered.</li>
+    <li>A centralized ledger has one trusted owner, such as a company. A blockchain is decentralized and has many owners who do not fully trust each other.</li>
+  </ul>
+  <figure>
+    <div class="figwrap">
+    <svg viewBox="0 0 900 346" role="img" aria-label="Diagram of a ledger journal. Five blocks, such as insert claim 7 and update claim 7, are chained in order, and each block holds the hash of the previous block. From the journal, the current state shows the latest version of each record, and the history shows every version of each record."><defs><marker id="qj1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><text class="sv-tb" x="450" y="26" text-anchor="middle">Journal: append-only, each block is chained to the one before it by a hash</text><rect class="sv-boxg" x="20" y="50" width="150" height="70" rx="8"/><text class="sv-t" x="95" y="81.0" text-anchor="middle">Block 1</text><text class="sv-t" x="95" y="99.0" text-anchor="middle">Insert claim 7</text><rect class="sv-boxg" x="197" y="50" width="150" height="70" rx="8"/><text class="sv-t" x="272" y="81.0" text-anchor="middle">Block 2</text><text class="sv-t" x="272" y="99.0" text-anchor="middle">Update claim 7</text><rect class="sv-boxg" x="375" y="50" width="150" height="70" rx="8"/><text class="sv-t" x="450" y="81.0" text-anchor="middle">Block 3</text><text class="sv-t" x="450" y="99.0" text-anchor="middle">Insert claim 8</text><rect class="sv-boxg" x="553" y="50" width="150" height="70" rx="8"/><text class="sv-t" x="628" y="81.0" text-anchor="middle">Block 4</text><text class="sv-t" x="628" y="99.0" text-anchor="middle">Update claim 7</text><rect class="sv-boxg" x="730" y="50" width="150" height="70" rx="8"/><text class="sv-t" x="805" y="81.0" text-anchor="middle">Block 5</text><text class="sv-t" x="805" y="99.0" text-anchor="middle">Delete claim 8</text><line class="sv-line" x1="170" y1="85" x2="197" y2="85" marker-end="url(#qj1)"/><line class="sv-line" x1="347" y1="85" x2="375" y2="85" marker-end="url(#qj1)"/><line class="sv-line" x1="525" y1="85" x2="553" y2="85" marker-end="url(#qj1)"/><line class="sv-line" x1="703" y1="85" x2="730" y2="85" marker-end="url(#qj1)"/><rect class="sv-boxw" x="85" y="190" width="330" height="90" rx="8"/><text class="sv-t" x="250" y="222.0" text-anchor="middle">Current state</text><text class="sv-t" x="250" y="240.0" text-anchor="middle">The latest version of each record</text><text class="sv-t" x="250" y="258.0" text-anchor="middle">(what an application reads)</text><rect class="sv-boxb" x="485" y="190" width="330" height="90" rx="8"/><text class="sv-t" x="650" y="222.0" text-anchor="middle">History</text><text class="sv-t" x="650" y="240.0" text-anchor="middle">Every version of each record</text><text class="sv-t" x="650" y="258.0" text-anchor="middle">(what an auditor checks)</text><line class="sv-line" x1="450" y1="120" x2="260" y2="188" marker-end="url(#qj1)"/><line class="sv-line" x1="470" y1="120" x2="640" y2="188" marker-end="url(#qj1)"/><text class="sv-tm" x="450" y="310" text-anchor="middle">A new block holds the hash of the previous block, so a change to an old block would break the chain.</text><text class="sv-tm" x="450" y="332" text-anchor="middle">A digest of the journal lets you prove that no record was changed or deleted without a trace.</text></svg>
+    </div>
+    <figcaption>Image 1a — A ledger journal is append-only, and it gives both the current state and the full history (Original diagram for this course.)</figcaption>
+  </figure>
+
+  <h2>1.2 What Amazon QLDB Was</h2>
+  <ul>
+    <li><strong>Amazon Quantum Ledger Database (Amazon QLDB)</strong> was a fully managed, <strong>serverless</strong> ledger database. It gave a transparent, immutable, and cryptographically verifiable transaction log, owned by a central trusted authority.</li>
+    <li>Its <strong>journal</strong> was append-only: it stored an immutable record of every committed transaction, including the query statements and the data definition commands.</li>
+    <li>Applications queried the current state with <strong>PartiQL</strong>, a SQL-compatible query language, and QLDB supported ACID transactions.</li>
+    <li>The journal could be <strong>exported to Amazon S3</strong> for auditing, and QLDB could stream the changes to other services.</li>
+  </ul>
+  <figure>
+    <div class="figwrap" style="max-width:460px;margin:0 auto"><img src="data:image/webp;base64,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" alt="A journal of blocks linked from right to left, with the label: appends only crypto verified entries. An arrow from the journal points to a database icon labeled: holds current value and historical state of data." style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto"></div>
+    <figcaption>Image 1b — The QLDB journal appends only cryptographically verified entries, and it holds the current value and the history of the data (Source: awswithchetan.com.)</figcaption>
+  </figure>
+
+  <h2>1.3 Typical Use Cases</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Use case</th><th>Why a ledger fits</th></tr></thead>
+    <tbody>
+      <tr><td>Financial records</td><td>Every debit and credit must be kept, and the history must be provable.</td></tr>
+      <tr><td>Supply chain systems</td><td>Each step of a product, from the supplier to the customer, is recorded and cannot be changed.</td></tr>
+      <tr><td>Claim history</td><td>An insurance company tracks every change to a claim, and it can prove the integrity of the claims data when a dispute arises.</td></tr>
+      <tr><td>Tracking systems</td><td>For example, the movement of spare parts and inventory between sites.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="qbox">
+    <h3>Exam-Style Question</h3>
+    <p><strong>Scenario:</strong> An insurance company needs a database with a complete, immutable, and cryptographically verifiable history of each claim. One central authority owns the data. Which description fits the requirement?</p>
+    <ul class="opts">
+      <li><strong>A.</strong> A centralized ledger database.</li>
+      <li><strong>B.</strong> A decentralized blockchain network.</li>
+      <li><strong>C.</strong> A key-value database with a TTL on each item.</li>
+      <li><strong>D.</strong> An in-memory cache with snapshots.</li>
+    </ul>
+    <details>
+      <summary>Show Answer and Explanation</summary>
+      <p><strong>Correct answer: A.</strong> One trusted owner and a verifiable, immutable history describe a centralized ledger, which was the role of Amazon QLDB.</p>
+<div class="tw"><table>
+    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Correct</td><td>A centralized ledger keeps an append-only, verifiable history for one owner.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>A blockchain is for many parties that do not trust a central owner.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>TTL deletes items, which is the opposite of an immutable history.</td></tr>
+      <tr><td>D</td><td>Incorrect</td><td>A cache does not give an immutable or verifiable history.</td></tr>
+    </tbody>
+  </table></div>
+    </details>
+  </div>
+
+  <div class="callout warn">
+    <h4>Exam Trap</h4>
+    <p>Remember these points:</p>
+    <ul>
+      <li><strong>Immutable</strong>, <strong>cryptographically verifiable</strong>, and <strong>central trusted authority</strong> describe a <strong>ledger</strong>. In older exam material, the answer was Amazon QLDB.</li>
+      <li><strong>Decentralized</strong> and <strong>many parties that do not trust each other</strong> describe a <strong>blockchain</strong>, not a centralized ledger.</li>
+    </ul>
+  </div>
+  <div class="callout tip">
+    <h4>Memory Hook</h4>
+    <p>A ledger never forgets: append only, hash to the past, prove the history.</p>
+  </div>
+  <div class="callout exam">
+    <h4>SAA-C03 Keyword Triggers</h4>
+    <p><strong>Trigger 1:</strong> "Immutable, cryptographically verifiable transaction history, one owner"<br>→ A centralized ledger (formerly Amazon QLDB)</p>
+    <p><strong>Trigger 2:</strong> "Many parties without a central authority"<br>→ A blockchain, not a ledger database</p>
+  </div>
+  <div class="res">
+    <h2>Useful Resources</h2>
+    <ul>
+      <li><span class="lbl">Docs</span> <a href="https://www.infoq.com/news/2024/07/aws-kill-qldb" target="_blank" rel="noopener">InfoQ: AWS discontinues Amazon QLDB</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<section class="tab" id="tab2" role="tabpanel" aria-labelledby="b2">
+  <h1 class="tabh">2. Retirement and Alternatives</h1>
+
+  <div class="problem">
+    <h2>Problem Statement</h2>
+    <p>The FlashCart architects plan the warranty claims system and find that Amazon QLDB no longer accepts new ledgers. They need to know what happened to QLDB, what AWS recommends instead, and how the ledger functions map to the replacement.</p>
+  </div>
+
+  <h2>2.1 End of Support</h2>
+  <ul>
+    <li>AWS ended support for Amazon QLDB on <strong>July 31, 2025</strong>, and the service has been discontinued.</li>
+    <li>AWS stopped accepting new QLDB customers in July 2024, when it informed the existing customers.</li>
+    <li>The course slides still describe QLDB, so it can appear in older exam questions and study material. Do not design new solutions with it.</li>
+  </ul>
+  <div class="callout warn">
+    <h4>Retired Service</h4>
+    <p>Amazon QLDB is retired. This lesson teaches it so that you recognize the ledger pattern and the older exam keywords. For a new design, use the alternative in 2.2.</p>
+  </div>
+
+  <h2>2.2 The Recommended Alternative: Amazon Aurora PostgreSQL</h2>
+  <ul>
+    <li>AWS recommends that QLDB workloads move to <strong>Amazon Aurora PostgreSQL</strong>, which can provide ledger-like capabilities with extensions and related services.</li>
+    <li>Aurora PostgreSQL does not keep a permanent, immutable record of changes on its own. You build the ledger functions with the features in the following table.</li>
+  </ul>
+  <div class="tw"><table>
+    <thead><tr><th>QLDB function</th><th>Aurora PostgreSQL replacement</th></tr></thead>
+    <tbody>
+      <tr><td>The journal of every committed statement</td><td><strong>pgAudit</strong>, which logs the database activity, and history tables that keep each version of a record.</td></tr>
+      <tr><td>The exported audit copy</td><td>Exports of the data and the logs to <strong>Amazon S3</strong>, where S3 Object Lock can keep them unchanged.</td></tr>
+      <tr><td>QLDB streams of the changes</td><td><strong>Aurora Database Activity Streams</strong>, which send the database activity to Amazon Kinesis Data Streams.</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="figwrap">
+    <svg viewBox="0 0 900 270" role="img" aria-label="Diagram of the migration path. The Amazon QLDB ledger journal is exported to Amazon S3, and the data is loaded into Amazon Aurora PostgreSQL. In Aurora PostgreSQL, pgAudit and history tables take over the journal and the history, exports to Amazon S3 keep an audit copy, and Database Activity Streams give the change feed."><defs><marker id="qm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sv-arrow"/></marker></defs><rect class="sv-boxg" x="20" y="20" width="220" height="80" rx="8"/><text class="sv-t" x="130" y="56.0" text-anchor="middle">Amazon QLDB</text><text class="sv-t" x="130" y="74.0" text-anchor="middle">ledger (retired)</text><rect class="sv-boxb" x="340" y="20" width="220" height="80" rx="8"/><text class="sv-t" x="450" y="56.0" text-anchor="middle">Export the journal</text><text class="sv-t" x="450" y="74.0" text-anchor="middle">to Amazon S3</text><rect class="sv-boxw" x="660" y="20" width="220" height="80" rx="8"/><text class="sv-t" x="770" y="56.0" text-anchor="middle">Amazon Aurora</text><text class="sv-t" x="770" y="74.0" text-anchor="middle">PostgreSQL</text><line class="sv-line" x1="240" y1="60" x2="338" y2="60" marker-end="url(#qm1)"/><line class="sv-line" x1="560" y1="60" x2="658" y2="60" marker-end="url(#qm1)"/><text class="sv-tb" x="450" y="140" text-anchor="middle">Aurora PostgreSQL features that take over the QLDB functions</text><rect class="sv-boxg" x="20" y="160" width="260" height="80" rx="8"/><text class="sv-t" x="150" y="196.0" text-anchor="middle">Journal and history</text><text class="sv-t" x="150" y="214.0" text-anchor="middle">pgAudit and history tables</text><rect class="sv-boxg" x="320" y="160" width="260" height="80" rx="8"/><text class="sv-t" x="450" y="196.0" text-anchor="middle">Audit copy</text><text class="sv-t" x="450" y="214.0" text-anchor="middle">Exports to Amazon S3</text><rect class="sv-boxg" x="620" y="160" width="260" height="80" rx="8"/><text class="sv-t" x="750" y="196.0" text-anchor="middle">Change feed</text><text class="sv-t" x="750" y="214.0" text-anchor="middle">Database Activity Streams</text></svg>
+    </div>
+    <figcaption>Image 2a — Moving a QLDB ledger to Aurora PostgreSQL: export the journal to S3, and use pgAudit, S3 exports, and Database Activity Streams for the ledger functions (Original diagram for this course.)</figcaption>
+  </figure>
+
+  <h2>2.3 Migration Steps at a High Level</h2>
+  <ol>
+    <li>Export the QLDB journal to Amazon S3.</li>
+    <li>Design the Aurora PostgreSQL tables, including a history table for each record type.</li>
+    <li>Load the exported data into Aurora PostgreSQL.</li>
+    <li>Turn on pgAudit, and send the audit logs and data exports to S3 for long-term, unchanged storage.</li>
+    <li>Turn on Database Activity Streams if other systems need the change feed.</li>
+    <li>Change the application to use SQL on Aurora PostgreSQL instead of PartiQL on QLDB.</li>
+  </ol>
+  <p>Check each step against the AWS migration guide for QLDB to Aurora PostgreSQL before you use it.</p>
+
+  <div class="qbox">
+    <h3>Exam-Style Question</h3>
+    <p><strong>Scenario:</strong> A company runs an Amazon QLDB ledger for its supply chain records, and it must move off QLDB because the service is retired. Which target does AWS recommend?</p>
+    <ul class="opts">
+      <li><strong>A.</strong> Amazon Aurora PostgreSQL.</li>
+      <li><strong>B.</strong> Amazon ElastiCache for Valkey.</li>
+      <li><strong>C.</strong> Amazon Keyspaces.</li>
+      <li><strong>D.</strong> Amazon S3 Glacier Deep Archive.</li>
+    </ul>
+    <details>
+      <summary>Show Answer and Explanation</summary>
+      <p><strong>Correct answer: A.</strong> AWS recommends Aurora PostgreSQL, with pgAudit, S3 exports, and Database Activity Streams to cover the journal, the audit copy, and the change feed.</p>
+<div class="tw"><table>
+    <thead><tr><th>Option</th><th>Result</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Correct</td><td>This is the AWS-recommended migration target for QLDB.</td></tr>
+      <tr><td>B</td><td>Incorrect</td><td>A cache keeps no durable, verifiable history.</td></tr>
+      <tr><td>C</td><td>Incorrect</td><td>Keyspaces is for Cassandra workloads, not for a ledger migration.</td></tr>
+      <tr><td>D</td><td>Incorrect</td><td>Glacier Deep Archive can hold archived exports, but it is not a database that the application can query.</td></tr>
+    </tbody>
+  </table></div>
+    </details>
+  </div>
+
+  <div class="callout warn">
+    <h4>Exam Trap</h4>
+    <p>Remember these points:</p>
+    <ul>
+      <li><strong>QLDB is retired</strong>: support ended on July 31, 2025. A current design uses <strong>Aurora PostgreSQL</strong> with pgAudit, S3, and Database Activity Streams.</li>
+      <li>Aurora PostgreSQL alone does not give an immutable journal. You add the audit and history features.</li>
+    </ul>
+  </div>
+  <div class="callout tip">
+    <h4>Memory Hook</h4>
+    <p>QLDB is gone: Aurora PostgreSQL plus pgAudit, S3, and Activity Streams.</p>
+  </div>
+  <div class="callout exam">
+    <h4>SAA-C03 Keyword Triggers</h4>
+    <p><strong>Trigger 1:</strong> "Replace a retired QLDB ledger"<br>→ Amazon Aurora PostgreSQL</p>
+    <p><strong>Trigger 2:</strong> "Audit log of database activity on Aurora PostgreSQL"<br>→ pgAudit</p>
+    <p><strong>Trigger 3:</strong> "Stream of database activity from Aurora"<br>→ Database Activity Streams to Kinesis Data Streams</p>
+  </div>
+  <div class="res">
+    <h2>Useful Resources</h2>
+    <ul>
+      <li><span class="lbl">Docs</span> <a href="https://www.infoq.com/news/2024/07/aws-kill-qldb" target="_blank" rel="noopener">InfoQ: AWS discontinues Amazon QLDB</a></li>
+      <li><span class="lbl">Docs</span> <a href="https://aws.amazon.com/blogs/database/migrate-an-amazon-qldb-ledger-to-amazon-aurora-postgresql/" target="_blank" rel="noopener">Migrate an Amazon QLDB ledger to Amazon Aurora PostgreSQL</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TAB 3 ============ -->
+<section class="tab" id="tab3" role="tabpanel" aria-labelledby="b3">
+  <h1 class="tabh">3. Comparison &amp; Scenarios</h1>
+
+  <h2>3.1 Ledger Options Compared</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Amazon QLDB (retired)</th><th>Aurora PostgreSQL with audit features</th><th>A blockchain network</th></tr></thead>
+    <tbody>
+      <tr><td>Owner of the data</td><td>One central trusted authority.</td><td>One owner.</td><td>Many parties without a central authority.</td></tr>
+      <tr><td>History</td><td>Built-in, immutable, and verifiable journal.</td><td>History tables and pgAudit logs that you design and protect.</td><td>Shared, replicated ledger.</td></tr>
+      <tr><td>Query language</td><td>PartiQL.</td><td>SQL.</td><td>Depends on the framework.</td></tr>
+      <tr><td>Status</td><td>Support ended on July 31, 2025.</td><td>Current, AWS-recommended target.</td><td>Depends on the framework.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>3.2 SAA-C03 Exam Cheat Sheet and Decision Rules</h2>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Scenario keywords</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Immutable, cryptographically verifiable history, central authority (older material)</td><td>Amazon QLDB, now retired</td></tr>
+      <tr><td>2</td><td>The same need in a new design</td><td>Aurora PostgreSQL with pgAudit, history tables, and S3</td></tr>
+      <tr><td>3</td><td>Many parties, no central authority</td><td>A blockchain, not a ledger database</td></tr>
+      <tr><td>4</td><td>Change feed of database activity on Aurora</td><td>Database Activity Streams</td></tr>
+      <tr><td>5</td><td>Keep exported records unchanged for years</td><td>Amazon S3 with Object Lock</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>3.3 Lesson Summary</h2>
+  <p>This lesson covered the following points:</p>
+  <ul>
+    <li>A ledger database keeps an immutable, verifiable history of every change, and Amazon QLDB was the AWS managed, serverless ledger with a hash-chained journal and PartiQL queries.</li>
+    <li>Typical uses were financial records, supply chains, claim history, and tracking systems.</li>
+    <li>AWS ended support for QLDB on July 31, 2025, and recommends Aurora PostgreSQL with pgAudit, S3 exports, and Database Activity Streams.</li>
+  </ul>
+  <div class="callout tip">
+    <h4>Memory Hook</h4>
+    <p>Ledger = immutable and verifiable. QLDB is retired. Build it on Aurora PostgreSQL.</p>
+  </div>
+</section>
+
+<!-- ============ TAB 4 ============ -->
+<section class="tab" id="tab4" role="tabpanel" aria-labelledby="b4">
+  <h1 class="tabh">4. Knowledge Check</h1>
+
+  <p>Answer each question in your own words before you open the model answer. The questions were written for this course.</p>
+
+  <details>
+    <summary>Question 1: Explain what a ledger database is, and how it differs from a blockchain.</summary>
+    <p><em>Maps to:</em> Objectives 1 and 2 (Comprehension).</p>
+    <p>A ledger database keeps an append-only, immutable record of every change, with the current value and the full history of each record, and each entry is linked to the one before it by a cryptographic hash, so the history can be verified. A centralized ledger has one trusted owner. A blockchain is decentralized and serves many parties that do not trust a central authority.</p>
+  </details>
+
+  <details>
+    <summary>Question 2: Describe how Amazon QLDB worked and give three use cases.</summary>
+    <p><em>Maps to:</em> Objective 2 (Comprehension).</p>
+    <p>QLDB was a fully managed, serverless ledger database. Its journal stored every committed transaction, including the statements, and could not be changed. Applications queried the current state with PartiQL, and the journal could be exported to S3 for auditing. Use cases were financial records, supply chains, insurance claim history, and inventory tracking.</p>
+  </details>
+
+  <details>
+    <summary>Question 3: Explain why a new design should not use QLDB, and what AWS recommends instead.</summary>
+    <p><em>Maps to:</em> Objectives 3 and 4 (Application).</p>
+    <p>AWS ended support for QLDB on July 31, 2025, and the service has been discontinued. AWS recommends Aurora PostgreSQL. Aurora does not keep an immutable journal by itself, so you add pgAudit and history tables for the history, exports to S3 for the audit copy, and Database Activity Streams for the change feed.</p>
+  </details>
+
+  <details>
+    <summary>Question 4: Design a tamper-evident claims history for FlashCart on current AWS services.</summary>
+    <p><em>Maps to:</em> Objective 5 (Synthesis).</p>
+    <p>Store the claims in Aurora PostgreSQL, with a history table that keeps every version of each claim. Turn on pgAudit to log the database activity, and export the logs and history to Amazon S3 with Object Lock so that they cannot be changed. Use Database Activity Streams if another system needs the change feed. Control access with IAM and encrypt the data with AWS KMS.</p>
+  </details>
+
+</section>
+
+<div class="pager bottom" id="pagerBottom">
+  <button type="button" id="prevBot">Previous</button>
+  <button type="button" id="nextBot">Next</button>
+</div>
+</main>
+</div>
+<footer class="copy"><p>Copyright © 2026 Per Scholas. All rights reserved.</p></footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.className+=' js';
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var btns=[].slice.call(document.querySelectorAll('button.tabbtn'));
+  var live=document.getElementById('live');
+  var cur=0;
+  function show(i,focusTop){
+    if(i<0||i>=tabs.length){return;}
+    cur=i;
+    tabs.forEach(function(t,k){t.classList.toggle('active',k===i);});
+    btns.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=(k===i)?0:-1;});
+    var pb=[['prevTop','nextTop'],['prevBot','nextBot']];
+    pb.forEach(function(p){
+      document.getElementById(p[0]).disabled=(i===0);
+      document.getElementById(p[1]).disabled=(i===tabs.length-1);
+    });
+    live.textContent='Tab '+i+' of '+(tabs.length-1)+': '+btns[i].textContent;
+    try{history.replaceState(null,'','#tab'+i);}catch(e){}
+    if(focusTop){window.scrollTo(0,0);}
+  }
+  btns.forEach(function(b,k){
+    b.addEventListener('click',function(){show(k,true);});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();var n=Math.min(k+1,btns.length-1);show(n,false);btns[n].focus();}
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();var p=Math.max(k-1,0);show(p,false);btns[p].focus();}
+    });
+  });
+  ['prevTop','prevBot'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){show(cur-1,true);});});
+  ['nextTop','nextBot'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){show(cur+1,true);});});
+  [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){
+    b.addEventListener('click',function(){show(parseInt(b.getAttribute('data-go'),10),true);});
+  });
+  var start=0;
+  try{var m=/^#tab(\d+)$/.exec(location.hash);if(m){start=Math.min(parseInt(m[1],10),tabs.length-1);}}catch(e){}
+  show(start,false);
+})();
+</script>
+<noscript><style>.pager{display:none}.tab{display:block !important;margin-bottom:40px}</style></noscript>
+</body>
+</html>
